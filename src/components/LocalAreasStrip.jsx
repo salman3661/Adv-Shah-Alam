@@ -7,6 +7,10 @@ const AREAS = [
   { enPath: '/gulshan-lawyer', bnPath: '/bn/gulshan-lawyer', en: 'Gulshan Lawyer', bn: 'গুলশান আইনজীবী' },
   { enPath: '/banani-lawyer', bnPath: '/bn/banani-lawyer', en: 'Banani Lawyer', bn: 'বনানী আইনজীবী' },
   { enPath: '/bashundhara-ra-lawyer', bnPath: '/bn/bashundhara-ra-lawyer', en: 'Bashundhara R/A Lawyer', bn: 'বসুন্ধরা আবাসিক এলাকা আইনজীবী' },
+  { enPath: '/turag-lawyer', bnPath: '/bn/turag-lawyer', en: 'Turag Lawyer', bn: 'তুরাগ আইনজীবী' },
+  { enPath: '/dakshinkhan-lawyer', bnPath: '/bn/dakshinkhan-lawyer', en: 'Dakshinkhan Lawyer', bn: 'দক্ষিণখান আইনজীবী' },
+  { enPath: '/airport-lawyer', bnPath: '/bn/airport-lawyer', en: 'Airport Area Lawyer', bn: 'বিমানবন্দর এলাকা আইনজীবী' },
+  { enPath: '/mirpur-lawyer', bnPath: '/bn/mirpur-lawyer', en: 'Mirpur Lawyer', bn: 'মিরপুর আইনজীবী' },
 ];
 
 export default function LocalAreasStrip({ lang = 'en' }) {

@@ -222,16 +222,14 @@
         if (adsScheduled || adsLoaded) return;
         adsScheduled = true;
         if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(loadAds, { timeout: 2000 });
+          window.requestIdleCallback(loadAds, { timeout: 1500 });
         } else {
-          setTimeout(loadAds, 800);
+          setTimeout(loadAds, 1500);
         }
       }
 
       window.__ensureAdSenseLoaded = function () {
-        if (adsScrollTriggered) {
-          loadAds();
-        }
+        scheduleAds();
       };
 
       var adTriggerEvents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
@@ -245,6 +243,12 @@
       }
       for (var j = 0; j < adTriggerEvents.length; j++) {
         window.addEventListener(adTriggerEvents[j], onFirstAdTrigger, { passive: true, once: true });
+      }
+
+      if (document.readyState === 'complete') {
+        scheduleAds();
+      } else {
+        window.addEventListener('load', scheduleAds, { once: true });
       }
 
       var interactEvents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'mousemove', 'keydown'];

@@ -115,6 +115,14 @@ function App() {
                       <Route path="/bn/banani-lawyer" element={<LocalAreaLawyerPage areaKey="banani" lang="bn" />} />
                       <Route path="/bashundhara-ra-lawyer" element={<LocalAreaLawyerPage areaKey="bashundhara" lang="en" />} />
                       <Route path="/bn/bashundhara-ra-lawyer" element={<LocalAreaLawyerPage areaKey="bashundhara" lang="bn" />} />
+                      <Route path="/turag-lawyer" element={<LocalAreaLawyerPage areaKey="turag" lang="en" />} />
+                      <Route path="/bn/turag-lawyer" element={<LocalAreaLawyerPage areaKey="turag" lang="bn" />} />
+                      <Route path="/dakshinkhan-lawyer" element={<LocalAreaLawyerPage areaKey="dakshinkhan" lang="en" />} />
+                      <Route path="/bn/dakshinkhan-lawyer" element={<LocalAreaLawyerPage areaKey="dakshinkhan" lang="bn" />} />
+                      <Route path="/airport-lawyer" element={<LocalAreaLawyerPage areaKey="airport" lang="en" />} />
+                      <Route path="/bn/airport-lawyer" element={<LocalAreaLawyerPage areaKey="airport" lang="bn" />} />
+                      <Route path="/mirpur-lawyer" element={<LocalAreaLawyerPage areaKey="mirpur" lang="en" />} />
+                      <Route path="/bn/mirpur-lawyer" element={<LocalAreaLawyerPage areaKey="mirpur" lang="bn" />} />
 
                       {/* Services (English) */}
                       <Route path="/services/criminal-lawyer" element={<CriminalLawyer />} />

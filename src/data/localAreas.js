@@ -1,4 +1,5 @@
 import { OFFICE_HOURS } from '../seo/entity.js';
+import { LOCAL_AREAS_EXTRA } from './localAreasExtra.js';
 
 export const LOCAL_AREAS = {
   gulshan: {
@@ -687,6 +688,15 @@ export const LOCAL_AREAS = {
       ],
     },
   },
+  ...LOCAL_AREAS_EXTRA,
 };
 
-export const LOCAL_AREA_LIST = [LOCAL_AREAS.gulshan, LOCAL_AREAS.banani, LOCAL_AREAS.bashundhara];
+export const LOCAL_AREA_LIST = [
+  LOCAL_AREAS.gulshan,
+  LOCAL_AREAS.banani,
+  LOCAL_AREAS.bashundhara,
+  LOCAL_AREAS.turag,
+  LOCAL_AREAS.dakshinkhan,
+  LOCAL_AREAS.airport,
+  LOCAL_AREAS.mirpur,
+];

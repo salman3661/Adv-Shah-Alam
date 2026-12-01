@@ -55,6 +55,8 @@ const LogoBadge = ({ logoKey, fallbackText }) => {
                 <img
                     src={src}
                     alt={fallbackText}
+                    width="64"
+                    height="64"
                     onError={() => setImgError(true)}
                     loading="lazy"
                     decoding="async"

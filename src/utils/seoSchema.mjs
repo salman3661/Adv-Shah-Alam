@@ -4,6 +4,8 @@
  * Pure ESM, no JSX / no bundler aliases (must stay loadable from plain Node).
  */
 
+import { resolveStatuteInfo } from '../data/statuteMap.js';
+
 export const SITE = 'https://www.advmdshahalam.me';
 
 export const ENTITY_IDS = {
@@ -449,16 +451,25 @@ export function resolveQuickAnswerTable(post, lang = 'bn') {
       ],
     };
   }
+  const info = resolveStatuteInfo(post);
+  const rows = [];
+  if (info.governingStatute) {
+    rows.push(['Governing Statute', info.governingStatute]);
+  }
+  if (info.bailRequirement) {
+    rows.push(['Bail & Surety Requirement', info.bailRequirement]);
+  }
+  if (info.officialPortals && info.officialPortals.length) {
+    rows.push(['Official Portals', info.officialPortals.join(', ')]);
+  }
+  if (!rows.length) return null;
+  rows.push(['Supreme Court Chamber', 'Advocate Md. Shah Alam — Uttara & Dhaka Judge Court (+880 1712-655546)']);
+
   return {
     heading: 'Quick Answer Table — Key Legal Facts at a Glance (2026)',
     col1: 'Legal Parameter',
-    col2: 'Bangladesh Statutory Provision & Court Procedure (2026)',
-    rows: [
-      ['Governing Statute', 'Code of Criminal Procedure 1898 (Sections 496, 497, 498, 499) & Penal Code 1860'],
-      ['Bail & Surety Requirement', 'Execution of Form-42 Bail Bond (PR Bond / Jamindar Surety) upon court bail order'],
-      ['Official Portals', 'supremecourt.gov.bd, judiciary.gov.bd, pcc.police.gov.bd & land.gov.bd'],
-      ['Supreme Court Chamber', 'Advocate Md. Shah Alam — Uttara & Dhaka Judge Court (+880 1712-655546)'],
-    ],
+    col2: 'Governing Law & Official Procedure (2026)',
+    rows,
   };
 }
 

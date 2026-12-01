@@ -8,6 +8,10 @@ en_path,bn_path,confidence,evidence
 /gulshan-lawyer,/bn/gulshan-lawyer,1.0,core_or_service_route_pair
 /banani-lawyer,/bn/banani-lawyer,1.0,core_or_service_route_pair
 /bashundhara-ra-lawyer,/bn/bashundhara-ra-lawyer,1.0,core_or_service_route_pair
+/turag-lawyer,/bn/turag-lawyer,1.0,core_or_service_route_pair
+/dakshinkhan-lawyer,/bn/dakshinkhan-lawyer,1.0,core_or_service_route_pair
+/airport-lawyer,/bn/airport-lawyer,1.0,core_or_service_route_pair
+/mirpur-lawyer,/bn/mirpur-lawyer,1.0,core_or_service_route_pair
 ,/review,unpaired,bn_only
 /education,,unpaired,en_only
 /privacy-policy,,unpaired,en_only
@@ -35,9 +39,9 @@ en_path,bn_path,confidence,evidence
 /blog/agricultural-land-ceiling-nrb-bangladesh,,unpaired,en_only
 /blog/anticipatory-bail-bangladesh,,unpaired,en_only
 /blog/anticipatory-bail-high-court-bangladesh-cost-process,,unpaired,en_only
-/blog/anticipatory-bail-high-court-bangladesh-section-498-crpc-airport-arrest-guide,,unpaired,en_only
+/blog/anticipatory-bail-high-court-bangladesh-section-498-crpc-airport-arrest-guide,/bn/blog/agam-jamin-high-court-airport-arrest-498-crpc-guide,1.0,json_reciprocal_slug_pair
 /blog/anticipatory-bail-high-court-bangladesh,,unpaired,en_only
-/blog/apostille-convention-bangladesh-document-legalization-mofa-embassy-guide,,unpaired,en_only
+/blog/apostille-convention-bangladesh-document-legalization-mofa-embassy-guide,/bn/blog/apostille-mofa-document-legalization-bangladesh-guide,1.0,json_reciprocal_slug_pair
 /blog/arrest-without-warrant-bangladesh,/bn/blog/warrant-chara-grepthar-bangladesh-bn,1.0,json_reciprocal_slug_pair
 /blog/artha-rin-adalat-bank-loan-default-defense-bangladesh-2003-act,,unpaired,en_only
 /blog/artha-rin-adalat-loan-recovery-bangladesh,/bn/blog/artha-rin-adalat-rin-adai-bangladesh,1.0,json_reciprocal_slug_pair
@@ -62,7 +66,7 @@ en_path,bn_path,confidence,evidence
 /blog/breach-of-contract-damages-specific-performance-bangladesh-guide,/bn/blog/chukti-bhongo-khotidabir-mamla-specific-performance-ain-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/bribery-corruption-case-bangladesh,,unpaired,en_only
 /blog/bsec-stockbroker-fraud-bo-account-investor-complaint-bangladesh,/bn/blog/share-bazar-broker-pratarana-bsec-bo-account-ovijog-bangladesh,1.0,json_reciprocal_slug_pair
-/blog/buy-land-in-bangladesh-from-abroad-nrb-legal-checklist,,unpaired,en_only
+/blog/buy-land-in-bangladesh-from-abroad-nrb-legal-checklist,/bn/blog/probashi-nrb-bidesh-theke-jomi-kena-ainee-checklist,1.0,json_reciprocal_slug_pair
 /blog/buying-land-dhaka-legal-guide,,unpaired,en_only
 /blog/can-father-disinherit-child-property-bangladesh-inheritance-law,,unpaired,en_only
 /blog/can-foreigner-or-dual-citizen-own-property-in-bangladesh,,unpaired,en_only
@@ -70,7 +74,7 @@ en_path,bn_path,confidence,evidence
 /blog/cancel-tin-certificate-bangladesh,,unpaired,en_only
 /blog/challenge-court-order-revision-review-bangladesh,/bn/blog/adalat-adesh-challenge-revision-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/check-land-ownership-bangladesh-online-khatian-mutation-porcha,,unpaired,en_only
-/blog/cheque-bounce-case-defend-bangladesh,,unpaired,en_only
+/blog/cheque-bounce-case-defend-bangladesh,/bn/blog/cheque-bounce-mamla-protirodh-138-ni-act-guide,1.0,json_reciprocal_slug_pair
 /blog/cheque-bounce-recovery-notice-procedure-section-138-ni-act,/bn/blog/cheque-dishonour-legal-notice-pathanor-niyom-ni-act,1.0,json_reciprocal_slug_pair
 /blog/cheque-dishonour-138-ni-act-settlement-compromise-solenama-guide,/bn/blog/chek-dishonour-mamla-solenama-aposh-niyom-138-ni-act-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/cheque-dishonour-case-bangladesh-section-138-ni-act-2026,,unpaired,en_only
@@ -80,7 +84,7 @@ en_path,bn_path,confidence,evidence
 /blog/child-adoption-law-bangladesh,/bn/blog/shishu-obikshon-sin-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/child-custody-2026-bangladesh,,unpaired,en_only
 /blog/child-custody-bangladesh-muslim-law,/bn/blog/child-custody-shishu-hifazat-father-mother-rights-2026-bn,1.0,json_reciprocal_slug_pair
-/blog/child-custody-bangladesh-when-parent-lives-abroad,,unpaired,en_only
+/blog/child-custody-bangladesh-when-parent-lives-abroad,/bn/blog/probashi-ma-baba-shontan-jimma-custody-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/child-custody-law-bangladesh-2026,/bn/blog/child-custody-law-bangladesh-bn,1.0,json_reciprocal_slug_pair
 /blog/child-custody-law-bangladesh,/bn/blog/child-custody-law-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/child-marriage-law-bangladesh,/bn/blog/balyo-bibaho-nirodh-ain-2017-bangladesh-bn,1.0,json_reciprocal_slug_pair
@@ -123,7 +127,7 @@ en_path,bn_path,confidence,evidence
 /blog/divorce-alimony-maintenance-wife-bangladesh,/bn/blog/denmohor-khorposh-aday-family-court-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/divorce-cost-bangladesh-2026-complete-guide,,unpaired,en_only
 /blog/divorce-cost-bangladesh,/bn/blog/divorce-talak-khoroch-bangladesh-2026-bn,1.0,json_reciprocal_slug_pair
-/blog/divorce-from-court-bangladesh-muslim-law,,unpaired,en_only
+/blog/divorce-from-court-bangladesh-muslim-law,/bn/blog/adalot-theke-talak-khula-muslim-ain-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/divorce-in-bangladesh-for-expats-foreign-divorce-valid,,unpaired,en_only
 /blog/divorce-lawyer-dhaka-how-to-choose,,unpaired,en_only
 /blog/divorce-procedure-bangladesh,,unpaired,en_only
@@ -208,7 +212,7 @@ en_path,bn_path,confidence,evidence
 /blog/land-fraud-prevention-bangladesh,/bn/blog/jomi-jaliyati-protirodh-aini-bebostha-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/land-gov-bd-bhumi-seba-complete-guide-2026,/bn/blog/land-gov-bd-bhumi-seba-online-guide-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/land-law-bangladesh-complete-guide,,unpaired,en_only
-/blog/land-mutation-namjari-from-abroad-step-by-step,,unpaired,en_only
+/blog/land-mutation-namjari-from-abroad-step-by-step,/bn/blog/bidesh-theke-jomir-namjari-mutation-step-by-step,1.0,json_reciprocal_slug_pair
 /blog/land-mutation-namjari-rejection-miss-case-appeal-bangladesh-guide,/bn/blog/jomi-kharij-namjari-batil-miss-case-appeal-niyom-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/land-possession-recovery-suit-bangladesh-2026,/bn/blog/jomi-dokhol-punoruddhar-mamla-specific-relief-act,1.0,json_reciprocal_slug_pair
 /blog/land-registration-cost-fees-calculator-bangladesh-2026,/bn/blog/jomi-registry-khoroch-sarkaree-fee-bd,1.0,json_reciprocal_slug_pair
@@ -246,7 +250,7 @@ en_path,bn_path,confidence,evidence
 /blog/nrb-inherited-property-recover-grabbed-land-dhaka,/bn/blog/probasi-uttaradhikar-dakhol-hoy-jomi-uddhar-dhaka-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/nrb-overseas-divorce-bangladesh,/bn/blog/bideshe-thaka-probasi-divorce-aini-niyom-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/nrb-partition-suit-batwara-mamla-bangladesh-from-abroad,,unpaired,en_only
-/blog/nrb-power-of-attorney-bangladesh-embassy-attestation-guide,,unpaired,en_only
+/blog/nrb-power-of-attorney-bangladesh-embassy-attestation-guide,/bn/blog/nrb-power-of-attorney-embassy-mofa-sottayon-guide,1.0,json_reciprocal_slug_pair
 /blog/online-fraud-cheating-case-bangladesh,/bn/blog/online-pratarana-mamla-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/online-harassment-cyberstalking-law-bangladesh,/bn/blog/online-horani-cyberstalking-ain-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/overseas-job-visa-fraud-human-trafficking-lawsuit-bangladesh,/bn/blog/bideshe-pathanor-name-dalal-protarona-manob-pachar-mamla-2026-bn,1.0,json_reciprocal_slug_pair
@@ -284,7 +288,7 @@ en_path,bn_path,confidence,evidence
 /blog/register-foreign-owned-company-fdi-branch-office-bangladesh-guide,,unpaired,en_only
 /blog/regular-bail-section-497-crpc-magistrate-sessions-court-surrender-guide,/bn/blog/niamito-jamin-adalote-attoshomorpon-497-crpc-niyom-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/remittance-tax-nbr-scrutiny-property-purchase-bangladesh-nrb,/bn/blog/nrb-remittance-ay-kor-nbr-jomi-kroy-bangladesh-2026-bn,1.0,json_reciprocal_slug_pair
-/blog/remote-land-title-search-khatian-namjari-vetting-bangladesh-nrbs,,unpaired,en_only
+/blog/remote-land-title-search-khatian-namjari-vetting-bangladesh-nrbs,/bn/blog/online-jomi-khatian-namjari-vetting-nrb-guide,1.0,json_reciprocal_slug_pair
 /blog/road-accident-death-injury-compensation-claim-trust-fund-bangladesh,/bn/blog/shorok-durghotona-khotipuran-claim-trust-fund-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/rs-khatian-online-check-bangladesh-2026,/bn/blog/rs-khatian-check-vua-porcha-chenar-upay-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/rs-survey-bangladesh-complete-guide,/bn/blog/rs-survey-bangladesh-bn,1.0,json_reciprocal_slug_pair
@@ -320,7 +324,7 @@ en_path,bn_path,confidence,evidence
 /blog/trade-license-renewal-bangladesh,,unpaired,en_only
 /blog/trademark-copyright-registration-bangladesh,,unpaired,en_only
 /blog/trademark-registration-bangladesh,/bn/blog/trademark-brand-logo-registration-bangladesh,1.0,json_reciprocal_slug_pair
-/blog/travel-ban-immigration-blacklist-airport-offload-high-court-writ-bangladesh,,unpaired,en_only
+/blog/travel-ban-immigration-blacklist-airport-offload-high-court-writ-bangladesh,/bn/blog/travel-ban-airport-offload-high-court-writ-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/trust-deed-registration-trusts-act-1882-bangladesh,/bn/blog/trust-gothon-nibondhon-ain-1882-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/uttara-dhaka-lawyer-legal-services-2026,,unpaired,en_only
 /blog/vat-audit-demand-notice-appellate-tribunal-defense-bangladesh,/bn/blog/vat-audit-demand-notice-appellate-tribunal-appeal-2026-bn,1.0,json_reciprocal_slug_pair

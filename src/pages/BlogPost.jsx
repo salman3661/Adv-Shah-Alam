@@ -108,9 +108,10 @@ const FAQItem = ({ question, answer, index }) => {
                 </span>
             </button>
             {open && (
-                <div style={{ padding: '0.875rem 1.375rem 1.125rem', borderTop: '1px solid var(--card-border)', color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.75 }}>
-                    {answer}
-                </div>
+                <div
+                    style={{ padding: '0.875rem 1.375rem 1.125rem', borderTop: '1px solid var(--card-border)', color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.75 }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(answer) }}
+                />
             )}
         </div>
     );

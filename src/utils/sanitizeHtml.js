@@ -22,8 +22,36 @@ export function sanitizeHtml(rawHtml) {
       /\b(href|src|xlink:href|action|formaction)\s*=\s*(['"]?)\s*(?:javascript|vbscript|data\s*:\s*text\/html)\s*:[^'">\s]*\2/gi,
       '$1="#"'
     )
-    // 5. Convert any residual Markdown **bold** into semantic <strong> tags
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    // 5. Convert any residual inline Markdown (**bold**, __bold__, `code`, [label](url)) safely
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(>])__([^_\n]+?)__(?=[\s.,;:!?<)]|$)/g, '$1<strong>$2</strong>')
+    .replace(/`([^`\n]+?)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+}
+
+/**
+ * Convert inline Markdown (**bold**, __bold__, `code`, [label](url)) to safe HTML
+ * without altering existing HTML tags. Works in both browser and Node prerender.
+ */
+export function renderInlineMarkdown(str) {
+  if (!str || typeof str !== 'string') return '';
+  return str
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(>])__([^_\n]+?)__(?=[\s.,;:!?<)]|$)/g, '$1<strong>$2</strong>')
+    .replace(/`([^`\n]+?)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+}
+
+/**
+ * Strip inline Markdown markers while preserving the visible text (for plain-text/meta/JSON-LD).
+ */
+export function stripMarkdownMarkers(str) {
+  if (!str || typeof str !== 'string') return '';
+  return str
+    .replace(/\*\*([\s\S]+?)\*\*/g, '$1')
+    .replace(/(^|[\s(>])__([^_\n]+?)__(?=[\s.,;:!?<)]|$)/g, '$1$2')
+    .replace(/`([^`\n]+?)`/g, '$1')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1');
 }
 
 /**

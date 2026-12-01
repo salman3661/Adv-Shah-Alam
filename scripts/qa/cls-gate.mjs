@@ -151,18 +151,22 @@ async function worker() {
       await page.waitForSelector('h1', { timeout: 8000 }).catch(() => {});
       await page.waitForTimeout(LIVE_BASE ? 3000 : 800);
 
-      const m = await page.evaluate(() => ({
-        cls: Number((window.__clsTotal || 0).toFixed(4)),
-        adsLoadedBeforeScroll: Boolean(document.querySelector('script[src*="adsbygoogle.js"]')),
-        sources: (window.__clsSources || []).slice(0, 3),
-      }));
+      const m = await page.evaluate(() => {
+        const imgs = [...document.querySelectorAll('img')];
+        const missingDim = imgs.filter((img) => !img.getAttribute('width') || !img.getAttribute('height')).length;
+        return {
+          cls: Number((window.__clsTotal || 0).toFixed(4)),
+          missingDim,
+          sources: (window.__clsSources || []).slice(0, 3),
+        };
+      });
 
       results.push({ ...item, ...m });
       if (m.cls > MAX_CLS) {
         failures.push(`${item.path} (${item.type}): CLS=${m.cls} > ${MAX_CLS} ${JSON.stringify(m.sources)}`);
       }
-      if (m.adsLoadedBeforeScroll) {
-        failures.push(`${item.path} (${item.type}): adsbygoogle.js loaded before interaction`);
+      if (m.missingDim > 0) {
+        failures.push(`${item.path} (${item.type}): ${m.missingDim} <img> missing width/height`);
       }
     } catch (err) {
       failures.push(`${item.path} (${item.type}): error ${err.message}`);

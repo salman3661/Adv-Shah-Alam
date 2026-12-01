@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const KEEP = ['slug', 'title', 'category', 'readTime', 'publishedDate', 'lastModified', 'bnSlug', 'enSlug', 'metaDescription', 'keywords', 'impressions', 'clicks'];
 
-const plain = (html = '', n = 300) => String(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const plain = (html = '', n = 300) => String(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\*\*([\s\S]+?)\*\*/g, '$1').replace(/\*\*/g, '').replace(/`([^`\n]+?)`/g, '$1').replace(/\s+/g, ' ').trim().slice(0, n);
 
 // Posts whose URL is a plain (unconditional) 301 source in vercel.json are consolidated into a master pillar.
 // Keep them out of list / related / popular widgets so internal links never point at redirected URLs.

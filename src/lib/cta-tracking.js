@@ -12,6 +12,7 @@ export function resolveArea(el, pathname = typeof window !== 'undefined' ? windo
   if (p.includes('turag')) return 'turag';
   if (p.includes('dakshinkhan')) return 'dakshinkhan';
   if (p.includes('airport')) return 'airport';
+  if (p.includes('mirpur')) return 'mirpur';
   if (p === '/' || p === '/en' || p.startsWith('/services/') || p.startsWith('/bn/services/') || p.includes('/contact') || p.includes('/advocate-md-shah-alam')) {
     return 'uttara_sector12';
   }
@@ -33,6 +34,10 @@ export function resolveService(el, pathname = typeof window !== 'undefined' ? wi
   if (p.includes('/gulshan-lawyer')) return 'gulshan_chamber';
   if (p.includes('/banani-lawyer')) return 'banani_chamber';
   if (p.includes('/bashundhara-ra-lawyer')) return 'bashundhara_property';
+  if (p.includes('/turag-lawyer')) return 'turag_chamber';
+  if (p.includes('/dakshinkhan-lawyer')) return 'dakshinkhan_chamber';
+  if (p.includes('/airport-lawyer')) return 'airport_chamber';
+  if (p.includes('/mirpur-lawyer')) return 'mirpur_chamber';
   if (p.includes('/uttara-lawyer')) return 'uttara_chamber';
   return explicit || 'general';
 }

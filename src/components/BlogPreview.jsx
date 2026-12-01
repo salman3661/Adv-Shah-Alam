@@ -105,6 +105,8 @@ const BlogPreview = ({ lang: initialLang = 'en' }) => {
                                     <img
                                         src={coverFor(article.category)}
                                         alt=""
+                                        width="600"
+                                        height="315"
                                         loading="lazy"
                                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     />

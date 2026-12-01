@@ -15,8 +15,14 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 const DIST = path.join(ROOT, 'dist');
 const SITEMAP = path.join(ROOT, 'public/sitemap.xml');
 
-const EN_LOCALS = ['/uttara-lawyer', '/gulshan-lawyer', '/banani-lawyer', '/bashundhara-ra-lawyer'];
-const BN_LOCALS = ['/bn/uttara-lawyer', '/bn/gulshan-lawyer', '/bn/banani-lawyer', '/bn/bashundhara-ra-lawyer'];
+const EN_LOCALS = [
+  '/uttara-lawyer', '/gulshan-lawyer', '/banani-lawyer', '/bashundhara-ra-lawyer',
+  '/turag-lawyer', '/dakshinkhan-lawyer', '/airport-lawyer', '/mirpur-lawyer',
+];
+const BN_LOCALS = [
+  '/bn/uttara-lawyer', '/bn/gulshan-lawyer', '/bn/banani-lawyer', '/bn/bashundhara-ra-lawyer',
+  '/bn/turag-lawyer', '/bn/dakshinkhan-lawyer', '/bn/airport-lawyer', '/bn/mirpur-lawyer',
+];
 const ALL_LOCALS = [...EN_LOCALS, ...BN_LOCALS];
 const NEW_LOCALS = [
   '/gulshan-lawyer',
@@ -25,6 +31,14 @@ const NEW_LOCALS = [
   '/bn/banani-lawyer',
   '/bashundhara-ra-lawyer',
   '/bn/bashundhara-ra-lawyer',
+  '/turag-lawyer',
+  '/bn/turag-lawyer',
+  '/dakshinkhan-lawyer',
+  '/bn/dakshinkhan-lawyer',
+  '/airport-lawyer',
+  '/bn/airport-lawyer',
+  '/mirpur-lawyer',
+  '/bn/mirpur-lawyer',
 ];
 const MIN_INBOUND = 700;
 const MIN_WORDS = 1200;

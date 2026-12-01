@@ -104,6 +104,8 @@ const Chambers = ({ lang = 'en' }) => {
                                 <img
                                     src={photo.src}
                                     alt={isBn ? photo.alt : photo.altEn}
+                                    width="600"
+                                    height="400"
                                     loading="lazy"
                                     decoding="async"
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

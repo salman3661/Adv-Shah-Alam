@@ -83,6 +83,14 @@ const ROUTES = [
   { path: '/bn/banani-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
   { path: '/bashundhara-ra-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
   { path: '/bn/bashundhara-ra-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
+  { path: '/turag-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
+  { path: '/bn/turag-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
+  { path: '/dakshinkhan-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
+  { path: '/bn/dakshinkhan-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
+  { path: '/airport-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
+  { path: '/bn/airport-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
+  { path: '/mirpur-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
+  { path: '/bn/mirpur-lawyer', type: 'local-landing', maxAds: 0, exactAds: 0, isPost: false },
 ];
 
 const CHROMIUM =

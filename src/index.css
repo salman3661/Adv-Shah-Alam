@@ -1489,3 +1489,15 @@ input, select, textarea {
   border-radius: 12px;
 }
 
+/* Reserve vertical space for Google AdSense Auto Ads containers (v12 A6) */
+div.google-auto-placed {
+  display: block;
+  min-height: 250px;
+}
+@media (min-width: 1024px) {
+  div.google-auto-placed {
+    min-height: 280px;
+  }
+}
+
+

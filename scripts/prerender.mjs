@@ -28,6 +28,7 @@ import { GOOGLE_REVIEW_URL, REVIEW_CONTENT } from '../src/content/reviewContent.
 import { SERVICE_PAGES_EN, SERVICE_PAGES_BN } from '../src/content/servicePagesData.mjs';
 import { ADVOCATE_NAP, buildPersonEntity, buildLegalServiceEntity, buildWebSiteEntity, AREA_SERVED, getServiceAreaServed, buildServicePageSchema } from '../src/seo/entity.js';
 import { LOCAL_AREA_LIST } from '../src/data/localAreas.js';
+import { renderInlineMarkdown, stripMarkdownMarkers } from '../src/utils/sanitizeHtml.js';
 import { UTTARA_FAQS_EN, UTTARA_FAQS_BN } from '../src/data/uttaraFaqs.js';
 import { CONTACT_FAQS_EN, CONTACT_FAQS_BN } from '../src/data/contactFaqs.js';
 
@@ -203,8 +204,8 @@ function buildPage(base, { title, description, canonical, body, lang='en', extra
     : '';
   const staticFooter = !robots.includes('noindex')
     ? isBnPage
-      ? `\n<footer aria-label="ফুটার"><p><strong>এডভোকেট মোঃ শাহ আলম</strong> — সুপ্রিম কোর্ট অব বাংলাদেশ ও ঢাকা জজ কোর্ট (১০+ বছরের অভিজ্ঞতা)।</p><p>উত্তরা চেম্বার: বাড়ি ৪৬, রোড ৬/বি, সেক্টর ১২, উত্তরা পশ্চিম, ঢাকা ১২৩০ · জজ কোর্ট চেম্বার: আইনজীবী সমিতি ভবন, ৪র্থ তলা, ৬/৭ কোর্ট হাউস স্ট্রিট, কোতোয়ালি, ঢাকা-১১০০ · ফোন: <a href="tel:+8801712655546">+880 1712-655546</a> · হোয়াটসঅ্যাপ: <a href="https://wa.me/8801955802007">+880 1955-802007</a> · ইমেইল: contact@advmdshahalam.me</p><p>অফিস সময়: রবিবার – বৃহস্পতিবার: সকাল ৮:০০ – রাত ১০:০০; শুক্র – শনিবার (উত্তরা চেম্বার): সকাল ১০:০০ – রাত ১০:০০</p><nav aria-label="স্থানীয় চেম্বার এলাকা"><a href="/bn/uttara-lawyer">উত্তরা আইনজীবী</a> &middot; <a href="/bn/gulshan-lawyer">গুলশান আইনজীবী</a> &middot; <a href="/bn/banani-lawyer">বনানী আইনজীবী</a> &middot; <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা আবাসিক এলাকা আইনজীবী</a> &middot; <a href="/uttara-lawyer">Uttara Lawyer</a> &middot; <a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/privacy-policy">গোপনীয়তা নীতি</a> &middot; <a href="/terms-of-service">ব্যবহারের শর্তাবলী</a></nav></footer>`
-      : `\n<footer aria-label="Footer"><p><strong>Advocate Md. Shah Alam</strong> — Supreme Court of Bangladesh &amp; Dhaka Judge Court (10+ years of experience).</p><p>Uttara Chamber: House 46, Road 6/B, Sector 12, Uttara West, Dhaka 1230 · Judge Court Chamber: Ainjeebi Samity Bhaban, 4th Floor, 6/7 Court House Street, Kotwali, Dhaka-1100 · Phone: <a href="tel:+8801712655546">+880 1712-655546</a> · WhatsApp: <a href="https://wa.me/8801955802007">+880 1955-802007</a> · Email: contact@advmdshahalam.me</p><p>Office Hours: Sunday – Thursday: 8:00 AM – 10:00 PM; Friday – Saturday (Uttara Chamber): 10:00 AM – 10:00 PM</p><nav aria-label="Local Areas"><a href="/uttara-lawyer">Uttara Lawyer</a> &middot; <a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/bn/uttara-lawyer">উত্তরা আইনজীবী</a> &middot; <a href="/bn/gulshan-lawyer">গুলশান আইনজীবী</a> &middot; <a href="/bn/banani-lawyer">বনানী আইনজীবী</a> &middot; <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা আবাসিক এলাকা আইনজীবী</a> &middot; <a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms-of-service">Terms of Service</a></nav></footer>`
+      ? `\n<footer aria-label="ফুটার"><p><strong>এডভোকেট মোঃ শাহ আলম</strong> — সুপ্রিম কোর্ট অব বাংলাদেশ ও ঢাকা জজ কোর্ট (১০+ বছরের অভিজ্ঞতা)।</p><p>উত্তরা চেম্বার: বাড়ি ৪৬, রোড ৬/বি, সেক্টর ১২, উত্তরা পশ্চিম, ঢাকা ১২৩০ · জজ কোর্ট চেম্বার: আইনজীবী সমিতি ভবন, ৪র্থ তলা, ৬/৭ কোর্ট হাউস স্ট্রিট, কোতোয়ালি, ঢাকা-১১০০ · ফোন: <a href="tel:+8801712655546">+880 1712-655546</a> · হোয়াটসঅ্যাপ: <a href="https://wa.me/8801955802007">+880 1955-802007</a> · ইমেইল: contact@advmdshahalam.me</p><p>অফিস সময়: রবিবার – বৃহস্পতিবার: সকাল ৮:০০ – রাত ১০:০০; শুক্র – শনিবার (উত্তরা চেম্বার): সকাল ১০:০০ – রাত ১০:০০</p><nav aria-label="স্থানীয় চেম্বার এলাকা"><a href="/bn/uttara-lawyer">উত্তরা আইনজীবী</a> &middot; <a href="/bn/gulshan-lawyer">গুলশান আইনজীবী</a> &middot; <a href="/bn/banani-lawyer">বনানী আইনজীবী</a> &middot; <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা আবাসিক এলাকা আইনজীবী</a> &middot; <a href="/bn/turag-lawyer">তুরাগ আইনজীবী</a> &middot; <a href="/bn/dakshinkhan-lawyer">দক্ষিণখান আইনজীবী</a> &middot; <a href="/bn/airport-lawyer">বিমানবন্দর এলাকা আইনজীবী</a> &middot; <a href="/bn/mirpur-lawyer">মিরপুর আইনজীবী</a> &middot; <a href="/uttara-lawyer">Uttara Lawyer</a> &middot; <a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/turag-lawyer">Turag Lawyer</a> &middot; <a href="/dakshinkhan-lawyer">Dakshinkhan Lawyer</a> &middot; <a href="/airport-lawyer">Airport Area Lawyer</a> &middot; <a href="/mirpur-lawyer">Mirpur Lawyer</a> &middot; <a href="/privacy-policy">গোপনীয়তা নীতি</a> &middot; <a href="/terms-of-service">ব্যবহারের শর্তাবলী</a></nav></footer>`
+      : `\n<footer aria-label="Footer"><p><strong>Advocate Md. Shah Alam</strong> — Supreme Court of Bangladesh &amp; Dhaka Judge Court (10+ years of experience).</p><p>Uttara Chamber: House 46, Road 6/B, Sector 12, Uttara West, Dhaka 1230 · Judge Court Chamber: Ainjeebi Samity Bhaban, 4th Floor, 6/7 Court House Street, Kotwali, Dhaka-1100 · Phone: <a href="tel:+8801712655546">+880 1712-655546</a> · WhatsApp: <a href="https://wa.me/8801955802007">+880 1955-802007</a> · Email: contact@advmdshahalam.me</p><p>Office Hours: Sunday – Thursday: 8:00 AM – 10:00 PM; Friday – Saturday (Uttara Chamber): 10:00 AM – 10:00 PM</p><nav aria-label="Local Areas"><a href="/uttara-lawyer">Uttara Lawyer</a> &middot; <a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/turag-lawyer">Turag Lawyer</a> &middot; <a href="/dakshinkhan-lawyer">Dakshinkhan Lawyer</a> &middot; <a href="/airport-lawyer">Airport Area Lawyer</a> &middot; <a href="/mirpur-lawyer">Mirpur Lawyer</a> &middot; <a href="/bn/uttara-lawyer">উত্তরা আইনজীবী</a> &middot; <a href="/bn/gulshan-lawyer">গুলশান আইনজীবী</a> &middot; <a href="/bn/banani-lawyer">বনানী আইনজীবী</a> &middot; <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা আবাসিক এলাকা আইনজীবী</a> &middot; <a href="/bn/turag-lawyer">তুরাগ আইনজীবী</a> &middot; <a href="/bn/dakshinkhan-lawyer">দক্ষিণখান আইনজীবী</a> &middot; <a href="/bn/airport-lawyer">বিমানবন্দর এলাকা আইনজীবী</a> &middot; <a href="/bn/mirpur-lawyer">মিরপুর আইনজীবী</a> &middot; <a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms-of-service">Terms of Service</a></nav></footer>`
     : '';
 
   // Hidden from users, visible to crawlers — no flash, no layout shift
@@ -281,7 +282,7 @@ function buildPillarAndTableHtml(post, lang) {
   const tableHtml = qaTable ? `<div style="margin:20px 0">
     <h2 style="font-size:18px;font-weight:700;margin-bottom:8px">${escHtml(qaTable.heading)}</h2>
     <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0">
-      <thead><tr style="background:#0f172a;color:#fff"><th style="padding:10px;text-align:left">${lang === 'bn' ? 'বিষয় / শর্ত' : 'Key Legal Aspect'}</th><th style="padding:10px;text-align:left">${lang === 'bn' ? 'সরকারি নিয়ম, ফি ও আইন (২০২৬)' : 'Official Rule, Fee & Law (2026)'}</th></tr></thead>
+      <thead><tr style="background:#0f172a;color:#fff"><th style="padding:10px;text-align:left">${lang === 'bn' ? 'বিষয় / শর্ত' : 'Key Legal Aspect'}</th><th style="padding:10px;text-align:left">${lang === 'bn' ? 'আইন ও সরকারি প্রক্রিয়া (২০২৬)' : 'Governing Law & Official Procedure (2026)'}</th></tr></thead>
       <tbody>${qaTable.rows.map(([k, v]) => `<tr><td style="padding:10px;border-bottom:1px solid #e2e8f0;font-weight:700">${escHtml(k)}</td><td style="padding:10px;border-bottom:1px solid #e2e8f0">${escHtml(v)}</td></tr>`).join('')}</tbody>
     </table>
     ${qaTable.portal ? `<p style="font-size:13px;margin-top:6px"><a href="${qaTable.portal.url}" target="_blank" rel="noopener noreferrer">${escHtml(qaTable.portal.label)}</a></p>` : ''}
@@ -316,7 +317,7 @@ function buildPostBody(post, postBySlug = new Map()) {
     let secHtml = `
     <section id="s${i}" style="margin-bottom:32px">
       <h2 style="font-size:22px;font-weight:700;margin-bottom:12px;color:#111">${escHtml(s.h2 || s.heading || s.title || '')}</h2>
-      <div style="font-size:15px;color:#333">${s.content||''}</div>
+      <div style="font-size:15px;color:#333">${renderInlineMarkdown(s.content||'')}</div>
     </section>`;
     if (i === 0 && inlineCrossHtml) secHtml += inlineCrossHtml;
     if (i === midIndex && (post.sections || []).length >= 2) secHtml += MID_ARTICLE_LEAD_EN;
@@ -326,8 +327,8 @@ function buildPostBody(post, postBySlug = new Map()) {
   const faqs = (post.faqs||[]).length ? `<section style="margin-top:32px">
     <h2 style="font-size:22px;font-weight:700;margin-bottom:16px">Frequently Asked Questions</h2>
     ${post.faqs.map(f=>`<div style="margin-bottom:16px;padding:12px 16px;background:#f9f9f9;border-radius:8px">
-      <strong style="color:#111">${escHtml(f.question || f.q || '')}</strong>
-      <p style="margin:6px 0 0;color:#444;font-size:14px">${escHtml(f.answer || f.a || '')}</p></div>`).join('')}
+      <strong style="color:#111">${renderInlineMarkdown(escHtml(f.question || f.q || ''))}</strong>
+      <p style="margin:6px 0 0;color:#444;font-size:14px">${renderInlineMarkdown(escHtml(f.answer || f.a || ''))}</p></div>`).join('')}
     </section>` : '';
 
   const relatedArticlesHtml = (footerCross.length || hubTopic) ? `<section aria-label="Related Articles" style="margin-top:28px;padding:18px 20px;background:#F7F8FA;border-radius:10px;border:1px solid #CBD5E1">
@@ -339,7 +340,7 @@ function buildPostBody(post, postBySlug = new Map()) {
     </ul>
   </section>` : '';
 
-  const directAnswerText = (post.directAnswer || (post.heroIntro || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).split(/\s+/).slice(0, 58).join(' ');
+  const directAnswerText = stripMarkdownMarkers(post.directAnswer || (post.heroIntro || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).split(/\s+/).slice(0, 58).join(' ');
   const directAnswer = directAnswerText ? `<p class="direct-answer"><strong>Quick Legal Answer:</strong> ${escHtml(directAnswerText)}${directAnswerText.endsWith('.') ? '' : '...'}</p>` : '';
 
   const breadcrumbNav = `<nav aria-label="Breadcrumb" style="font-size:13px;color:#475569;margin-bottom:14px">
@@ -351,7 +352,7 @@ function buildPostBody(post, postBySlug = new Map()) {
     <div class="bpbn-intro-badge" style="font-size:13px;font-weight:800;color:#0B1220">Legal Insights &amp; Executive Brief</div>
     <div style="font-size:13px;font-weight:700"><a href="tel:01712655546" style="color:#132A4A">Direct Call: 01712655546</a> &middot; <a href="https://wa.me/8801712655546" rel="noopener noreferrer" style="color:#15803D">WhatsApp Consultation</a></div>
   </div>
-  <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.75">${escHtml(post.heroIntro)}</div>
+  <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.75">${renderInlineMarkdown(escHtml(post.heroIntro))}</div>
 </div>` : '';
 
   return `${breadcrumbNav}
@@ -382,9 +383,9 @@ function buildBnPostBody(post, postBySlug = new Map()) {
   </aside>` : '';
 
   const quickAns = post.quickAnswer ? `<div style="background:#f0fdf4;border-left:4px solid #16a34a;padding:16px 20px;border-radius:8px;margin-bottom:28px">
-    <strong style="color:#166534;font-size:16px">${escHtml(post.quickAnswer.heading || '⚡ এক নজরে')}</strong>
+    <strong style="color:#166534;font-size:16px">${renderInlineMarkdown(escHtml(post.quickAnswer.heading || '⚡ এক নজরে'))}</strong>
     <ul style="margin-top:8px;padding-left:20px;color:#14532d;line-height:1.8">
-      ${(post.quickAnswer.points || []).map(p => `<li>${escHtml(p)}</li>`).join('')}
+      ${(post.quickAnswer.points || []).map(p => `<li>${renderInlineMarkdown(escHtml(p))}</li>`).join('')}
     </ul>
   </div>` : '';
 
@@ -402,7 +403,7 @@ function buildBnPostBody(post, postBySlug = new Map()) {
     let secHtml = `
     <section id="s${i}" style="margin-bottom:32px">
       <h2 style="font-size:22px;font-weight:700;margin-bottom:12px;color:#111">${escHtml(s.heading || s.h2 || s.title || '')}</h2>
-      <div style="font-size:15px;color:#333;line-height:1.8">${s.content || ''}</div>
+      <div style="font-size:15px;color:#333;line-height:1.8">${renderInlineMarkdown(s.content || '')}</div>
     </section>`;
     if (i === 0 && inlineCrossHtml) secHtml += inlineCrossHtml;
     if (i === midIndex && (post.sections || []).length >= 2) secHtml += MID_ARTICLE_LEAD_BN;
@@ -412,8 +413,8 @@ function buildBnPostBody(post, postBySlug = new Map()) {
   const faqs = (post.faqs || []).length ? `<section style="margin-top:32px">
     <h2 style="font-size:22px;font-weight:700;margin-bottom:16px;color:#111">সাধারণ প্রশ্নোত্তর (FAQ)</h2>
     ${post.faqs.map(f => `<div style="margin-bottom:16px;padding:14px 18px;background:#f9f9f9;border-radius:8px;border:1px solid #eee">
-      <strong style="color:#111">${escHtml(f.question || f.q || '')}</strong>
-      <p style="margin:6px 0 0;color:#444;font-size:14px;line-height:1.7">${escHtml(f.answer || f.a || '')}</p></div>`).join('')}
+      <strong style="color:#111">${renderInlineMarkdown(escHtml(f.question || f.q || ''))}</strong>
+      <p style="margin:6px 0 0;color:#444;font-size:14px;line-height:1.7">${renderInlineMarkdown(escHtml(f.answer || f.a || ''))}</p></div>`).join('')}
     </section>` : '';
 
   const relatedArticlesHtmlBn = (footerCross.length || hubTopic) ? `<section aria-label="সংশ্লিষ্ট নিবন্ধ" style="margin-top:28px;padding:18px 20px;background:#F7F8FA;border-radius:10px;border:1px solid #CBD5E1">
@@ -425,7 +426,7 @@ function buildBnPostBody(post, postBySlug = new Map()) {
     </ul>
   </section>` : '';
 
-  const directAnswerBnText = (post.directAnswer || (post.heroIntro || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).split(/\s+/).slice(0, 58).join(' ');
+  const directAnswerBnText = stripMarkdownMarkers(post.directAnswer || (post.heroIntro || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).split(/\s+/).slice(0, 58).join(' ');
   const directAnswerBn = directAnswerBnText ? `<p class="direct-answer"><strong>সংক্ষিপ্ত আইনি উত্তর:</strong> ${escHtml(directAnswerBnText)}${directAnswerBnText.endsWith('।') ? '' : '...'}</p>` : '';
 
   const breadcrumbNavBn = `<nav aria-label="Breadcrumb" style="font-size:13px;color:#475569;margin-bottom:14px">
@@ -437,7 +438,7 @@ function buildBnPostBody(post, postBySlug = new Map()) {
     <div class="bpbn-intro-badge" style="font-size:13px;font-weight:800;color:#0B1220">বিজ্ঞ আইনজীবীর আইনি পর্যবেক্ষণ ও সারসংক্ষেপ</div>
     <div style="font-size:13px;font-weight:700"><a href="tel:01712655546" style="color:#132A4A">জরুরি পরামর্শ: 01712655546</a> &middot; <a href="https://wa.me/8801712655546" rel="noopener noreferrer" style="color:#15803D">WhatsApp পরামর্শ</a></div>
   </div>
-  <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.8">${escHtml(post.heroIntro)}</div>
+  <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.8">${renderInlineMarkdown(escHtml(post.heroIntro))}</div>
 </div>` : '';
 
   return `${breadcrumbNavBn}
@@ -1998,7 +1999,16 @@ ${buildServiceSchema(`${BASE}/bn/services/${slug}`, bnData, 'bn')}`;
       const matched = list.filter(p => rx.test(`${p.slug} ${p.title} ${p.category || ''}`));
       const title = langKey === 'en' ? `${hub.en} | Adv. Shah Alam` : `${hub.bn} | এডভোকেট শাহ আলম`;
       const h1 = langKey === 'en' ? hub.en : hub.bn;
-      const itemsHtml = matched.map(p => `<li style="margin:8px 0"><a href="${prefix}/${p.slug}" style="color:#132A4A;font-weight:600">${escHtml(p.title)}</a></li>`).join('');
+      const itemsHtml = matched.map(p => {
+        const rawExcerpt = stripMarkdownMarkers((p.metaDescription || p.heroIntro || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
+        const excerpt = rawExcerpt.length > 220 ? `${rawExcerpt.slice(0, 217)}…` : rawExcerpt;
+        const metaLine = [p.publishedDate, p.readTime].filter(Boolean).join(' · ');
+        return `<article style="margin:0 0 14px;padding:14px 16px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px">
+          <h3 style="font-size:16px;font-weight:700;margin:0 0 6px"><a href="${prefix}/${p.slug}" style="color:#132A4A;text-decoration:none">${escHtml(evergreenYear(p.title))}</a></h3>
+          ${metaLine ? `<p style="font-size:12px;color:#64748B;margin:0 0 6px">${escHtml(metaLine)}</p>` : ''}
+          ${excerpt ? `<p style="font-size:14px;color:#334155;line-height:1.65;margin:0">${escHtml(excerpt)}</p>` : ''}
+        </article>`;
+      }).join('\n');
       const hubSchema = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -2037,7 +2047,7 @@ ${buildServiceSchema(`${BASE}/bn/services/${slug}`, bnData, 'bn')}`;
   ? '<strong>First Consultation is Free.</strong> Share a brief summary of your case on WhatsApp (+880 1955-802007) or phone (+880 1712-655546) with zero advance payment. Formal chamber fees apply only if you visit the Uttara Sector 12 or Dhaka Judge Court chamber with documents for drafting or court representation.'
   : '<strong>প্রথম পরামর্শ ফ্রি।</strong> কোনো অগ্রিম ফি ছাড়াই WhatsApp (+880 1955-802007) বা ফোনে (+880 1712-655546) আপনার মামলার প্রাথমিক তথ্য জানিয়ে মতামত নিন। কাগজপত্র নিয়ে উত্তরা বা ঢাকা জজ কোর্ট চেম্বারে সাক্ষাৎ করলে তখন চেম্বার ফি প্রযোজ্য হবে।'}</div>
 <p style="margin:12px 0 20px"><a href="${svcPrefix}/${hub.service}" style="color:#132A4A;font-weight:700">${langKey === 'en' ? 'View Practice Area & Consult Advocate →' : 'মূল আইনি সেবা ও পরামর্শ দেখুন →'}</a></p>
-<ul>${itemsHtml}</ul>
+<section aria-label="${escHtml(h1)} Articles">${itemsHtml}</section>
 <section style="margin-top:28px;padding-top:20px;border-top:1px solid #E2E8F0;color:#334155;font-size:14px;line-height:1.8">
   <h2 style="font-size:19px;font-weight:700;color:#0B1220;margin-bottom:10px">${langKey === 'en' ? `How We Handle ${escHtml(hub.en)} Cases in Bangladesh` : `${escHtml(hub.bn)} সংক্রান্ত মামলায় আমাদের আইনি সহায়তা`}</h2>
   <p style="margin-bottom:10px">${langKey === 'en'
