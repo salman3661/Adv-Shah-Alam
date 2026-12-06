@@ -1520,12 +1520,18 @@ input, select, textarea {
   border-radius: 12px;
 }
 
-/* Contain Google AdSense Auto Ads containers without forcing 250px shifts on unfilled/dynamic inserts (v14.1) */
+/* Prevent dynamically-injected Auto Ads containers from shifting in-flow content (all pages serve height-locked manual .ad-slot-reserved units) */
 div.google-auto-placed {
-  display: block;
-  max-height: 250px !important;
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
   overflow: hidden !important;
-  contain: layout paint !important;
+  contain: strict !important;
+  pointer-events: none !important;
 }
 
 
