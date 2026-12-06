@@ -7,14 +7,28 @@ export const AREA_SERVED = [
     name: 'Uttara Model Town, Dhaka',
     description: 'Sectors 1–17, Uttara West and Uttara East',
   },
+  { '@type': 'Place', name: 'Uttara, Dhaka' },
   { '@type': 'Place', name: 'Uttara West, Dhaka' },
   { '@type': 'Place', name: 'Uttara East, Dhaka' },
   { '@type': 'Place', name: 'Gulshan, Dhaka' },
   { '@type': 'Place', name: 'Banani, Dhaka' },
-  { '@type': 'Place', name: 'Bashundhara Residential Area, Dhaka' },
+  { '@type': 'Place', name: 'Bashundhara R/A, Dhaka' },
   { '@type': 'Place', name: 'Turag, Dhaka' },
   { '@type': 'Place', name: 'Dakshinkhan, Dhaka' },
   { '@type': 'Place', name: 'Airport, Dhaka' },
+  { '@type': 'Place', name: 'Mirpur, Dhaka' },
+  { '@type': 'Country', name: 'Bangladesh' },
+];
+
+export const EIGHT_MONEY_AREAS = [
+  { '@type': 'Place', name: 'Uttara' },
+  { '@type': 'Place', name: 'Gulshan' },
+  { '@type': 'Place', name: 'Banani' },
+  { '@type': 'Place', name: 'Bashundhara R/A' },
+  { '@type': 'Place', name: 'Turag' },
+  { '@type': 'Place', name: 'Dakshinkhan' },
+  { '@type': 'Place', name: 'Airport' },
+  { '@type': 'Place', name: 'Mirpur' },
   { '@type': 'Country', name: 'Bangladesh' },
 ];
 
@@ -22,48 +36,59 @@ const placeList = (names) => names.map((name) => ({ '@type': 'Place', name }));
 
 export const SERVICE_AREAS = {
   criminal: placeList([
-    'Uttara West Police Station Jurisdiction, Dhaka',
-    'Uttara East Police Station Jurisdiction, Dhaka',
-    'Airport (Bimanbandar) Police Station Jurisdiction, Dhaka',
-    'Turag Police Station Jurisdiction, Dhaka',
-    'Dakshinkhan Police Station Jurisdiction, Dhaka',
+    'Uttara',
+    'Gulshan',
+    'Banani',
+    'Bashundhara R/A',
+    'Turag',
+    'Dakshinkhan',
+    'Airport',
+    'Mirpur',
   ]),
   land: placeList([
-    'DNCC Ward 1 (Uttara Sectors 1–10), Dhaka',
-    'DNCC Ward 51–54 (Uttara Sectors 11–14, Baunia, Diabari, Kamarpara), Dhaka',
-    'Bashundhara Residential Area, Dhaka',
-    'Gulshan, Dhaka',
-    'Banani, Dhaka',
+    'Uttara',
+    'Gulshan',
+    'Banani',
+    'Bashundhara R/A',
+    'Turag',
+    'Dakshinkhan',
+    'Airport',
+    'Mirpur',
   ]),
   family: placeList([
-    'Uttara Sectors 1–17, Dhaka',
-    'Gulshan, Dhaka',
-    'Banani, Dhaka',
-    'Turag, Dhaka',
-    'Dakshinkhan, Dhaka',
+    'Uttara',
+    'Gulshan',
+    'Banani',
+    'Bashundhara R/A',
+    'Turag',
+    'Dakshinkhan',
+    'Airport',
+    'Mirpur',
   ]),
   rent: placeList([
-    'Uttara, Dhaka',
-    'Gulshan, Dhaka',
-    'Banani, Dhaka',
-    'Bashundhara Residential Area, Dhaka',
-    'Mirpur, Dhaka',
+    'Uttara',
+    'Gulshan',
+    'Banani',
+    'Bashundhara R/A',
+    'Turag',
+    'Dakshinkhan',
+    'Airport',
+    'Mirpur',
   ]),
   corporate: placeList([
-    'Banani, Dhaka',
-    'Gulshan, Dhaka',
-    'Bashundhara Residential Area, Dhaka',
-    'Uttara, Dhaka',
+    'Uttara',
+    'Gulshan',
+    'Banani',
+    'Bashundhara R/A',
+    'Turag',
+    'Dakshinkhan',
+    'Airport',
+    'Mirpur',
   ]),
 };
 
-export function getServiceAreaServed(key = '') {
-  const k = String(key).toLowerCase();
-  if (/criminal|bail/.test(k)) return [...SERVICE_AREAS.criminal, { '@type': 'Country', name: 'Bangladesh' }];
-  if (/land|property/.test(k)) return [...SERVICE_AREAS.land, { '@type': 'Country', name: 'Bangladesh' }];
-  if (/divorce|family/.test(k)) return [...SERVICE_AREAS.family, { '@type': 'Country', name: 'Bangladesh' }];
-  if (/company|corporate|tax/.test(k)) return [...SERVICE_AREAS.corporate, { '@type': 'Country', name: 'Bangladesh' }];
-  return AREA_SERVED;
+export function getServiceAreaServed() {
+  return EIGHT_MONEY_AREAS;
 }
 
 export const OFFER_CATALOG = {

@@ -5,7 +5,9 @@ import { MessageCircle, Phone, CheckCircle, ArrowLeft, ArrowRight, ChevronDown, 
 import { Link } from 'react-router-dom';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import AdSenseAd from './AdSenseAd';
-import { ADVOCATE_NAP, getServiceAreaServed } from '../seo/entity';
+import { ADVOCATE_NAP, OFFER_CATALOG, getServiceAreaServed } from '../seo/entity';
+import { SERVICE_IMAGE_SLOTS } from '../data/chamberImages';
+import ChamberImageSlot from './ChamberImageSlot';
 
 const BASE = 'https://www.advmdshahalam.me';
 const SERVICE_AD_SLOTS = {
@@ -100,6 +102,7 @@ const ServicePage = ({ data, ...legacyProps }) => {
                 },
                 openingHoursSpecification: ADVOCATE_NAP.openingHoursSpecification,
                 areaServed: getServiceAreaServed(slug || wwwCanonical || h1),
+                hasOfferCatalog: OFFER_CATALOG,
             },
             {
                 '@type': 'BreadcrumbList',
@@ -258,6 +261,31 @@ const ServicePage = ({ data, ...legacyProps }) => {
             </div>
 
             <article style={{ background: 'var(--bg)' }}>
+                {/* Chamber Image Slot + Relevant Local Area Desk Link (zero-CLS) */}
+                {SERVICE_IMAGE_SLOTS[computedSlug] && (
+                    <section className="py-6">
+                        <div className="container mx-auto px-6 max-w-5xl space-y-3">
+                            <ChamberImageSlot slot={SERVICE_IMAGE_SLOTS[computedSlug]} isBn={isBn} slotRole="service" />
+                            <div
+                                className="rounded-xl px-4 py-3 border flex flex-wrap items-center justify-between gap-2 text-sm"
+                                style={{ background: 'var(--surface)', borderColor: 'var(--card-border)', ...bnFontStyle }}
+                            >
+                                <span style={{ color: 'var(--text-secondary)' }}>
+                                    {isBn ? 'সংশ্লিষ্ট স্থানীয় চেম্বার ও থানা এখতিয়ার গাইড:' : 'Relevant Dhaka local chamber & jurisdiction guide:'}
+                                </span>
+                                <Link
+                                    to={isBn ? SERVICE_IMAGE_SLOTS[computedSlug].localAreaPathBn : SERVICE_IMAGE_SLOTS[computedSlug].localAreaPathEn}
+                                    className="font-semibold underline inline-flex items-center gap-1"
+                                    style={{ color: 'var(--accent)' }}
+                                >
+                                    <span>{isBn ? SERVICE_IMAGE_SLOTS[computedSlug].localAreaLabelBn : SERVICE_IMAGE_SLOTS[computedSlug].localAreaLabelEn}</span>
+                                    <ArrowRight size={14} aria-hidden="true" />
+                                </Link>
+                            </div>
+                        </div>
+                    </section>
+                )}
+
                 {/* At a Glance Strip */}
                 {atAGlance?.length > 0 && (
                     <section className="py-8 border-y" style={{ background: 'var(--surface)', borderColor: 'var(--card-border)' }}>

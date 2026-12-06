@@ -170,10 +170,8 @@
           var href = a.getAttribute('href') || '';
           var cta = a.dataset ? (a.dataset.cta || '') : '';
           var placement = a.dataset ? (a.dataset.placement || '') : '';
-          if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
-            track('whatsapp_click', { link_url: href, cta_name: cta || 'whatsapp', placement: placement || 'unspecified', page_path: location.pathname });
-          } else if (href.indexOf('tel:') === 0) {
-            track('call_click', { link_url: href, cta_name: cta || 'call', placement: placement || 'unspecified', page_path: location.pathname });
+          if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1 || href.indexOf('tel:') === 0) {
+            return;
           } else if (href.indexOf('/contact') !== -1 || cta === 'consult' || cta.indexOf('consult') !== -1) {
             track('consult_cta_click', { link_url: href || 'button', cta_name: cta || 'consult', placement: placement || 'unspecified', page_path: location.pathname });
           } else if (a.closest && a.closest('.adsbygoogle, .ad-slot-reserved')) {

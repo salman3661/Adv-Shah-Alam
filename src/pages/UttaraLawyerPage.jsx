@@ -5,6 +5,8 @@ import { Phone, MessageCircle, MapPin, Scale, ShieldCheck, ArrowRight, Clock } f
 import { telLink, waLink } from '../data/contactInfo';
 import { SITE_BASE } from '../seo/entity';
 import { UTTARA_FAQS_EN, UTTARA_FAQS_BN } from '../data/uttaraFaqs';
+import { LOCAL_AREA_IMAGE_SLOTS } from '../data/chamberImages';
+import ChamberImageSlot from '../components/ChamberImageSlot';
 
 const AREA_TABLE = [
   {
@@ -213,6 +215,9 @@ export default function UttaraLawyerPage({ lang = 'en' }) {
           </div>
         </header>
 
+        {/* Chamber Hero Image Slot (zero-CLS) */}
+        <ChamberImageSlot slot={LOCAL_AREA_IMAGE_SLOTS.uttara.hero} isBn={isBn} slotRole="hero" />
+
         {/* Quick Answer Table */}
         <section className="rounded-2xl p-6 sm:p-8 border" style={{ background: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>
           <h2 className="text-2xl font-bold mb-4">
@@ -358,6 +363,8 @@ export default function UttaraLawyerPage({ lang = 'en' }) {
           )}
         </section>
 
+        {/* Chamber Gallery Image Slot (zero-CLS) */}
+        <ChamberImageSlot slot={LOCAL_AREA_IMAGE_SLOTS.uttara.gallery} isBn={isBn} slotRole="gallery" />
 
         {/* Local FAQs */}
         <section className="rounded-2xl p-6 sm:p-8 border space-y-4" style={{ background: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>
