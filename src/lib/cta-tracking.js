@@ -42,40 +42,96 @@ export function resolveService(el, pathname = typeof window !== 'undefined' ? wi
   return explicit || 'general';
 }
 
+function isLocalLandingPath(pathname = '') {
+  return /^\/(?:bn\/)?(?:uttara|gulshan|banani|bashundhara-ra|turag|dakshinkhan|airport|mirpur)-lawyer\/?$/i.test(String(pathname || ''));
+}
+
+export function pushGaEvent(eventName, params = {}) {
+  if (typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+  }
+  window.gtag('event', eventName, params);
+}
+
 export function initCtaTracking() {
   if (typeof window === 'undefined' || initialized) return;
   initialized = true;
 
+  // Ensure dataLayer & gtag shim exist immediately so early clicks are never dropped
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+  }
+
   document.addEventListener(
     'click',
     (e) => {
-      const el = e.target?.closest?.('[data-cta],[data-placement]');
+      const el = e.target?.closest?.('a,button,[data-cta],[data-placement]');
       if (!el) return;
       const href = el.getAttribute('href') || '';
+      const hasCtaAttr = el.hasAttribute('data-cta') || el.hasAttribute('data-placement');
       const kind = href.startsWith('tel:')
         ? 'call'
-        : href.includes('wa.me')
+        : href.includes('wa.me') || href.includes('whatsapp.com')
           ? 'whatsapp'
           : href.startsWith('mailto:')
             ? 'email'
             : 'page';
+
+      if (!hasCtaAttr && kind !== 'call' && kind !== 'whatsapp') return;
+
       const pagePath = window.location.pathname;
       const area = resolveArea(el, pagePath);
       const service = resolveService(el, pagePath);
-      window.gtag?.('event', 'cta_click', {
-        cta_id: el.getAttribute('data-cta') || '',
-        placement: el.getAttribute('data-placement') || '',
-        cta_kind: kind,
-        page_path: pagePath,
-        page_lang: document.documentElement.lang || '',
-        area,
-        service,
-      });
-      if (!localConsultSent && area !== 'other' && (kind === 'whatsapp' || kind === 'call' || /consult|contact|chamber/i.test(el.getAttribute('data-cta') || ''))) {
-        localConsultSent = true;
-        window.gtag?.('event', 'local_consult_request', {
+      const source = el.getAttribute('data-source') || el.getAttribute('data-placement') || 'unspecified';
+      const isLocal = isLocalLandingPath(pagePath);
+
+      if (kind === 'call') {
+        const callParams = {
+          source,
+          cta_name: el.getAttribute('data-cta') || 'call',
+          page_path: pagePath,
+          link_url: href,
+        };
+        if (isLocal || el.getAttribute('data-area')) {
+          callParams.area = area;
+        }
+        pushGaEvent('call_click', callParams);
+      } else if (kind === 'whatsapp') {
+        const waParams = {
+          source,
+          cta_name: el.getAttribute('data-cta') || 'whatsapp',
+          page_path: pagePath,
+          link_url: href,
+          area,
+        };
+        pushGaEvent('whatsapp_click', waParams);
+      }
+
+      if (hasCtaAttr) {
+        pushGaEvent('cta_click', {
+          cta_id: el.getAttribute('data-cta') || '',
+          placement: el.getAttribute('data-placement') || '',
+          cta_kind: kind,
+          page_path: pagePath,
+          page_lang: document.documentElement.lang || '',
           area,
           service,
+        });
+      }
+
+      if (!localConsultSent && area !== 'other' && (kind === 'whatsapp' || kind === 'call' || /consult|contact|chamber/i.test(el.getAttribute('data-cta') || ''))) {
+        localConsultSent = true;
+        pushGaEvent('local_consult_request', {
+          area,
+          service,
+          source,
           page_path: pagePath,
         });
       }
@@ -92,7 +148,7 @@ export function initCtaTracking() {
       const pagePath = window.location.pathname;
       const area = resolveArea(f, pagePath);
       const service = subject || resolveService(f, pagePath);
-      window.gtag?.('event', 'consult_request', {
+      pushGaEvent('consult_request', {
         service,
         method: 'whatsapp',
         page_path: pagePath,
@@ -100,9 +156,10 @@ export function initCtaTracking() {
       });
       if (!localConsultSent && area !== 'other') {
         localConsultSent = true;
-        window.gtag?.('event', 'local_consult_request', {
+        pushGaEvent('local_consult_request', {
           area,
           service,
+          source: 'form_submit',
           page_path: pagePath,
         });
       }

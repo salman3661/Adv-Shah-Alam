@@ -5,6 +5,7 @@ import Header from './Header';
 import Footer from './Footer';
 import FloatingWhatsApp from './FloatingWhatsApp';
 import ReadingProgress from './ReadingProgress';
+import MobileStickyCallBar from './MobileStickyCallBar';
 
 const BASE = 'https://www.advmdshahalam.me';
 
@@ -262,6 +263,7 @@ const Layout = ({ children }) => {
             </main>
             <Footer />
             <FloatingWhatsApp />
+            <MobileStickyCallBar />
         </div>
     );
 };

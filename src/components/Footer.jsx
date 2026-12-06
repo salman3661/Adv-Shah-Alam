@@ -187,7 +187,10 @@ const Footer = () => {
                         <p className="text-xs mb-1" style={{ color: 'var(--footer-text-2)' }}>
                             © {currentYear} {siteInfo.advocateName}. All Rights Reserved.
                         </p>
-                        <div className="flex gap-3 justify-center mt-1">
+                        <div className="flex flex-wrap gap-3 justify-center mt-1">
+                            <Link to={isBn ? '/bn/updates' : '/updates'} className="text-xs hover:underline"
+                                style={{ color: 'var(--footer-muted)' }}>{isBn ? 'চেম্বার আপডেট' : 'Chamber Updates'}</Link>
+                            <span className="text-xs" style={{ color: 'var(--footer-muted)' }}>|</span>
                             <Link to="/privacy-policy" className="text-xs hover:underline"
                                 style={{ color: 'var(--footer-muted)' }}>Privacy Policy</Link>
                             <span className="text-xs" style={{ color: 'var(--footer-muted)' }}>|</span>

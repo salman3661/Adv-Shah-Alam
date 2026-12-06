@@ -26,11 +26,13 @@ import { buildEntityGraph, buildHreflang, jsonLd, resolveMasterPillar, resolveQu
 import { evergreenYear } from '../src/utils/evergreenYear.mjs';
 import { GOOGLE_REVIEW_URL, REVIEW_CONTENT } from '../src/content/reviewContent.mjs';
 import { SERVICE_PAGES_EN, SERVICE_PAGES_BN } from '../src/content/servicePagesData.mjs';
-import { ADVOCATE_NAP, buildPersonEntity, buildLegalServiceEntity, buildWebSiteEntity, AREA_SERVED, getServiceAreaServed, buildServicePageSchema } from '../src/seo/entity.js';
+import { ADVOCATE_NAP, OFFER_CATALOG, EIGHT_MONEY_AREAS, buildPersonEntity, buildLegalServiceEntity, buildWebSiteEntity, AREA_SERVED, getServiceAreaServed, buildServicePageSchema } from '../src/seo/entity.js';
 import { LOCAL_AREA_LIST } from '../src/data/localAreas.js';
 import { renderInlineMarkdown, stripMarkdownMarkers } from '../src/utils/sanitizeHtml.js';
 import { UTTARA_FAQS_EN, UTTARA_FAQS_BN } from '../src/data/uttaraFaqs.js';
 import { CONTACT_FAQS_EN, CONTACT_FAQS_BN } from '../src/data/contactFaqs.js';
+import { CHAMBER_UPDATES } from '../src/data/chamberUpdates.js';
+import { LOCAL_AREA_IMAGE_SLOTS, SERVICE_IMAGE_SLOTS } from '../src/data/chamberImages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT   = path.resolve(__dirname, '..');
@@ -197,20 +199,26 @@ function buildPage(base, { title, description, canonical, body, lang='en', extra
 
   // Semantic <header> + <footer> matching Navbar.jsx & Footer.jsx (replaced cleanly on React mount -> 0 hydration duplication)
   const isBnPage = lang === 'bn';
+  const currentPath = cleanCanonical ? (cleanCanonical.replace(BASE, '') || '/') : '';
+  const stripSelfLink = (htmlStr) => {
+    if (!currentPath) return htmlStr;
+    const escaped = currentPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return htmlStr.replace(new RegExp(`<a\\b[^>]*\\bhref=["'](?:https:\\/\\/www\\.advmdshahalam\\.me)?${escaped}["'][^>]*>([\\s\\S]*?)<\\/a>`, 'gi'), '<span>$1</span>');
+  };
   const staticHeader = !robots.includes('noindex')
-    ? isBnPage
-      ? `<header aria-label="প্রধান নেভিগেশন"><nav><a href="/">এডভোকেট মোঃ শাহ আলম</a> · <a href="/">হোম</a> · <a href="/advocate-md-shah-alam">আইনজীবী সম্পর্কে</a> · <a href="/bn/services/criminal-lawyer">ফৌজদারি</a> · <a href="/bn/services/bail-lawyer">জামিন</a> · <a href="/bn/services/divorce-lawyer">তালাক ও পারিবারিক</a> · <a href="/bn/services/land-lawyer">ভূমি ও জমি</a> · <a href="/bn/uttara-lawyer">উত্তরা চেম্বার</a> · <a href="/bn/blog">বাংলা ব্লগ</a> · <a href="/nrb-legal-help">NRB সহায়তা</a> · <a href="/bn/contact">যোগাযোগ</a></nav></header>\n`
-      : `<header aria-label="Main navigation"><nav><a href="/en">Advocate Md. Shah Alam</a> · <a href="/en">Home</a> · <a href="/advocate-md-shah-alam">About</a> · <a href="/services/criminal-lawyer">Criminal</a> · <a href="/services/bail-lawyer">Bail</a> · <a href="/services/divorce-lawyer">Divorce &amp; Family</a> · <a href="/services/land-lawyer">Land &amp; Property</a> · <a href="/uttara-lawyer">Uttara Chamber</a> · <a href="/blog">Blog</a> · <a href="/nrb-legal-help">NRB Legal Help</a> · <a href="/contact">Contact</a></nav></header>\n`
+    ? stripSelfLink(isBnPage
+      ? `<header aria-label="প্রধান নেভিগেশন"><nav><a href="/">হোম</a> · <a href="/advocate-md-shah-alam">আইনজীবী</a> · <a href="/bn/services/criminal-lawyer">ফৌজদারি</a> · <a href="/bn/services/bail-lawyer">জামিন</a> · <a href="/bn/services/divorce-lawyer">তালাক</a> · <a href="/bn/services/land-lawyer">জমি</a> · <a href="/bn/uttara-lawyer">উত্তরা</a> · <a href="/bn/blog">ব্লগ</a> · <a href="/bn/updates">আপডেট</a> · <a href="/nrb-legal-help">NRB</a> · <a href="/bn/contact">যোগাযোগ</a></nav></header>\n`
+      : `<header aria-label="Main navigation"><nav><a href="/en">Home</a> · <a href="/advocate-md-shah-alam">About</a> · <a href="/services/criminal-lawyer">Criminal</a> · <a href="/services/bail-lawyer">Bail</a> · <a href="/services/divorce-lawyer">Divorce</a> · <a href="/services/land-lawyer">Land</a> · <a href="/uttara-lawyer">Uttara</a> · <a href="/blog">Blog</a> · <a href="/updates">Updates</a> · <a href="/nrb-legal-help">NRB</a> · <a href="/contact">Contact</a></nav></header>\n`)
     : '';
   const staticFooter = !robots.includes('noindex')
-    ? isBnPage
-      ? `\n<footer aria-label="ফুটার"><p><strong>এডভোকেট মোঃ শাহ আলম</strong> — সুপ্রিম কোর্ট অব বাংলাদেশ ও ঢাকা জজ কোর্ট (১০+ বছরের অভিজ্ঞতা)।</p><p>উত্তরা চেম্বার: বাড়ি ৪৬, রোড ৬/বি, সেক্টর ১২, উত্তরা পশ্চিম, ঢাকা ১২৩০ · জজ কোর্ট চেম্বার: আইনজীবী সমিতি ভবন, ৪র্থ তলা, ৬/৭ কোর্ট হাউস স্ট্রিট, কোতোয়ালি, ঢাকা-১১০০ · ফোন: <a href="tel:+8801712655546">+880 1712-655546</a> · হোয়াটসঅ্যাপ: <a href="https://wa.me/8801955802007">+880 1955-802007</a> · ইমেইল: contact@advmdshahalam.me</p><p>অফিস সময়: রবিবার – বৃহস্পতিবার: সকাল ৮:০০ – রাত ১০:০০; শুক্র – শনিবার (উত্তরা চেম্বার): সকাল ১০:০০ – রাত ১০:০০</p><nav aria-label="স্থানীয় চেম্বার এলাকা"><a href="/bn/uttara-lawyer">উত্তরা আইনজীবী</a> &middot; <a href="/bn/gulshan-lawyer">গুলশান আইনজীবী</a> &middot; <a href="/bn/banani-lawyer">বনানী আইনজীবী</a> &middot; <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা আবাসিক এলাকা আইনজীবী</a> &middot; <a href="/bn/turag-lawyer">তুরাগ আইনজীবী</a> &middot; <a href="/bn/dakshinkhan-lawyer">দক্ষিণখান আইনজীবী</a> &middot; <a href="/bn/airport-lawyer">বিমানবন্দর এলাকা আইনজীবী</a> &middot; <a href="/bn/mirpur-lawyer">মিরপুর আইনজীবী</a> &middot; <a href="/uttara-lawyer">Uttara Lawyer</a> &middot; <a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/turag-lawyer">Turag Lawyer</a> &middot; <a href="/dakshinkhan-lawyer">Dakshinkhan Lawyer</a> &middot; <a href="/airport-lawyer">Airport Area Lawyer</a> &middot; <a href="/mirpur-lawyer">Mirpur Lawyer</a> &middot; <a href="/privacy-policy">গোপনীয়তা নীতি</a> &middot; <a href="/terms-of-service">ব্যবহারের শর্তাবলী</a></nav></footer>`
-      : `\n<footer aria-label="Footer"><p><strong>Advocate Md. Shah Alam</strong> — Supreme Court of Bangladesh &amp; Dhaka Judge Court (10+ years of experience).</p><p>Uttara Chamber: House 46, Road 6/B, Sector 12, Uttara West, Dhaka 1230 · Judge Court Chamber: Ainjeebi Samity Bhaban, 4th Floor, 6/7 Court House Street, Kotwali, Dhaka-1100 · Phone: <a href="tel:+8801712655546">+880 1712-655546</a> · WhatsApp: <a href="https://wa.me/8801955802007">+880 1955-802007</a> · Email: contact@advmdshahalam.me</p><p>Office Hours: Sunday – Thursday: 8:00 AM – 10:00 PM; Friday – Saturday (Uttara Chamber): 10:00 AM – 10:00 PM</p><nav aria-label="Local Areas"><a href="/uttara-lawyer">Uttara Lawyer</a> &middot; <a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/turag-lawyer">Turag Lawyer</a> &middot; <a href="/dakshinkhan-lawyer">Dakshinkhan Lawyer</a> &middot; <a href="/airport-lawyer">Airport Area Lawyer</a> &middot; <a href="/mirpur-lawyer">Mirpur Lawyer</a> &middot; <a href="/bn/uttara-lawyer">উত্তরা আইনজীবী</a> &middot; <a href="/bn/gulshan-lawyer">গুলশান আইনজীবী</a> &middot; <a href="/bn/banani-lawyer">বনানী আইনজীবী</a> &middot; <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা আবাসিক এলাকা আইনজীবী</a> &middot; <a href="/bn/turag-lawyer">তুরাগ আইনজীবী</a> &middot; <a href="/bn/dakshinkhan-lawyer">দক্ষিণখান আইনজীবী</a> &middot; <a href="/bn/airport-lawyer">বিমানবন্দর এলাকা আইনজীবী</a> &middot; <a href="/bn/mirpur-lawyer">মিরপুর আইনজীবী</a> &middot; <a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms-of-service">Terms of Service</a></nav></footer>`
+    ? stripSelfLink(isBnPage
+      ? `\n<footer aria-label="ফুটার"><p><strong>এডভোকেট মোঃ শাহ আলম</strong> — সুপ্রিম কোর্ট ও ঢাকা জজ কোর্ট (১০+ বছর)। উত্তরা চেম্বার: বাড়ি ৪৬, রোড ৬/বি, সেক্টর ১২, উত্তরা পশ্চিম, ঢাকা ১২৩০ · জজ কোর্ট: আইনজীবী সমিতি ভবন, ৪র্থ তলা, ৬/৭ কোর্ট হাউস স্ট্রিট, কোতোয়ালি, ঢাকা-১১০০ · <a href="tel:+8801712655546">+880 1712-655546</a> · <a href="https://wa.me/8801955802007">+880 1955-802007</a> · contact@advmdshahalam.me · রবি–বৃহস্পতি ৮টা–১০টা, শুক্র–শনি ১০টা–১০টা।</p><nav aria-label="স্থানীয় চেম্বার"><a href="/bn/uttara-lawyer">উত্তরা</a> · <a href="/bn/gulshan-lawyer">গুলশান</a> · <a href="/bn/banani-lawyer">বনানী</a> · <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা</a> · <a href="/bn/turag-lawyer">তুরাগ</a> · <a href="/bn/dakshinkhan-lawyer">দক্ষিণখান</a> · <a href="/bn/airport-lawyer">বিমানবন্দর</a> · <a href="/bn/mirpur-lawyer">মিরপুর</a> · <a href="/uttara-lawyer">Uttara</a> · <a href="/gulshan-lawyer">Gulshan</a> · <a href="/banani-lawyer">Banani</a> · <a href="/bashundhara-ra-lawyer">Bashundhara</a> · <a href="/turag-lawyer">Turag</a> · <a href="/dakshinkhan-lawyer">Dakshinkhan</a> · <a href="/airport-lawyer">Airport</a> · <a href="/mirpur-lawyer">Mirpur</a> · <a href="/bn/updates">আপডেট</a> · <a href="/updates">Updates</a> · <a href="/privacy-policy">গোপনীয়তা</a> · <a href="/terms-of-service">শর্তাবলী</a></nav></footer>`
+      : `\n<footer aria-label="Footer"><p><strong>Advocate Md. Shah Alam</strong> — Supreme Court &amp; Dhaka Judge Court (10+ years). Uttara: House 46, Road 6/B, Sector 12, Uttara West, Dhaka 1230 · Judge Court: Ainjeebi Samity Bhaban, 4th Floor, 6/7 Court House Street, Kotwali, Dhaka-1100 · <a href="tel:+8801712655546">+880 1712-655546</a> · <a href="https://wa.me/8801955802007">+880 1955-802007</a> · contact@advmdshahalam.me · Sun–Thu 08:00–22:00, Fri–Sat 10:00–22:00.</p><nav aria-label="Local Areas"><a href="/uttara-lawyer">Uttara</a> · <a href="/gulshan-lawyer">Gulshan</a> · <a href="/banani-lawyer">Banani</a> · <a href="/bashundhara-ra-lawyer">Bashundhara</a> · <a href="/turag-lawyer">Turag</a> · <a href="/dakshinkhan-lawyer">Dakshinkhan</a> · <a href="/airport-lawyer">Airport</a> · <a href="/mirpur-lawyer">Mirpur</a> · <a href="/bn/uttara-lawyer">উত্তরা</a> · <a href="/bn/gulshan-lawyer">গুলশান</a> · <a href="/bn/banani-lawyer">বনানী</a> · <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা</a> · <a href="/bn/turag-lawyer">তুরাগ</a> · <a href="/bn/dakshinkhan-lawyer">দক্ষিণখান</a> · <a href="/bn/airport-lawyer">বিমানবন্দর</a> · <a href="/bn/mirpur-lawyer">মিরপুর</a> · <a href="/updates">Updates</a> · <a href="/bn/updates">আপডেট</a> · <a href="/privacy-policy">Privacy</a> · <a href="/terms-of-service">Terms</a></nav></footer>`)
     : '';
 
   // Hidden from users, visible to crawlers — no flash, no layout shift
   const visibleShell = isHomePage ? `\n${buildHeroShell(lang)}` : '';
-  const prerendered = `${visibleShell}\n<div id="prerendered-content" aria-hidden="true" style="display:none !important;visibility:hidden !important;opacity:0 !important;height:0 !important;width:0 !important;overflow:hidden !important;position:absolute !important;pointer-events:none !important">\n${staticHeader}${body}${staticFooter}\n</div>`;
+  const prerendered = `${visibleShell}\n<div id="prerendered-content" aria-hidden="true" style="display:none !important;visibility:hidden !important;opacity:0 !important;height:0 !important;width:0 !important;overflow:hidden !important;position:absolute !important;pointer-events:none !important">\n${staticHeader}${stripSelfLink(body)}${staticFooter}\n</div>`;
   h = h.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${prerendered}</div>`);
   return h;
 }
@@ -355,9 +363,12 @@ function buildPostBody(post, postBySlug = new Map()) {
   <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.75">${renderInlineMarkdown(escHtml(post.heroIntro))}</div>
 </div>` : '';
 
+  const twinLinkEn = post.bnSlug ? `<p style="font-size:14px;margin:0 0 16px"><a href="/bn/blog/${post.bnSlug}" style="color:#132A4A;font-weight:700">বাংলায় পড়ুন (Read Bengali Guide) &rarr;</a></p>` : '';
+
   return `${breadcrumbNav}
 <h1 style="font-size:30px;font-weight:700;margin-bottom:8px;color:#0B1220">${escHtml(evergreenYear(post.title))}</h1>
 <p style="color:#475569;font-size:14px;margin-bottom:20px">By <a href="/advocate-md-shah-alam" style="color:#132A4A;font-weight:700">Advocate Md. Shah Alam</a> &middot; ${escHtml(post.publishedDate||'')} &middot; ${escHtml(post.readTime||'')}</p>
+${twinLinkEn}
 ${directAnswer}
 ${DISCLAIMER}
 <article>
@@ -441,9 +452,12 @@ function buildBnPostBody(post, postBySlug = new Map()) {
   <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.8">${renderInlineMarkdown(escHtml(post.heroIntro))}</div>
 </div>` : '';
 
+  const twinLinkBn = post.enSlug ? `<p style="font-size:14px;margin:0 0 16px"><a href="/blog/${post.enSlug}" style="color:#132A4A;font-weight:700">Read English Guide &rarr;</a></p>` : '';
+
   return `${breadcrumbNavBn}
 <h1 style="font-size:30px;font-weight:700;margin-bottom:8px;color:#0B1220">${escHtml(evergreenYear(post.title || ''))}</h1>
 <p style="color:#475569;font-size:14px;margin-bottom:20px">লেখক: <a href="/advocate-md-shah-alam" style="color:#132A4A;font-weight:700">অ্যাডভোকেট মো. শাহ আলম</a> &middot; ${escHtml(post.publishedDate || '')} &middot; ${escHtml(post.readTime || '')}</p>
+${twinLinkBn}
 ${directAnswerBn}
 ${BN_DISCLAIMER}
 <article>
@@ -451,9 +465,22 @@ ${execBriefBn}${buildPillarAndTableHtml(post, 'bn')}${quickAns}${toc}${sections}
 </article>
 <section style="margin-top:32px;padding:18px;background:#F7F8FA;border-radius:8px;border:1px solid #E2E8F0">
   <h2 style="font-size:18px;font-weight:700;margin-bottom:10px;color:#0B1220">সংশ্লিষ্ট আইনি সেবা ও পরামর্শ</h2>
-  <p style="font-size:14px;line-height:1.8"><a href="/bn/services/criminal-lawyer">ফৌজদারি আইনজীবী</a> &middot; <a href="/bn/services/bail-lawyer">জামিন আইনজীবী</a> &middot; <a href="/bn/services/divorce-lawyer">তালাক ও পারিবারিক আইন</a> &middot; <a href="/bn/services/land-lawyer">জমি ও সম্পত্তি আইন</a> &middot; <a href="/bn/uttara-lawyer">উত্তরা আইনজীবী</a> &middot; <a href="/bn/gulshan-lawyer">গুলশান আইনজীবী</a> &middot; <a href="/bn/banani-lawyer">বনানী আইনজীবী</a> &middot; <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা আবাসিক এলাকা আইনজীবী</a> &middot; <a href="/uttara-lawyer">Uttara Lawyer</a> &middot; <a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/nrb-legal-help">প্রবাসী (NRB) আইনি সহায়তা</a> &middot; <a href="/bn/contact">চেম্বারে যোগাযোগ</a></p>
+  <p style="font-size:14px;line-height:1.8"><a href="/bn/services/criminal-lawyer">ফৌজদারি আইনজীবী</a> &middot; <a href="/bn/services/bail-lawyer">জামিন আইনজীবী</a> &middot; <a href="/bn/services/divorce-lawyer">তালাক ও পারিবারিক আইন</a> &middot; <a href="/bn/services/land-lawyer">জমি ও সম্পত্তি আইন</a> &middot; <a href="/nrb-legal-help">প্রবাসী (NRB) আইনি সহায়তা</a> &middot; <a href="/bn/contact">চেম্বারে যোগাযোগ</a></p>
 </section>
 ${BN_CTA}`;
+}
+
+// ── chamber image slot static HTML builder (zero-CLS, Part C) ─────────────────
+function renderStaticChamberImageSlot(slot, isBn, slotRole = 'hero') {
+  if (!slot) return '';
+  const alt = isBn ? slot.altBn : slot.altEn;
+  const caption = isBn ? slot.captionBn : slot.captionEn;
+  const realPath = path.join(ROOT, 'public', 'images', 'chamber', slot.filename);
+  const hasReal = fs.existsSync(realPath);
+  const inner = hasReal
+    ? `<img src="/images/chamber/${escHtml(slot.filename)}" alt="${escHtml(alt)}" width="${slot.width}" height="${slot.height}" loading="lazy" style="width:100%;height:auto;aspect-ratio:${escHtml(slot.aspectRatio)};object-fit:cover;display:block" />`
+    : `<div role="img" aria-label="${escHtml(alt)}" style="width:100%;aspect-ratio:${escHtml(slot.aspectRatio)};background:#0B162C;color:#E2E8F0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center"><svg width="${slot.width}" height="${slot.height}" viewBox="0 0 240 120" aria-hidden="true" style="max-width:160px;max-height:80px"><rect x="20" y="98" width="200" height="8" fill="#CCA856"/></svg><span>${escHtml(caption)}</span></div>`;
+  return `<figure data-image-slot="${escHtml(slot.filename)}" data-slot-role="${escHtml(slotRole)}" data-slot-state="${hasReal ? 'real' : 'placeholder'}" data-width="${slot.width}" data-height="${slot.height}" data-alt="${escHtml(alt)}" style="margin:18px 0;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden">${inner}<figcaption style="padding:8px 12px;font-size:12px;color:#475569">${escHtml(caption)}</figcaption></figure>`;
 }
 
 // ── service page static HTML builder (shared single source of truth) ──────────
@@ -469,7 +496,12 @@ function buildServiceStaticBody(d, isBn) {
     ? `<p class="direct-answer" style="padding:14px 18px;border-left:4px solid #C9A227;background:#F7F8FA;border-radius:8px;font-size:16px;line-height:1.7;margin:0 0 18px">${escHtml(d.directAnswer)}</p>`
     : '';
 
-  const introHtml = d.intro ? `<p style="font-size:15px;line-height:1.8;color:#334155;margin-bottom:20px">${d.intro}</p>` : '';
+  const svcSlot = SERVICE_IMAGE_SLOTS[d.slug];
+  const svcImageHtml = svcSlot
+    ? `${renderStaticChamberImageSlot(svcSlot, isBn, 'service')}<p style="font-size:14px;margin:10px 0 18px"><a href="${isBn ? svcSlot.localAreaPathBn : svcSlot.localAreaPathEn}" style="color:#132A4A;font-weight:700">${escHtml(isBn ? svcSlot.localAreaLabelBn : svcSlot.localAreaLabelEn)} &rarr;</a></p>`
+    : '';
+
+  const introHtml = `${svcImageHtml}${d.intro ? `<p style="font-size:15px;line-height:1.8;color:#334155;margin-bottom:20px">${d.intro}</p>` : ''}`;
 
   const glanceHtml = d.atAGlance?.length
     ? `<section style="margin:20px 0;padding:16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px">
@@ -1032,10 +1064,11 @@ async function main() {
     const homeUrl = isBn ? `${BASE}/` : `${BASE}/en`;
     const servicesName = isBn ? 'আইনি সেবাসমূহ' : 'Legal Services';
     const servicesUrl = isBn ? `${BASE}/#services` : `${BASE}/en#services`;
+    const serviceAreaServed = getServiceAreaServed(pageUrl);
     const graph = [
       {
         '@type': 'LegalService',
-        '@id': `${pageUrl}#service`,
+        '@id': `${pageUrl}#legalservice`,
         name: data.h1,
         serviceType: data.h1,
         description: data.metaDesc,
@@ -1048,7 +1081,19 @@ async function main() {
         openingHoursSpecification: ADVOCATE_NAP.openingHoursSpecification,
         employee: { '@id': `${BASE}/#attorney` },
         parentOrganization: { '@id': `${BASE}/#legalservice` },
-        areaServed: getServiceAreaServed(pageUrl),
+        areaServed: serviceAreaServed,
+      },
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: data.h1,
+        serviceType: data.h1,
+        description: data.metaDesc,
+        url: pageUrl,
+        inLanguage: isBn ? 'bn-BD' : 'en',
+        provider: { '@id': `${BASE}/#legalservice` },
+        areaServed: serviceAreaServed,
+        hasOfferCatalog: OFFER_CATALOG,
       },
       {
         '@type': 'BreadcrumbList',
@@ -1570,12 +1615,15 @@ ${CTA}`,
 <h2>বসুন্ধরা আবাসিক এলাকা ও প্রবাসী বাংলাদেশিদের (NRB) জন্য বিশেষ আইনি সেবা</h2>
 <p>বসুন্ধরা আবাসিক এলাকার প্লট ও ফ্ল্যাট লেনদেনের আইনি কাঠামো সাধারণ এলাকার চেয়ে কিছুটা ভিন্ন—এখানে রাজউক অনুমোদন ও নামজারির পাশাপাশি হাউজিং কোম্পানির অভ্যন্তরীণ হস্তান্তর প্রক্রিয়া, অ্যাপার্টমেন্ট কমিটির নিয়ম এবং মালিকানা যাচাইয়ের প্রশ্ন জড়িত থাকে। উত্তরার কাছাকাছি অবস্থান হওয়ায় বসুন্ধরা আবাসিক এলাকা, গুলশান ও বনানীর ক্লায়েন্টরাও উত্তরার সেক্টর ১২ চেম্বারে এসে দলিল ও চুক্তিপত্র যাচাই করাতে পারেন। পাশাপাশি যুক্তরাজ্য, যুক্তরাষ্ট্র, কানাডা, অস্ট্রেলিয়া ও মধ্যপ্রাচ্যে থাকা প্রবাসী বাংলাদেশিরা উত্তরা এবং উত্তর ঢাকায় থাকা তাদের জমি, ফ্ল্যাট ও পারিবারিক মামলার জন্য পাওয়ার অব অ্যাটর্নি, দূতাবাস ও পররাষ্ট্র মন্ত্রণালয় (MOFA) সত্যায়ন এবং আদালতে প্রতিনিধিত্বের সুবিধা পান।</p>
 <h2>উত্তরা চেম্বার ও আইনি সেবা সম্পর্কে সাধারণ প্রশ্নোত্তর (FAQ)</h2>
+${renderStaticChamberImageSlot(LOCAL_AREA_IMAGE_SLOTS.uttara.hero, true, 'hero')}
+${renderStaticChamberImageSlot(LOCAL_AREA_IMAGE_SLOTS.uttara.gallery, true, 'gallery')}
 ${uFaqsHtml}
 <h2>উত্তরা চেম্বারের বিশেষায়িত আইনি সেবাসমূহ</h2>
 <p>The first consultation is free — you pay nothing in advance. প্রথম পরামর্শ ফ্রি — কোনো অগ্রিম ফি ছাড়াই আপনার সমস্যার আইনি অবস্থান ও করণীয় জেনে নিন।</p>
-<p><a href="/bn/gulshan-lawyer">গুলশান আইনজীবী</a> &middot; <a href="/bn/banani-lawyer">বনানী আইনজীবী</a> &middot; <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা আবাসিক এলাকা আইনজীবী</a> &middot; <a href="/bn/services/criminal-lawyer">ফৌজদারি আইনজীবী</a> &middot; <a href="/bn/services/bail-lawyer">জামিন আইনজীবী</a> &middot; <a href="/bn/services/land-lawyer">জমি ও সম্পত্তি আইনজীবী</a> &middot; <a href="/bn/services/divorce-lawyer">তালাক ও পারিবারিক আইনজীবী</a> &middot; <a href="/bn/services/supreme-court-lawyer">সুপ্রিম কোর্ট আইনজীবী</a> &middot; <a href="/bn/services/company-corporate-lawyer">কোম্পানি আইনজীবী</a> &middot; <a href="/bn/services/tax-lawyer">আয়কর ও ভ্যাট</a> &middot; <a href="/advocate-md-shah-alam">অ্যাডভোকেট মো. শাহ আলম</a> &middot; <a href="/nrb-legal-help">প্রবাসী (NRB) আইনি সহায়তা</a> &middot; <a href="/bn/contact">চেম্বারে যোগাযোগ</a> &middot; <a href="/blog/uttara-dhaka-lawyer-legal-services-2026">Uttara Legal Services Guide</a> &middot; <a href="/uttara-lawyer">English Version</a></p>
+<p><a href="/bn/gulshan-lawyer">গুলশান আইনজীবী</a> &middot; <a href="/bn/banani-lawyer">বনানী আইনজীবী</a> &middot; <a href="/bn/bashundhara-ra-lawyer">বসুন্ধরা আবাসিক এলাকা আইনজীবী</a> &middot; <a href="/bn/turag-lawyer">তুরাগ আইনজীবী</a> &middot; <a href="/bn/dakshinkhan-lawyer">দক্ষিণখান আইনজীবী</a> &middot; <a href="/bn/airport-lawyer">বিমানবন্দর এলাকা আইনজীবী</a> &middot; <a href="/bn/mirpur-lawyer">মিরপুর আইনজীবী</a> &middot; <a href="/bn/services/criminal-lawyer">ফৌজদারি আইনজীবী</a> &middot; <a href="/bn/services/bail-lawyer">জামিন আইনজীবী</a> &middot; <a href="/bn/services/land-lawyer">জমি ও সম্পত্তি আইনজীবী</a> &middot; <a href="/bn/services/divorce-lawyer">তালাক ও পারিবারিক আইনজীবী</a> &middot; <a href="/bn/services/supreme-court-lawyer">সুপ্রিম কোর্ট আইনজীবী</a> &middot; <a href="/bn/services/company-corporate-lawyer">কোম্পানি আইনজীবী</a> &middot; <a href="/bn/services/tax-lawyer">আয়কর ও ভ্যাট</a> &middot; <a href="/advocate-md-shah-alam">অ্যাডভোকেট মো. শাহ আলম</a> &middot; <a href="/nrb-legal-help">প্রবাসী (NRB) আইনি সহায়তা</a> &middot; <a href="/bn/contact">চেম্বারে যোগাযোগ</a> &middot; <a href="/blog/uttara-dhaka-lawyer-legal-services-2026">Uttara Legal Services Guide</a> &middot; <a href="/uttara-lawyer">English Version</a></p>
 </article>` : `<article>
 <h1>Uttara Lawyer in Dhaka — Criminal, Land, Bail &amp; Family Legal Services</h1>
+${renderStaticChamberImageSlot(LOCAL_AREA_IMAGE_SLOTS.uttara.hero, false, 'hero')}
 <p>Advocate Md. Shah Alam is a Bangladesh Bar Council enrolled advocate practising before the Supreme Court of Bangladesh and Dhaka Judge Court. From his chamber in Sector 12, Uttara West (House 46, Road 6/B, Sector 12, Uttara West, Dhaka 1230), he represents local residents, businesses, and Non-Resident Bangladeshis (NRBs) with property or family matters across Uttara Sectors 1–17, Turag, Dakshinkhan, Airport, Gulshan, Banani, and Bashundhara Residential Area. The first consultation is free with no advance fee — legal fees are agreed only after explaining the scope of your matter.</p>
 <h2>Quick Answer: Chamber Jurisdiction, Courts &amp; Free First Consultation</h2>
 <table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody>
@@ -1607,11 +1655,12 @@ ${uFaqsHtml}
 <h2>Rent Control, Tenant Eviction &amp; Family Law Across Uttara, Gulshan &amp; Banani</h2>
 <p>Landlords and commercial tenants in Uttara, Gulshan, Banani, and Bashundhara frequently face disputes over unpaid rent, expired lease agreements, security deposit refunds, and refusal to vacate premises. Under the Premises Rent Control Act 1991 and Section 106 of the Transfer of Property Act 1882, landlords must serve a legally compliant notice to quit before filing an eviction suit in the Assistant Judge Court—cutting utility lines or locking premises forcefully exposes the landlord to criminal liability.</p>
 <p>Our family law practice covers divorce (Talaq, Khula, and Mubaraat), dower (Denmohor) and maintenance claims, child custody and guardianship petitions, court marriage under Muslim and Special Marriage Acts, and recognition of foreign divorce decrees for NRBs. Every matter begins with a free first consultation so you understand your legal position and options before committing to litigation.</p>
+${renderStaticChamberImageSlot(LOCAL_AREA_IMAGE_SLOTS.uttara.gallery, false, 'gallery')}
 <h2>Frequently Asked Questions — Uttara Legal Chamber</h2>
 ${uFaqsHtml}
 <h2>Practice Areas &amp; Legal Services</h2>
 <p>The first consultation is free — you pay nothing in advance. প্রথম পরামর্শ ফ্রি — কোনো অগ্রিম ফি ছাড়াই আপনার সমস্যার আইনি অবস্থান ও করণীয় জেনে নিন।</p>
-<p><a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/services/criminal-lawyer">Criminal Lawyer</a> &middot; <a href="/services/bail-lawyer">Bail Lawyer</a> &middot; <a href="/services/land-lawyer">Land Lawyer</a> &middot; <a href="/services/divorce-lawyer">Divorce &amp; Family Lawyer</a> &middot; <a href="/services/supreme-court-lawyer">Supreme Court Lawyer</a> &middot; <a href="/services/company-corporate-lawyer">Corporate Lawyer</a> &middot; <a href="/services/tax-lawyer">Tax Advisory</a> &middot; <a href="/advocate-md-shah-alam">Advocate Md. Shah Alam</a> &middot; <a href="/nrb-legal-help">NRB Legal Help</a> &middot; <a href="/contact">Contact Chamber</a> &middot; <a href="/blog/uttara-dhaka-lawyer-legal-services-2026">Uttara Legal Services Guide</a> &middot; <a href="/bn/uttara-lawyer">বাংলা সংস্করণ</a></p>
+<p><a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/turag-lawyer">Turag Lawyer</a> &middot; <a href="/dakshinkhan-lawyer">Dakshinkhan Lawyer</a> &middot; <a href="/airport-lawyer">Airport Lawyer</a> &middot; <a href="/mirpur-lawyer">Mirpur Lawyer</a> &middot; <a href="/services/criminal-lawyer">Criminal Lawyer</a> &middot; <a href="/services/bail-lawyer">Bail Lawyer</a> &middot; <a href="/services/land-lawyer">Land Lawyer</a> &middot; <a href="/services/divorce-lawyer">Divorce &amp; Family Lawyer</a> &middot; <a href="/services/supreme-court-lawyer">Supreme Court Lawyer</a> &middot; <a href="/services/company-corporate-lawyer">Corporate Lawyer</a> &middot; <a href="/services/tax-lawyer">Tax Advisory</a> &middot; <a href="/advocate-md-shah-alam">Advocate Md. Shah Alam</a> &middot; <a href="/nrb-legal-help">NRB Legal Help</a> &middot; <a href="/contact">Contact Chamber</a> &middot; <a href="/blog/uttara-dhaka-lawyer-legal-services-2026">Uttara Legal Services Guide</a> &middot; <a href="/bn/uttara-lawyer">বাংলা সংস্করণ</a></p>
 </article>`;
     const html = buildPage(base, {
       title: uTitle,
@@ -1648,7 +1697,7 @@ ${uFaqsHtml}
               description: copy.description,
               slug: area.slug,
             }),
-            areaServed: area.areaServed,
+            areaServed: [...(area.areaServed || []), ...EIGHT_MONEY_AREAS],
           },
           {
             '@type': 'BreadcrumbList',
@@ -1703,16 +1752,22 @@ ${uFaqsHtml}
         { k: 'gulshan', p: isBn ? '/bn/gulshan-lawyer' : '/gulshan-lawyer', l: isBn ? 'গুলশান আইনজীবী (ওয়ার্ড ১৯ ও ২০)' : 'Gulshan Lawyer (DNCC Ward 19 &amp; 20)' },
         { k: 'banani', p: isBn ? '/bn/banani-lawyer' : '/banani-lawyer', l: isBn ? 'বনানী আইনজীবী (ওয়ার্ড ১৯)' : 'Banani Lawyer (DNCC Ward 19)' },
         { k: 'bashundhara', p: isBn ? '/bn/bashundhara-ra-lawyer' : '/bashundhara-ra-lawyer', l: isBn ? 'বসুন্ধরা আবাসিক এলাকা আইনজীবী' : 'Bashundhara R/A Lawyer' },
+        { k: 'turag', p: isBn ? '/bn/turag-lawyer' : '/turag-lawyer', l: isBn ? 'তুরাগ আইনজীবী' : 'Turag Lawyer' },
+        { k: 'dakshinkhan', p: isBn ? '/bn/dakshinkhan-lawyer' : '/dakshinkhan-lawyer', l: isBn ? 'দক্ষিণখান আইনজীবী' : 'Dakshinkhan Lawyer' },
+        { k: 'airport', p: isBn ? '/bn/airport-lawyer' : '/airport-lawyer', l: isBn ? 'বিমানবন্দর এলাকা আইনজীবী' : 'Airport Lawyer' },
+        { k: 'mirpur', p: isBn ? '/bn/mirpur-lawyer' : '/mirpur-lawyer', l: isBn ? 'মিরপুর আইনজীবী' : 'Mirpur Lawyer' },
       ]
         .filter((s) => s.k !== area.key)
         .map((s) => `<a href="${s.p}">${s.l}</a>`)
         .join(' &middot; ');
 
+      const areaImgSlots = LOCAL_AREA_IMAGE_SLOTS[area.key] || {};
       const aBody = `<article>
 <p>${escHtml(copy.badge)}</p>
 <h1>${escHtml(copy.h1)}</h1>
 <p>${escHtml(copy.intro)}</p>
 <p><a href="https://wa.me/8801955802007">${isBn ? 'হোয়াটসঅ্যাপে ফ্রি পরামর্শ (+৮৮০ ১৯৫৫-৮০২০০৭)' : 'Free WhatsApp Consultation (+880 1955-802007)'}</a> &middot; <a href="tel:+8801712655546">${isBn ? 'সরাসরি কল: ০১৭১২-৬৫৫৫৪৬' : 'Call Chamber: +880 1712-655546'}</a> &middot; <a href="${isBn ? '/bn/contact' : '/contact'}">${isBn ? 'চেম্বার অ্যাপয়েন্টমেন্ট' : 'Book Chamber Visit'}</a></p>
+${renderStaticChamberImageSlot(areaImgSlots.hero, isBn, 'hero')}
 <h2>${isBn ? 'একনজরে থানা, ওয়ার্ড, চেম্বার ও পরামর্শ তথ্য' : 'Quick Answer: Verified Jurisdiction, Chamber Hours &amp; Free Consultation'}</h2>
 <table><thead><tr><th>${isBn ? 'বিষয়' : 'Item'}</th><th>${isBn ? 'বিস্তারিত তথ্য' : 'Details'}</th></tr></thead><tbody>
 ${quickRowsHtml}
@@ -1724,6 +1779,7 @@ ${jurRowsHtml}
 </tbody></table>
 ${caseTimelineHtml}
 ${sectionsHtml}
+${renderStaticChamberImageSlot(areaImgSlots.gallery, isBn, 'gallery')}
 <h2>${isBn ? 'সাধারণ প্রশ্নোত্তর (FAQ)' : 'Frequently Asked Questions'}</h2>
 ${faqsHtml}
 <h2>${isBn ? 'বিশেষায়িত আইনি সেবাসমূহ ও পার্শ্ববর্তী এলাকা' : 'Practice Areas &amp; North Dhaka Local Chambers'}</h2>
@@ -1923,6 +1979,92 @@ ${buildServiceSchema(`${BASE}/bn/services/${slug}`, bnData, 'bn')}`;
     });
     write(path.join(DIST, 'bn', 'blog', 'index.html'), html);
     console.log('  ✓ /bn/blog');
+  }
+
+  // ── Chamber Updates (/updates & /bn/updates, Part B) ───────────────────────
+  for (const uLang of ['en', 'bn']) {
+    const isBn = uLang === 'bn';
+    const uPath = isBn ? '/bn/updates' : '/updates';
+    const uUrl = `${BASE}${uPath}`;
+    const homeHref = isBn ? '/' : '/en';
+    const homeName = isBn ? 'হোম' : 'Home';
+    const uTitle = isBn
+      ? 'চেম্বার আপডেট ও আইনি নোট | অ্যাডভোকেট মো. শাহ আলম'
+      : 'Chamber Updates & Legal Notes | Advocate Md. Shah Alam';
+    const uDesc = isBn
+      ? 'অ্যাডভোকেট মো. শাহ আলম ল চেম্বারের সাম্প্রতিক আইনি পর্যবেক্ষণ, প্রক্রিয়াগত পরামর্শ, চেম্বারের সময়সূচি ও উত্তর ঢাকা আইনি সেবার হালনাগাদ তথ্য।'
+      : 'Recent legal procedure notes, chamber hours, and practice advisories from Advocate Md. Shah Alam Law Chamber in Uttara Sector 12 and Judge Court, Dhaka.';
+    const uH1 = isBn ? 'চেম্বার আপডেট ও আইনি প্রক্রিয়া নোট' : 'Chamber Updates & Legal Procedure Notes';
+    const uSchema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${uUrl}#webpage`,
+          url: uUrl,
+          name: uH1,
+          description: uDesc,
+          inLanguage: isBn ? 'bn-BD' : 'en',
+          isPartOf: { '@id': `${BASE}/#website` },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: CHAMBER_UPDATES.map((entry, idx) => {
+              const copy = isBn ? entry.bn : entry.en;
+              return {
+                '@type': 'ListItem',
+                position: idx + 1,
+                item: {
+                  '@type': 'Article',
+                  '@id': `${uUrl}#${entry.id}`,
+                  headline: copy.title,
+                  datePublished: entry.date,
+                  dateModified: entry.date,
+                  inLanguage: isBn ? 'bn-BD' : 'en',
+                  mainEntityOfPage: `${uUrl}#${entry.id}`,
+                  author: { '@type': 'Person', '@id': `${BASE}/#attorney`, name: 'Advocate Md. Shah Alam' },
+                  publisher: { '@type': 'Organization', name: 'Advocate Md. Shah Alam Law Chamber', url: BASE },
+                  articleBody: copy.paragraphs.join(' '),
+                },
+              };
+            }),
+          },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: homeName, item: `${BASE}${homeHref}` },
+            { '@type': 'ListItem', position: 2, name: isBn ? 'চেম্বার আপডেট' : 'Chamber Updates', item: uUrl },
+          ],
+        },
+      ],
+    };
+    const uHreflang = `<link rel="alternate" hreflang="en" href="${BASE}/updates" />
+<link rel="alternate" hreflang="bn" href="${BASE}/bn/updates" />
+<link rel="alternate" hreflang="x-default" href="${BASE}/updates" />`;
+    const entriesHtml = CHAMBER_UPDATES.map((entry) => {
+      const copy = isBn ? entry.bn : entry.en;
+      return `<article id="${escHtml(entry.id)}" style="margin:0 0 24px;padding:20px;border:1px solid #E2E8F0;border-radius:10px;background:#fff">
+  <p style="font-size:12px;color:#475569;margin:0 0 6px"><time datetime="${escHtml(entry.date)}">${escHtml(entry.date)}</time></p>
+  <h2 style="font-size:20px;font-weight:700;color:#0B1220;margin:0 0 10px">${escHtml(copy.title)}</h2>
+  ${copy.paragraphs.map((p) => `<p style="font-size:15px;line-height:1.8;color:#334155;margin:0 0 10px">${escHtml(p)}</p>`).join('\n  ')}
+  <p style="margin:12px 0 0;font-size:14px"><a href="${copy.relatedPost.to}" style="color:#132A4A;font-weight:700">${escHtml(copy.relatedPost.label)}</a> &middot; <a href="tel:+8801712655546" style="color:#1a56db">${isBn ? 'কল: +880 1712-655546' : 'Call +880 1712-655546'}</a> &middot; <a href="https://wa.me/8801955802007" style="color:#15803D">${isBn ? 'হোয়াটসঅ্যাপ পরামর্শ' : 'WhatsApp Consultation'}</a></p>
+</article>`;
+    }).join('\n');
+    const uBody = `<nav aria-label="Breadcrumb" style="font-size:13px;color:#475569;margin-bottom:14px"><a href="${homeHref}">${homeName}</a> &rsaquo; <span>${isBn ? 'চেম্বার আপডেট' : 'Chamber Updates'}</span></nav>
+<h1 style="font-size:28px;font-weight:700;color:#0B1220;margin-bottom:12px">${escHtml(uH1)}</h1>
+<p style="margin:0 0 18px;color:#334155;line-height:1.75">${escHtml(uDesc)} <a href="${isBn ? '/updates' : '/bn/updates'}" style="color:#132A4A;font-weight:700">${isBn ? 'Read in English' : 'বাংলায় পড়ুন'}</a></p>
+<section aria-label="${escHtml(uH1)}">${entriesHtml}</section>`;
+    const html = buildPage(base, {
+      title: uTitle,
+      description: uDesc,
+      canonical: uUrl,
+      lang: uLang,
+      extraHead: `${uHreflang}\n<script type="application/ld+json">${jsonLd(uSchema)}</script>`,
+      body: uBody,
+    });
+    const outDir = isBn ? path.join(DIST, 'bn', 'updates') : path.join(DIST, 'updates');
+    write(path.join(outDir, 'index.html'), html);
+    console.log(`  ✓ ${uPath}`);
   }
 
   // ── Crawlable Blog Pagination (/blog/page/2..N & /bn/blog/page/2..N) ───────

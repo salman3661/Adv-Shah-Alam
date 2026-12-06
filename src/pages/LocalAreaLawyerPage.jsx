@@ -5,6 +5,8 @@ import { Phone, MessageCircle, MapPin, Scale, ShieldCheck, ArrowRight, Clock } f
 import { telLink, waLink } from '../data/contactInfo';
 import { SITE_BASE, buildServicePageSchema, buildWebSiteEntity, buildPersonEntity } from '../seo/entity';
 import { LOCAL_AREAS } from '../data/localAreas';
+import { LOCAL_AREA_IMAGE_SLOTS } from '../data/chamberImages';
+import ChamberImageSlot from '../components/ChamberImageSlot';
 
 const SERVICES_EN = [
   { to: '/services/land-lawyer', label: 'Land, Mutation & Lis Pendens Lawyer' },
@@ -31,6 +33,10 @@ const SIBLING_AREAS = [
   { key: 'gulshan', enPath: '/gulshan-lawyer', bnPath: '/bn/gulshan-lawyer', enLabel: 'Gulshan Lawyer (DNCC Ward 19 & 20)', bnLabel: 'গুলশান আইনজীবী (ওয়ার্ড ১৯ ও ২০)' },
   { key: 'banani', enPath: '/banani-lawyer', bnPath: '/bn/banani-lawyer', enLabel: 'Banani Lawyer (DNCC Ward 19)', bnLabel: 'বনানী আইনজীবী (ওয়ার্ড ১৯)' },
   { key: 'bashundhara', enPath: '/bashundhara-ra-lawyer', bnPath: '/bn/bashundhara-ra-lawyer', enLabel: 'Bashundhara R/A Lawyer', bnLabel: 'বসুন্ধরা আবাসিক এলাকা আইনজীবী' },
+  { key: 'turag', enPath: '/turag-lawyer', bnPath: '/bn/turag-lawyer', enLabel: 'Turag Lawyer', bnLabel: 'তুরাগ আইনজীবী' },
+  { key: 'dakshinkhan', enPath: '/dakshinkhan-lawyer', bnPath: '/bn/dakshinkhan-lawyer', enLabel: 'Dakshinkhan Lawyer', bnLabel: 'দক্ষিণখান আইনজীবী' },
+  { key: 'airport', enPath: '/airport-lawyer', bnPath: '/bn/airport-lawyer', enLabel: 'Airport Lawyer', bnLabel: 'বিমানবন্দর আইনজীবী' },
+  { key: 'mirpur', enPath: '/mirpur-lawyer', bnPath: '/bn/mirpur-lawyer', enLabel: 'Mirpur Lawyer', bnLabel: 'মিরপুর আইনজীবী' },
 ];
 
 export default function LocalAreaLawyerPage({ areaKey = 'gulshan', lang = 'en' }) {
@@ -142,6 +148,9 @@ export default function LocalAreaLawyerPage({ areaKey = 'gulshan', lang = 'en' }
           </div>
         </header>
 
+        {/* Chamber Hero Image Slot (zero-CLS) */}
+        <ChamberImageSlot slot={LOCAL_AREA_IMAGE_SLOTS[area.key]?.hero} isBn={isBn} slotRole="hero" />
+
         {/* Quick Answer Table */}
         <section className="rounded-xl p-6 sm:p-8 border" style={{ background: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>
           <h2 className="text-2xl font-bold mb-4">
@@ -251,6 +260,9 @@ export default function LocalAreaLawyerPage({ areaKey = 'gulshan', lang = 'en' }
             </div>
           ))}
         </section>
+
+        {/* Chamber Gallery Image Slot (zero-CLS) */}
+        <ChamberImageSlot slot={LOCAL_AREA_IMAGE_SLOTS[area.key]?.gallery} isBn={isBn} slotRole="gallery" />
 
         {/* Local FAQs */}
         <section className="rounded-xl p-6 sm:p-8 border space-y-4" style={{ background: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>

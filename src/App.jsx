@@ -45,6 +45,7 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsConditions = lazy(() => import('./pages/TermsConditions'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const ReviewPage = lazy(() => import('./pages/ReviewPage'));
+const UpdatesPage = lazy(() => import('./pages/UpdatesPage'));
 
 // Visible fallback — prevents perceived blank page during lazy chunk loading
 const PageFallback = () => (
@@ -153,6 +154,10 @@ function App() {
                       <Route path="/bn/blog/page/:page" element={<BlogBn />} />
                       <Route path="/bn/blog/topic/:topic" element={<BlogBn />} />
                       <Route path="/bn/blog/:slug" element={<BlogPostBn />} />
+
+                      {/* Chamber Updates */}
+                      <Route path="/updates" element={<UpdatesPage lang="en" />} />
+                      <Route path="/bn/updates" element={<UpdatesPage lang="bn" />} />
 
                       {/* Contact page — English on /contact, Bengali on /bn/contact */}
                       <Route path="/contact" element={<ContactPage lang="en" />} />
