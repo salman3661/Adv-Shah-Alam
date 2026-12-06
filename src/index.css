@@ -141,8 +141,8 @@ html[lang="bn"] td {
    ADSENSE STYLING, CLS PREVENTION & ZERO ADS ABOVE THE FOLD
    ══════════════════════════════════════════════════════════ */
 .adsense-wrapper {
-  overflow-x: hidden;
-  overflow-y: visible;
+  overflow: hidden !important;
+  contain: layout paint !important;
   transition: opacity 0.25s ease;
 }
 
@@ -153,17 +153,20 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   pointer-events: none !important;
 }
 
-/* Keep sticky nav, hero, and fixed call/WhatsApp bars free from Auto-Ads overlap */
+/* Keep sticky nav, hero, footer, unfilled auto-ads, and fixed call/WhatsApp bars free from Auto-Ads overlap & CLS */
 header .google-auto-placed,
 nav .google-auto-placed,
+footer .google-auto-placed,
 .hero-section .google-auto-placed,
 .google-anno-skip .google-auto-placed,
 .gcta-bar .google-auto-placed,
-.msb-bar .google-auto-placed {
+.msb-bar .google-auto-placed,
+div.google-auto-placed:has(ins[data-ad-status="unfilled"]) {
   display: none !important;
   visibility: hidden !important;
   height: 0 !important;
   min-height: 0 !important;
+  max-height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
@@ -1445,30 +1448,58 @@ input, select, textarea {
   }
 }
 
+.ad-slot-lock {
+  display: grid !important;
+  grid-template-rows: var(--ad-lock-h-mobile, 268px) !important;
+  min-height: var(--ad-lock-h-mobile, 268px) !important;
+  max-height: var(--ad-lock-h-mobile, 268px) !important;
+  overflow: hidden !important;
+  contain: layout paint !important;
+}
+
 .ad-slot-reserved {
-  min-height: var(--ad-min-h-mobile, 100px) !important;
-  height: var(--ad-min-h-mobile, 100px) !important;
-  display: block;
-  overflow: hidden;
-  contain: layout style;
+  min-height: var(--ad-min-h-mobile, 268px) !important;
+  height: var(--ad-min-h-mobile, 268px) !important;
+  max-height: var(--ad-min-h-mobile, 268px) !important;
+  display: grid !important;
+  overflow: hidden !important;
+  contain: layout paint !important;
+}
+
+.ad-slot-frame {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  contain: layout paint !important;
 }
 
 .ad-slot-reserved ins.adsbygoogle,
 .ad-slot-reserved ins.adsbygoogle[data-ad-status="unfilled"],
 .ad-slot-reserved[data-ad-status-wrapper="unfilled"] ins.adsbygoogle {
   display: block !important;
-  min-height: var(--ad-min-h-mobile, 100px) !important;
+  min-height: var(--ad-slot-inner-mobile, 250px) !important;
+  max-height: var(--ad-slot-inner-mobile, 250px) !important;
+  overflow: hidden !important;
 }
 
 @media (min-width: 768px) {
+  .ad-slot-lock {
+    grid-template-rows: var(--ad-lock-h-desktop, 268px) !important;
+    min-height: var(--ad-lock-h-desktop, 268px) !important;
+    max-height: var(--ad-lock-h-desktop, 268px) !important;
+  }
   .ad-slot-reserved {
-    min-height: var(--ad-min-h-desktop, 250px) !important;
-    height: var(--ad-min-h-desktop, 250px) !important;
+    min-height: var(--ad-min-h-desktop, 268px) !important;
+    height: var(--ad-min-h-desktop, 268px) !important;
+    max-height: var(--ad-min-h-desktop, 268px) !important;
   }
   .ad-slot-reserved ins.adsbygoogle,
   .ad-slot-reserved ins.adsbygoogle[data-ad-status="unfilled"],
   .ad-slot-reserved[data-ad-status-wrapper="unfilled"] ins.adsbygoogle {
-    min-height: var(--ad-min-h-desktop, 250px) !important;
+    min-height: var(--ad-slot-inner-desktop, 250px) !important;
+    max-height: var(--ad-slot-inner-desktop, 250px) !important;
   }
 }
 
@@ -1489,15 +1520,12 @@ input, select, textarea {
   border-radius: 12px;
 }
 
-/* Reserve vertical space for Google AdSense Auto Ads containers (v12 A6) */
+/* Contain Google AdSense Auto Ads containers without forcing 250px shifts on unfilled/dynamic inserts (v14.1) */
 div.google-auto-placed {
   display: block;
-  min-height: 250px;
-}
-@media (min-width: 1024px) {
-  div.google-auto-placed {
-    min-height: 280px;
-  }
+  max-height: 250px !important;
+  overflow: hidden !important;
+  contain: layout paint !important;
 }
 
 

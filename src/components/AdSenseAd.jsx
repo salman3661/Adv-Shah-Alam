@@ -116,7 +116,10 @@ const AdSenseAd = ({
 
     const isUnfilled = state === 'unfilled';
     const resolvedDesktopMin = minHeight > 0 ? Math.max(250, minHeight) : 250;
-    const resolvedMobileMin = mobileMinHeight > 0 ? Math.max(100, mobileMinHeight) : 100;
+    const resolvedMobileMin = mobileMinHeight > 0 ? Math.max(250, mobileMinHeight) : 250;
+    const labelHeight = label ? 18 : 0;
+    const totalMobileHeight = resolvedMobileMin + labelHeight;
+    const totalDesktopHeight = resolvedDesktopMin + labelHeight;
 
     const {
         margin: _ignoredMargin,
@@ -131,68 +134,108 @@ const AdSenseAd = ({
 
     return (
         <div
-            ref={wrapRef}
-            className={`adsense-wrapper ad-slot-reserved ${className}`}
-            aria-hidden={isUnfilled ? 'true' : undefined}
-            data-ad-status-wrapper={state}
-            {...(densityGroup ? { 'data-ad-group': densityGroup } : {})}
+            className="ad-slot-lock"
             style={{
-                display: 'block',
-                textAlign: 'center',
-                margin: '1rem auto 1.25rem',
-                padding: 0,
+                display: 'grid',
+                gridTemplateRows: `var(--ad-lock-h-mobile, ${totalMobileHeight}px)`,
                 width: '100%',
                 maxWidth: '100%',
+                margin: '1rem auto 1.25rem',
+                padding: 0,
                 clear: 'both',
                 overflow: 'hidden',
-                contain: 'layout style',
+                contain: 'layout paint',
                 boxSizing: 'border-box',
-                background: 'transparent',
-                border: 'none',
-                boxShadow: 'none',
-                '--ad-min-h-mobile': `${resolvedMobileMin}px`,
-                '--ad-min-h-desktop': `${resolvedDesktopMin}px`,
-                minHeight: `var(--ad-min-h-mobile)`,
-                height: `var(--ad-min-h-mobile)`,
-                ...cleanStyle,
+                '--ad-lock-h-mobile': `${totalMobileHeight}px`,
+                '--ad-lock-h-desktop': `${totalDesktopHeight}px`,
             }}
         >
-            {label && (
-                <div
-                    aria-hidden={isUnfilled ? 'true' : undefined}
-                    style={{
-                        fontSize: '0.625rem',
-                        letterSpacing: '0.07em',
-                        textTransform: 'uppercase',
-                        color: 'var(--text-muted, #64748b)',
-                        marginBottom: '0.25rem',
-                        opacity: isUnfilled ? 0 : 0.75,
-                        visibility: isUnfilled ? 'hidden' : 'visible',
-                        height: '14px',
-                        lineHeight: '14px',
-                    }}
-                >
-                    {labelText}
-                </div>
-            )}
-            <ins
-                ref={adRef}
-                className="adsbygoogle"
+            <div
+                ref={wrapRef}
+                className={`adsense-wrapper ad-slot-reserved ${className}`}
+                aria-hidden={isUnfilled ? 'true' : undefined}
+                data-ad-status-wrapper={state}
+                {...(densityGroup ? { 'data-ad-group': densityGroup } : {})}
                 style={{
-                    display: 'block',
+                    display: 'grid',
+                    gridTemplateRows: label ? `18px ${resolvedMobileMin}px` : `${resolvedMobileMin}px`,
+                    alignItems: 'start',
+                    justifyItems: 'center',
                     textAlign: 'center',
+                    margin: 0,
+                    padding: 0,
                     width: '100%',
                     maxWidth: '100%',
-                    visibility: isUnfilled ? 'hidden' : 'visible',
-                    opacity: isUnfilled ? 0 : 1,
+                    clear: 'both',
+                    overflow: 'hidden',
+                    contain: 'layout paint',
+                    boxSizing: 'border-box',
+                    background: 'transparent',
+                    border: 'none',
+                    boxShadow: 'none',
+                    '--ad-min-h-mobile': `${totalMobileHeight}px`,
+                    '--ad-min-h-desktop': `${totalDesktopHeight}px`,
+                    '--ad-slot-inner-mobile': `${resolvedMobileMin}px`,
+                    '--ad-slot-inner-desktop': `${resolvedDesktopMin}px`,
+                    minHeight: `var(--ad-min-h-mobile)`,
+                    height: `var(--ad-min-h-mobile)`,
+                    maxHeight: `var(--ad-min-h-mobile)`,
+                    ...cleanStyle,
                 }}
-                data-ad-client={PUB_ID}
-                data-ad-slot={slot}
-                data-ad-format={format}
-                data-full-width-responsive={format === 'auto' && responsive ? 'true' : undefined}
-                {...(layout ? { 'data-ad-layout': layout } : {})}
-                {...(layoutKey ? { 'data-ad-layout-key': layoutKey } : {})}
-            />
+            >
+                {label && (
+                    <div
+                        aria-hidden={isUnfilled ? 'true' : undefined}
+                        style={{
+                            fontSize: '0.625rem',
+                            letterSpacing: '0.07em',
+                            textTransform: 'uppercase',
+                            color: 'var(--text-muted, #64748b)',
+                            marginBottom: '4px',
+                            opacity: isUnfilled ? 0 : 0.75,
+                            visibility: isUnfilled ? 'hidden' : 'visible',
+                            height: '14px',
+                            lineHeight: '14px',
+                            width: '100%',
+                        }}
+                    >
+                        {labelText}
+                    </div>
+                )}
+                <div
+                    className="ad-slot-frame"
+                    style={{
+                        width: '100%',
+                        maxWidth: '100%',
+                        height: '100%',
+                        maxHeight: '100%',
+                        overflow: 'hidden',
+                        contain: 'layout paint',
+                    }}
+                >
+                    <ins
+                        ref={adRef}
+                        className="adsbygoogle"
+                        style={{
+                            display: 'block',
+                            textAlign: 'center',
+                            width: '100%',
+                            maxWidth: '100%',
+                            height: `${resolvedMobileMin}px`,
+                            maxHeight: `${resolvedMobileMin}px`,
+                            overflow: 'hidden',
+                            visibility: isUnfilled ? 'hidden' : 'visible',
+                            opacity: isUnfilled ? 0 : 1,
+                        }}
+                        data-ad-client={PUB_ID}
+                        data-ad-slot={slot}
+                        data-ad-format={format}
+                        data-full-width-responsive={format === 'auto' && responsive ? 'true' : undefined}
+                        {...(layout ? { 'data-ad-layout': layout } : {})}
+                        {...(layoutKey ? { 'data-ad-layout-key': layoutKey } : {})}
+                    />
+                </div>
+            </div>
         </div>
     );
 };
