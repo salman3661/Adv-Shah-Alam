@@ -24,6 +24,10 @@ en_path,bn_path,confidence,evidence
 /services/supreme-court-lawyer,/bn/services/supreme-court-lawyer,1.0,core_or_service_route_pair
 /services/company-corporate-lawyer,/bn/services/company-corporate-lawyer,1.0,core_or_service_route_pair
 /services/tax-lawyer,/bn/services/tax-lawyer,1.0,core_or_service_route_pair
+/services/nrb-property-registration,/bn/services/nrb-property-registration,1.0,core_or_service_route_pair
+/services/power-of-attorney-nrb,/bn/services/power-of-attorney-nrb,1.0,core_or_service_route_pair
+/services/police-clearance,/bn/services/police-clearance,1.0,core_or_service_route_pair
+/services/lawyer-dhaka,/bn/services/lawyer-dhaka,1.0,core_or_service_route_pair
 /blog/topic/bail-law,/bn/blog/topic/bail-law,1.0,json_reciprocal_slug_pair
 /blog/topic/divorce-family-law,/bn/blog/topic/divorce-family-law,1.0,json_reciprocal_slug_pair
 /blog/topic/land-property-law,/bn/blog/topic/land-property-law,1.0,json_reciprocal_slug_pair

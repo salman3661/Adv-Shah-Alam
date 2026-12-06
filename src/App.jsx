@@ -40,6 +40,7 @@ const BailLawyerBn = lazy(() => import('./pages/services/bn/BailLawyerBn'));
 const SupremeCourtLawyerBn = lazy(() => import('./pages/services/bn/SupremeCourtLawyerBn'));
 const TaxLawyerBn = lazy(() => import('./pages/services/bn/TaxLawyerBn'));
 const CompanyCorporateLawyerBn = lazy(() => import('./pages/services/bn/CompanyCorporateLawyerBn'));
+const DynamicServicePage = lazy(() => import('./pages/services/DynamicServicePage'));
 const AdvocatePage = lazy(() => import('./pages/AdvocatePage'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsConditions = lazy(() => import('./pages/TermsConditions'));
@@ -133,6 +134,10 @@ function App() {
                       <Route path="/services/supreme-court-lawyer" element={<SupremeCourtLawyer />} />
                       <Route path="/services/tax-lawyer" element={<TaxLawyer />} />
                       <Route path="/services/company-corporate-lawyer" element={<CompanyCorporateLawyer />} />
+                      <Route path="/services/nrb-property-registration" element={<DynamicServicePage slug="nrb-property-registration" lang="en" />} />
+                      <Route path="/services/power-of-attorney-nrb" element={<DynamicServicePage slug="power-of-attorney-nrb" lang="en" />} />
+                      <Route path="/services/police-clearance" element={<DynamicServicePage slug="police-clearance" lang="en" />} />
+                      <Route path="/services/lawyer-dhaka" element={<DynamicServicePage slug="lawyer-dhaka" lang="en" />} />
 
                       {/* Services (Bengali) */}
                       <Route path="/bn/services/criminal-lawyer" element={<CriminalLawyerBn />} />
@@ -142,6 +147,10 @@ function App() {
                       <Route path="/bn/services/supreme-court-lawyer" element={<SupremeCourtLawyerBn />} />
                       <Route path="/bn/services/tax-lawyer" element={<TaxLawyerBn />} />
                       <Route path="/bn/services/company-corporate-lawyer" element={<CompanyCorporateLawyerBn />} />
+                      <Route path="/bn/services/nrb-property-registration" element={<DynamicServicePage slug="nrb-property-registration" lang="bn" />} />
+                      <Route path="/bn/services/power-of-attorney-nrb" element={<DynamicServicePage slug="power-of-attorney-nrb" lang="bn" />} />
+                      <Route path="/bn/services/police-clearance" element={<DynamicServicePage slug="police-clearance" lang="bn" />} />
+                      <Route path="/bn/services/lawyer-dhaka" element={<DynamicServicePage slug="lawyer-dhaka" lang="bn" />} />
 
                       {/* Blog */}
                       <Route path="/blog" element={<Blog />} />

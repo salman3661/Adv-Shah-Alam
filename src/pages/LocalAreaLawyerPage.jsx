@@ -7,6 +7,13 @@ import { SITE_BASE, buildServicePageSchema, buildWebSiteEntity, buildPersonEntit
 import { LOCAL_AREAS } from '../data/localAreas';
 import { LOCAL_AREA_IMAGE_SLOTS } from '../data/chamberImages';
 import ChamberImageSlot from '../components/ChamberImageSlot';
+import AdSenseAd from '../components/AdSenseAd';
+import CallbackRequestForm from '../components/CallbackRequestForm';
+
+const LOCAL_AD_SLOTS = {
+  afterQuickAnswer: '9118178745',
+  endOfArticle: '3667074343',
+};
 
 const SERVICES_EN = [
   { to: '/services/land-lawyer', label: 'Land, Mutation & Lis Pendens Lawyer' },
@@ -16,6 +23,10 @@ const SERVICES_EN = [
   { to: '/services/company-corporate-lawyer', label: 'Corporate, RJSC & Commercial Lawyer' },
   { to: '/services/supreme-court-lawyer', label: 'Supreme Court Writ & Appeal Lawyer' },
   { to: '/services/tax-lawyer', label: 'Tax & Regulatory Compliance Advisory' },
+  { to: '/services/nrb-property-registration', label: 'NRB Property Registration Bangladesh' },
+  { to: '/services/power-of-attorney-nrb', label: 'Power of Attorney Bangladesh (NRB)' },
+  { to: '/services/police-clearance', label: 'Police Clearance Certificate from Abroad' },
+  { to: '/services/lawyer-dhaka', label: 'Lawyer in Dhaka (Supreme & Judge Court)' },
 ];
 
 const SERVICES_BN = [
@@ -26,6 +37,10 @@ const SERVICES_BN = [
   { to: '/bn/services/company-corporate-lawyer', label: 'কোম্পানি, আরজেএসসি ও কর্পোরেট আইনজীবী' },
   { to: '/bn/services/supreme-court-lawyer', label: 'সুপ্রিম কোর্ট রিট ও আপিল আইনজীবী' },
   { to: '/bn/services/tax-lawyer', label: 'আয়কর ও রেগুলেটরি পরামর্শ সেবা' },
+  { to: '/bn/services/nrb-property-registration', label: 'প্রবাসী জমি ও সম্পত্তি রেজিস্ট্রেশন' },
+  { to: '/bn/services/power-of-attorney-nrb', label: 'প্রবাসী পাওয়ার অব অ্যাটর্নি (NRB POA)' },
+  { to: '/bn/services/police-clearance', label: 'বিদেশ থেকে পুলিশ ক্লিয়ারেন্স সার্টিফিকেট' },
+  { to: '/bn/services/lawyer-dhaka', label: 'আইনজীবী ঢাকা (সুপ্রিম ও জজ কোর্ট)' },
 ];
 
 const SIBLING_AREAS = [
@@ -103,8 +118,11 @@ export default function LocalAreaLawyerPage({ areaKey = 'gulshan', lang = 'en' }
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-4">
             {copy.h1}
           </h1>
-          <p className="text-base sm:text-lg leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-base sm:text-lg leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
             {copy.intro}
+          </p>
+          <p className="text-xs font-medium mb-6" style={{ color: 'var(--text-secondary)' }}>
+            {isBn ? 'সর্বশেষ হালনাগাদ: ৬ ডিসেম্বর ২০২৬ · যাচাইকৃত থানা ও আদালত তথ্য' : 'Last updated: December 6, 2026 · Verified DMP & Dhaka Court procedure'}
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -175,6 +193,17 @@ export default function LocalAreaLawyerPage({ areaKey = 'gulshan', lang = 'en' }
             </table>
           </div>
         </section>
+
+        {/* Ad Unit 1: Immediately after Quick Answer block, above H2 sections */}
+        <AdSenseAd
+          key={`local-top-${area.key}-${isBn ? 'bn' : 'en'}`}
+          slot={LOCAL_AD_SLOTS.afterQuickAnswer}
+          format="auto"
+          responsive={true}
+          labelText={isBn ? 'বিজ্ঞাপন' : 'Advertisement'}
+          minHeight={250}
+          densityGroup="service"
+        />
 
         {/* Verified Local Jurisdiction Table */}
         <section className="rounded-xl p-6 sm:p-8 border" style={{ background: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>
@@ -316,6 +345,20 @@ export default function LocalAreaLawyerPage({ areaKey = 'gulshan', lang = 'en' }
             </Link>
           </div>
         </section>
+
+        {/* Visible Request a Callback Form (CLS-safe) */}
+        <CallbackRequestForm isBn={isBn} defaultArea={area.gaArea} />
+
+        {/* Ad Unit 2: End of article, before footer CTA */}
+        <AdSenseAd
+          key={`local-bottom-${area.key}-${isBn ? 'bn' : 'en'}`}
+          slot={LOCAL_AD_SLOTS.endOfArticle}
+          format="auto"
+          responsive={true}
+          labelText={isBn ? 'আরও দেখুন' : 'Sponsored Content'}
+          minHeight={250}
+          densityGroup="service"
+        />
 
         {/* Bilingual Free First Consultation Notice */}
         <section className="rounded-xl p-6 sm:p-8 border" style={{ background: 'var(--surface)', borderColor: 'var(--card-border)' }}>

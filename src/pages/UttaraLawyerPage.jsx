@@ -7,6 +7,13 @@ import { SITE_BASE } from '../seo/entity';
 import { UTTARA_FAQS_EN, UTTARA_FAQS_BN } from '../data/uttaraFaqs';
 import { LOCAL_AREA_IMAGE_SLOTS } from '../data/chamberImages';
 import ChamberImageSlot from '../components/ChamberImageSlot';
+import AdSenseAd from '../components/AdSenseAd';
+import CallbackRequestForm from '../components/CallbackRequestForm';
+
+const UTTARA_AD_SLOTS = {
+  afterQuickAnswer: '9118178745',
+  endOfArticle: '3667074343',
+};
 
 const AREA_TABLE = [
   {
@@ -119,6 +126,10 @@ const SERVICES_EN = [
   { to: '/services/supreme-court-lawyer', label: 'Supreme Court Writ & Appeal Lawyer' },
   { to: '/services/company-corporate-lawyer', label: 'Corporate & Commercial Lawyer (Banani, Gulshan, Uttara)' },
   { to: '/services/tax-lawyer', label: 'Tax & Regulatory Compliance Advisory' },
+  { to: '/services/nrb-property-registration', label: 'NRB Property Registration Bangladesh' },
+  { to: '/services/power-of-attorney-nrb', label: 'Power of Attorney Bangladesh (NRB)' },
+  { to: '/services/police-clearance', label: 'Police Clearance Certificate from Abroad' },
+  { to: '/services/lawyer-dhaka', label: 'Lawyer in Dhaka (Supreme & Judge Court)' },
 ];
 
 const SERVICES_BN = [
@@ -129,6 +140,10 @@ const SERVICES_BN = [
   { to: '/bn/services/supreme-court-lawyer', label: 'সুপ্রিম কোর্ট রিট ও আপিল আইনজীবী' },
   { to: '/bn/services/company-corporate-lawyer', label: 'কোম্পানি ও কর্পোরেট আইনজীবী (বনানী, গুলশান, উত্তরা)' },
   { to: '/bn/services/tax-lawyer', label: 'আয়কর ও রেগুলেটরি পরামর্শ সেবা' },
+  { to: '/bn/services/nrb-property-registration', label: 'প্রবাসী জমি ও সম্পত্তি রেজিস্ট্রেশন' },
+  { to: '/bn/services/power-of-attorney-nrb', label: 'প্রবাসী পাওয়ার অব অ্যাটর্নি (NRB POA)' },
+  { to: '/bn/services/police-clearance', label: 'বিদেশ থেকে পুলিশ ক্লিয়ারেন্স সার্টিফিকেট' },
+  { to: '/bn/services/lawyer-dhaka', label: 'আইনজীবী ঢাকা (সুপ্রিম ও জজ কোর্ট)' },
 ];
 
 export default function UttaraLawyerPage({ lang = 'en' }) {
@@ -169,10 +184,13 @@ export default function UttaraLawyerPage({ lang = 'en' }) {
               ? 'উত্তরা আইনজীবী ঢাকা — ফৌজদারি, জমি, জামিন ও পারিবারিক আইনি সেবা'
               : 'Uttara Lawyer in Dhaka — Criminal, Land, Bail & Family Legal Services'}
           </h1>
-          <p className="text-base sm:text-lg leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-base sm:text-lg leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
             {isBn
               ? 'অ্যাডভোকেট মো. শাহ আলম বাংলাদেশের সুপ্রিম কোর্ট ও ঢাকা জজ কোর্টের একজন তালিকাভুক্ত আইনজীবী। উত্তরার সেক্টর ১২-তে অবস্থিত চেম্বার থেকে তিনি উত্তরা মডেল টাউনের ১ থেকে ১৭ নম্বর সেক্টর, উত্তরা পশ্চিম, উত্তরা পূর্ব, তুরাগ, দক্ষিণখান, বিমানবন্দর, গুলশান, বনানী এবং বসুন্ধরা আবাসিক এলাকার ক্লায়েন্টদের নিয়মিত আইনি সহায়তা প্রদান করেন। প্রথম পরামর্শ ফ্রি — কাজের পরিধি বুঝিয়ে ও ঠিক করার পরেই কেবল ফি নির্ধারণ করা হয়, কোনো অগ্রিম ফি নেওয়া হয় না।'
               : 'Advocate Md. Shah Alam is a Bangladesh Bar Council enrolled advocate practising before the Supreme Court of Bangladesh and Dhaka Judge Court. From his chamber in Sector 12, Uttara West, he represents local residents, businesses, and Non-Resident Bangladeshis (NRBs) with property or family matters across Uttara Sectors 1–17, Turag, Dakshinkhan, Airport, Gulshan, Banani, and Bashundhara Residential Area. The first consultation is free with no advance fee — legal fees are agreed only after explaining the scope of your matter.'}
+          </p>
+          <p className="text-xs font-medium mb-6" style={{ color: 'var(--text-secondary)' }}>
+            {isBn ? 'সর্বশেষ হালনাগাদ: ৬ ডিসেম্বর ২০২৬ · যাচাইকৃত উত্তরা ও উত্তর ঢাকা থানা তথ্য' : 'Last updated: December 6, 2026 · Verified Uttara & North Dhaka DMP/DNCC procedure'}
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -252,6 +270,17 @@ export default function UttaraLawyerPage({ lang = 'en' }) {
             </table>
           </div>
         </section>
+
+        {/* Ad Unit 1: Immediately after Quick Answer block, above H2 sections */}
+        <AdSenseAd
+          key={`local-top-uttara-${isBn ? 'bn' : 'en'}`}
+          slot={UTTARA_AD_SLOTS.afterQuickAnswer}
+          format="auto"
+          responsive={true}
+          labelText={isBn ? 'বিজ্ঞাপন' : 'Advertisement'}
+          minHeight={250}
+          densityGroup="service"
+        />
 
         {/* Verified Local Area Table */}
         <section className="rounded-2xl p-6 sm:p-8 border" style={{ background: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>
@@ -425,6 +454,20 @@ export default function UttaraLawyerPage({ lang = 'en' }) {
             </Link>
           </div>
         </section>
+
+        {/* Visible Request a Callback Form (CLS-safe) */}
+        <CallbackRequestForm isBn={isBn} defaultArea="uttara_sector12" />
+
+        {/* Ad Unit 2: End of article, before footer CTA */}
+        <AdSenseAd
+          key={`local-bottom-uttara-${isBn ? 'bn' : 'en'}`}
+          slot={UTTARA_AD_SLOTS.endOfArticle}
+          format="auto"
+          responsive={true}
+          labelText={isBn ? 'আরও দেখুন' : 'Sponsored Content'}
+          minHeight={250}
+          densityGroup="service"
+        />
 
         {/* Bilingual Free First Consultation Notice */}
         <section className="rounded-2xl p-6 sm:p-8 border" style={{ background: 'var(--surface)', borderColor: 'var(--card-border)' }}>
