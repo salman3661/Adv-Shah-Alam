@@ -1,4 +1,7 @@
 // Auto-consolidated single source of truth for EN & BN service pages (React + prerender)
+import { SERVICE_PAGES_EXTRA_EN } from './servicePagesExtraEn.mjs';
+import { SERVICE_PAGES_EXTRA_BN } from './servicePagesExtraBn.mjs';
+import { SERVICE_REFRESH_2026 } from './servicePagesRefresh2026.mjs';
 
 export const SERVICE_PAGES_EN = {
   "criminal-lawyer": {
@@ -2387,3 +2390,31 @@ export const SERVICE_PAGES_BN = {
     "ctaText": "আয়কর ও ভ্যাট আইনজীবীর পরামর্শ নিন"
   }
 };
+
+// Merge v14 new dedicated money-page service clusters (EN & BN)
+Object.assign(SERVICE_PAGES_EN, SERVICE_PAGES_EXTRA_EN);
+Object.assign(SERVICE_PAGES_BN, SERVICE_PAGES_EXTRA_BN);
+
+// Apply genuine 2026 statutory refresh sections + new FAQs to existing target money pages
+for (const [slug, patch] of Object.entries(SERVICE_REFRESH_2026.en)) {
+  const target = SERVICE_PAGES_EN[slug];
+  if (!target) continue;
+  target.lastUpdatedEn = patch.lastUpdatedEn;
+  if (patch.extraSection && !target.sections.some((s) => s.heading === patch.extraSection.heading)) {
+    target.sections.push(patch.extraSection);
+  }
+  if (patch.extraFaq && !target.faqItems.some((f) => f.q === patch.extraFaq.q)) {
+    target.faqItems.push(patch.extraFaq);
+  }
+}
+for (const [slug, patch] of Object.entries(SERVICE_REFRESH_2026.bn)) {
+  const target = SERVICE_PAGES_BN[slug];
+  if (!target) continue;
+  target.lastUpdatedBn = patch.lastUpdatedBn;
+  if (patch.extraSection && !target.sections.some((s) => s.heading === patch.extraSection.heading)) {
+    target.sections.push(patch.extraSection);
+  }
+  if (patch.extraFaq && !target.faqItems.some((f) => f.q === patch.extraFaq.q)) {
+    target.faqItems.push(patch.extraFaq);
+  }
+}

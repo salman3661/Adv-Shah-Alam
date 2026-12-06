@@ -8,6 +8,7 @@ import AdSenseAd from './AdSenseAd';
 import { ADVOCATE_NAP, OFFER_CATALOG, getServiceAreaServed } from '../seo/entity';
 import { SERVICE_IMAGE_SLOTS } from '../data/chamberImages';
 import ChamberImageSlot from './ChamberImageSlot';
+import CallbackRequestForm from './CallbackRequestForm';
 
 const BASE = 'https://www.advmdshahalam.me';
 const SERVICE_AD_SLOTS = {
@@ -194,11 +195,16 @@ const ServicePage = ({ data, ...legacyProps }) => {
                     </span>
 
                     <h1
-                        className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight mb-5"
+                        className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight mb-3"
                         style={{ color: '#EEF2F8', fontFamily: isBn ? "var(--font-bn), 'Noto Serif Bengali', sans-serif" : 'Georgia, serif' }}
                     >
                         {h1}
                     </h1>
+                    <p className="text-xs font-medium mb-5" style={{ color: '#94A3B8', ...bnFontStyle }}>
+                        {isBn
+                            ? `সর্বশেষ হালনাগাদ: ${src.lastUpdatedBn || '৬ ডিসেম্বর ২০২৬'} · বাংলাদেশ সুপ্রিম কোর্ট ও ঢাকা জজ কোর্ট`
+                            : `Last updated: ${src.lastUpdatedEn || 'December 6, 2026'} · Supreme Court of Bangladesh & Dhaka Judge Court`}
+                    </p>
 
                     {/* Direct-Answer Featured-Snippet Block immediately after H1 */}
                     {directAnswer && (
@@ -664,6 +670,13 @@ const ServicePage = ({ data, ...legacyProps }) => {
                         minHeight={280}
                     />
                 </div>
+
+                {/* Visible Request a Callback Form (CLS-safe) */}
+                <section className="py-8" style={{ background: 'var(--bg)' }}>
+                    <div className="container mx-auto px-6 max-w-5xl">
+                        <CallbackRequestForm isBn={isBn} defaultArea="uttara_sector12" />
+                    </div>
+                </section>
 
                 {/* Bottom Consultation CTA Block */}
                 <section className="py-12" style={{ background: 'var(--bg)' }}>

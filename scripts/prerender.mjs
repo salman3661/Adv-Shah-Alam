@@ -501,7 +501,8 @@ function buildServiceStaticBody(d, isBn) {
     ? `${renderStaticChamberImageSlot(svcSlot, isBn, 'service')}<p style="font-size:14px;margin:10px 0 18px"><a href="${isBn ? svcSlot.localAreaPathBn : svcSlot.localAreaPathEn}" style="color:#132A4A;font-weight:700">${escHtml(isBn ? svcSlot.localAreaLabelBn : svcSlot.localAreaLabelEn)} &rarr;</a></p>`
     : '';
 
-  const introHtml = `${svcImageHtml}${d.intro ? `<p style="font-size:15px;line-height:1.8;color:#334155;margin-bottom:20px">${d.intro}</p>` : ''}`;
+  const updatedLine = `<p style="font-size:12px;color:#475569;margin:0 0 12px">${isBn ? `সর্বশেষ হালনাগাদ: ${escHtml(d.lastUpdatedBn || '৬ ডিসেম্বর ২০২৬')}` : `Last updated: ${escHtml(d.lastUpdatedEn || 'December 6, 2026')}`}</p>`;
+  const introHtml = `${updatedLine}${svcImageHtml}${d.intro ? `<p style="font-size:15px;line-height:1.8;color:#334155;margin-bottom:20px">${d.intro}</p>` : ''}`;
 
   const glanceHtml = d.atAGlance?.length
     ? `<section style="margin:20px 0;padding:16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px">
@@ -1737,6 +1738,10 @@ ${uFaqsHtml}
             { to: '/bn/services/company-corporate-lawyer', label: 'কোম্পানি, আরজেএসসি ও কর্পোরেট আইনজীবী' },
             { to: '/bn/services/supreme-court-lawyer', label: 'সুপ্রিম কোর্ট রিট ও আপিল আইনজীবী' },
             { to: '/bn/services/tax-lawyer', label: 'আয়কর ও রেগুলেটরি পরামর্শ সেবা' },
+            { to: '/bn/services/nrb-property-registration', label: 'প্রবাসী জমি ও সম্পত্তি রেজিস্ট্রেশন' },
+            { to: '/bn/services/power-of-attorney-nrb', label: 'প্রবাসী পাওয়ার অব অ্যাটর্নি' },
+            { to: '/bn/services/police-clearance', label: 'বিদেশ থেকে পুলিশ ক্লিয়ারেন্স' },
+            { to: '/bn/services/lawyer-dhaka', label: 'আইনজীবী ঢাকা' },
           ].map((s) => `<a href="${s.to}">${s.label}</a>`).join(' &middot; ')
         : [
             { to: '/services/land-lawyer', label: 'Land, Mutation &amp; Lis Pendens Lawyer' },
@@ -1746,6 +1751,10 @@ ${uFaqsHtml}
             { to: '/services/company-corporate-lawyer', label: 'Corporate, RJSC &amp; Commercial Lawyer' },
             { to: '/services/supreme-court-lawyer', label: 'Supreme Court Writ &amp; Appeal Lawyer' },
             { to: '/services/tax-lawyer', label: 'Tax &amp; Regulatory Compliance Advisory' },
+            { to: '/services/nrb-property-registration', label: 'NRB Property Registration Bangladesh' },
+            { to: '/services/power-of-attorney-nrb', label: 'Power of Attorney Bangladesh NRB' },
+            { to: '/services/police-clearance', label: 'Police Clearance Certificate from Abroad' },
+            { to: '/services/lawyer-dhaka', label: 'Lawyer in Dhaka' },
           ].map((s) => `<a href="${s.to}">${s.label}</a>`).join(' &middot; ');
       const siblingLinksHtml = [
         { k: 'uttara', p: isBn ? '/bn/uttara-lawyer' : '/uttara-lawyer', l: isBn ? 'উত্তরা আইনজীবী (সেক্টর ১২ চেম্বার)' : 'Uttara Lawyer (Sector 12 Chamber)' },
@@ -1841,7 +1850,11 @@ ${faqsHtml}
 
   // ── Service pages ──────────────────────────────────────────────────────────
   console.log('\n⚖️  Pre-rendering service pages (EN & BN)...');
-  const serviceSlugs = ['criminal-lawyer','bail-lawyer','divorce-lawyer','land-lawyer','supreme-court-lawyer','company-corporate-lawyer','tax-lawyer'];
+  const serviceSlugs = [
+    'criminal-lawyer', 'bail-lawyer', 'divorce-lawyer', 'land-lawyer',
+    'supreme-court-lawyer', 'company-corporate-lawyer', 'tax-lawyer',
+    'nrb-property-registration', 'power-of-attorney-nrb', 'police-clearance', 'lawyer-dhaka',
+  ];
   for (const slug of serviceSlugs) {
     const enData = SERVICE_PAGES_EN[slug];
     if (enData) {

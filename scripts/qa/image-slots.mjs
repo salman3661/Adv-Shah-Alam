@@ -31,6 +31,10 @@ const SERVICE_PAGES = [
   '/services/supreme-court-lawyer', '/bn/services/supreme-court-lawyer',
   '/services/company-corporate-lawyer', '/bn/services/company-corporate-lawyer',
   '/services/tax-lawyer', '/bn/services/tax-lawyer',
+  '/services/nrb-property-registration', '/bn/services/nrb-property-registration',
+  '/services/power-of-attorney-nrb', '/bn/services/power-of-attorney-nrb',
+  '/services/police-clearance', '/bn/services/police-clearance',
+  '/services/lawyer-dhaka', '/bn/services/lawyer-dhaka',
 ];
 
 function distFile(uPath) {

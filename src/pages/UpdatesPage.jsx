@@ -76,8 +76,11 @@ export default function UpdatesPage({ lang = 'en' }) {
             </Link>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-3">{h1}</h1>
-          <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-base leading-relaxed mb-2" style={{ color: 'var(--text-secondary)' }}>
             {subtitle}
+          </p>
+          <p className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+            {isBn ? 'সর্বশেষ হালনাগাদ: ৬ ডিসেম্বর ২০২৬' : 'Last updated: December 6, 2026'}
           </p>
         </header>
 
