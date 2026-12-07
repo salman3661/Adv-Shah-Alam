@@ -83,7 +83,7 @@ const CHECKS = [
   { path: '/services/divorce-lawyer', type: 'service', min: 4 },
   { path: '/services/nrb-property-registration', type: 'service', min: 4 },
   { path: '/blog/anticipatory-bail-bangladesh', type: 'en-post', min: 4 },
-  { path: '/bn/blog/agrim-jamin-abedon-niyom-bangladesh', type: 'bn-post', min: 2 },
+  { path: '/bn/blog/agrim-jamin-abedon-niyom-bangladesh', type: 'bn-post', min: 3 },
   { path: '/uttara-lawyer', type: 'local', min: 2, exact: 2 },
   { path: '/bn/uttara-lawyer', type: 'local', min: 2, exact: 2 },
   { path: '/gulshan-lawyer', type: 'local', min: 2, exact: 2 },

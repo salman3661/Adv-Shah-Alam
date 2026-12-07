@@ -169,6 +169,18 @@ export default function LocalAreaLawyerPage({ areaKey = 'gulshan', lang = 'en' }
         {/* Chamber Hero Image Slot (zero-CLS) */}
         <ChamberImageSlot slot={LOCAL_AREA_IMAGE_SLOTS[area.key]?.hero} isBn={isBn} slotRole="hero" />
 
+        {/* Ad Unit 1: above the Quick Answer block so it is viewable in the first 2 mobile screens (v15) */}
+        {/* Ad Unit 1: Immediately after Quick Answer block, above H2 sections */}
+        <AdSenseAd
+          key={`local-top-${area.key}-${isBn ? 'bn' : 'en'}`}
+          slot={LOCAL_AD_SLOTS.afterQuickAnswer}
+          format="auto"
+          responsive={true}
+          labelText={isBn ? 'বিজ্ঞাপন' : 'Advertisement'}
+          minHeight={250}
+          densityGroup="service"
+        />
+
         {/* Quick Answer Table */}
         <section className="rounded-xl p-6 sm:p-8 border" style={{ background: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>
           <h2 className="text-2xl font-bold mb-4">
@@ -194,16 +206,6 @@ export default function LocalAreaLawyerPage({ areaKey = 'gulshan', lang = 'en' }
           </div>
         </section>
 
-        {/* Ad Unit 1: Immediately after Quick Answer block, above H2 sections */}
-        <AdSenseAd
-          key={`local-top-${area.key}-${isBn ? 'bn' : 'en'}`}
-          slot={LOCAL_AD_SLOTS.afterQuickAnswer}
-          format="auto"
-          responsive={true}
-          labelText={isBn ? 'বিজ্ঞাপন' : 'Advertisement'}
-          minHeight={250}
-          densityGroup="service"
-        />
 
         {/* Verified Local Jurisdiction Table */}
         <section className="rounded-xl p-6 sm:p-8 border" style={{ background: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>

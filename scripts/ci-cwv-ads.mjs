@@ -70,8 +70,8 @@ const ROUTES = [
   { path: '/bn/services/criminal-lawyer', type: 'service', maxAds: 4, exactAds: 4, isPost: false },
   { path: '/blog/anticipatory-bail-bangladesh', type: 'post-en', maxAds: 4, exactAds: null, isPost: true },
   { path: '/blog/138-ni-act-bangladesh-cheque-case-guide', type: 'post-en', maxAds: 4, exactAds: null, isPost: true },
-  { path: '/bn/blog/sampatti-uttoradhikar-ain-2026-bn', type: 'post-bn', maxAds: 2, exactAds: 2, isPost: true },
-  { path: '/bn/blog/adalate-jomi-krok-obomukto-korar-niyom-2026-bn', type: 'post-bn', maxAds: 2, exactAds: 2, isPost: true },
+  { path: '/bn/blog/sampatti-uttoradhikar-ain-2026-bn', type: 'post-bn', maxAds: 3, exactAds: 3, isPost: true },
+  { path: '/bn/blog/adalate-jomi-krok-obomukto-korar-niyom-2026-bn', type: 'post-bn', maxAds: 3, exactAds: 3, isPost: true },
   // v14: Local landing pages carry exactly 2 manual AdSense slots (after Quick Answer + end of article)
   { path: '/uttara-lawyer', type: 'local-landing', maxAds: 2, exactAds: 2, isPost: false },
   { path: '/bn/uttara-lawyer', type: 'local-landing', maxAds: 2, exactAds: 2, isPost: false },
