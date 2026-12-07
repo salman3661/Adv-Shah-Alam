@@ -842,6 +842,17 @@ const BlogPostInner = () => {
 
                             <article>
 
+                                {/* Ad #1 (EN): directly under the cover picture, above the executive summary - highest viewability (v15) */}
+                                <AdSenseAd
+                                    key={`ad-postintro-${post.slug}`}
+                                    slot={AD_SLOTS.body1}
+                                    format="fluid"
+                                    layout="in-article"
+                                    labelText="Advertisement"
+                                    minHeight={250}
+                                    style={{ margin: '1.25rem auto 2rem' }}
+                                />
+
                                 {/* Executive Summary Box right below Cover Picture + Below-Pic Ad */}
                                 {post.heroIntro && (
                                     <div className="bpbn-hero-intro-card">
@@ -909,6 +920,7 @@ const BlogPostInner = () => {
                                     </div>
                                 )}
 
+
                                 {/* Quick Answer */}
                                 {post.quickAnswer && !quickTable && (
                                     <div style={{ marginBottom: '2.25rem', padding: '1.375rem 1.5rem', borderRadius: '1rem', background: 'linear-gradient(135deg, rgba(22, 58, 112, 0.06), rgba(198,167,94,0.02))', border: '1.5px solid rgba(198,167,94,0.22)' }}>
@@ -932,16 +944,6 @@ const BlogPostInner = () => {
                                     </div>
                                 )}
 
-                                {/* Ad #1 (EN): After Executive Summary / Quick Answer */}
-                                <AdSenseAd
-                                    key={`ad-postintro-${post.slug}`}
-                                    slot={AD_SLOTS.body1}
-                                    format="fluid"
-                                    layout="in-article"
-                                    labelText="Advertisement"
-                                    minHeight={250}
-                                    style={{ margin: '1.25rem auto 2rem' }}
-                                />
 
                                 {/* Phase 5.1: Interactive Legal Calculator right after intro ad on pillar pages */}
                                 {calcIdx === -2 && calcCfg && <FeeCalculator type={calcCfg.type} lang="en" hideAd={true} />}

@@ -883,6 +883,17 @@ const BlogPostBnInner = () => {
 
                             <article>
 
+                                {/* Ad #1 (BN): directly under the cover picture, above the executive summary - highest viewability (v15) */}
+                                <AdSenseAd
+                                    key={`ad-bn-top-${post.slug}`}
+                                    slot={AD_SLOTS.body1}
+                                    format="fluid"
+                                    layout="in-article"
+                                    labelText="বিজ্ঞাপন"
+                                    minHeight={250}
+                                    style={{ margin: '1.5rem auto 2rem' }}
+                                />
+
                                 {/* Executive Summary Box right below Cover Picture + Below-Pic Ad */}
                                 {post.heroIntro && (
                                     <div className="bpbn-hero-intro-card">
@@ -920,6 +931,7 @@ const BlogPostBnInner = () => {
                                         </div>
                                     </div>
                                 )}
+
 
                                 {/* Phase 5.2: Featured Snippet & AI Overview (GEO) Quick Answer Table */}
                                 {quickTable && (
@@ -1046,10 +1058,10 @@ const BlogPostBnInner = () => {
                                                     <MidArticleLeadCapture lang="bn" />
                                                 )}
 
-                                                {/* Interactive fee calculator (internal ad suppressed to keep BN total = 2 units) */}
+                                                {/* Interactive fee calculator (internal ad suppressed to keep BN total = 3 units) */}
                                                 {i === calcIdx && calcCfg && <FeeCalculator type={calcCfg.type} lang="bn" hideAd={true} />}
 
-                                                {/* Ad #1 (BN): Mid-section (~40%) — 1 of 2 total ads on Bengali articles */}
+                                                {/* Ad #2 (BN): Mid-section (~40%) — 2 of 3 total ads on Bengali articles */}
                                                 {i === midSecBn && (
                                                     <AdSenseAd
                                                         key={`ad-bn-mid-${post.slug}`}
@@ -1197,7 +1209,7 @@ const BlogPostBnInner = () => {
                                     </section>
                                 )}
 
-                                {/* Ad Unit 4 (BN): before CTA form on all BN articles */}
+                                {/* Ad #3 (BN): before CTA form on all BN articles */}
                                 <AdSenseAd
                                     key={`ad-postfaq-${post.slug}`}
                                     slot={AD_SLOTS.body4}

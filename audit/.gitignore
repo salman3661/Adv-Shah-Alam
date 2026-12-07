@@ -1,0 +1,9 @@
+# generated / heavy - not worth versioning
+tools/snapshots/*.json
+tools/_*
+tools/*.mjs.bak
+node_modules/
+dist/
+*.log
+.p
+tools/*.html
