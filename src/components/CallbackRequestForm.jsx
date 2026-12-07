@@ -49,6 +49,22 @@ const SUBJECTS_BN = [
   { value: 'corporate_tax', label: 'কোম্পানি, কর্পোরেট ও আয়কর-ভ্যাট পরামর্শ' },
 ];
 
+const URGENCY_EN = [
+  { value: 'Under BDT 10,000', label: 'Under BDT 10,000' },
+  { value: 'BDT 10,000–50,000', label: 'BDT 10,000–50,000' },
+  { value: 'BDT 50,000–200,000', label: 'BDT 50,000–200,000' },
+  { value: 'BDT 200,000+', label: 'BDT 200,000+' },
+  { value: 'Urgent (hearing within 30 days)', label: 'Urgent — hearing within 30 days' },
+];
+
+const URGENCY_BN = [
+  { value: '৳১০,০০০-এর কম', label: '৳১০,০০০-এর কম' },
+  { value: '৳১০,০০০–৳৫০,০০০', label: '৳১০,০০০–৳৫০,০০০' },
+  { value: '৳৫০,০০০–৳২,০০,০০০', label: '৳৫০,০০০–৳২,০০,০০০' },
+  { value: '৳২,০০,০০০+', label: '৳২,০০,০০০+' },
+  { value: 'জরুরি (৩০ দিনের মধ্যে শুনানি)', label: 'জরুরি — ৩০ দিনের মধ্যে শুনানি' },
+];
+
 /**
  * CallbackRequestForm — CLS-safe lead capture form for local & service pages.
  * Pushes GA4 `local_consult_request` and transitions to a static confirmation state.
@@ -60,6 +76,8 @@ export default function CallbackRequestForm({ isBn = false, defaultArea = '', de
   const [area, setArea] = useState(initialArea === 'other' ? 'uttara_sector12' : initialArea);
   const [subject, setSubject] = useState(defaultSubject);
   const [submitted, setSubmitted] = useState(false);
+  const [urgency, setUrgency] = useState(isBn ? URGENCY_BN[1].value : URGENCY_EN[1].value);
+  const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
 
   const areas = isBn ? AREAS_BN : AREAS_EN;
   const subjects = isBn ? SUBJECTS_BN : SUBJECTS_EN;
@@ -73,13 +91,26 @@ export default function CallbackRequestForm({ isBn = false, defaultArea = '', de
       service: subject,
       source: 'callback_form',
       page_path: pagePath,
+      urgency: urgency,
+      has_phone: true,
     });
+    // There is no backend for this form: WhatsApp is the ONLY channel that reaches the
+    // chamber, so send the lead there automatically instead of relying on a second click
+    // that most visitors never make.
+    try {
+      const url = waLink(waText);
+      const w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (err) { /* ignore */ } }
+      else { window.location.href = url; }
+    } catch (err) {
+      // popup blocked - the confirmation state still offers the WhatsApp button
+    }
     setSubmitted(true);
   };
 
   const waText = isBn
-    ? `আসসালামু আলাইকুম, আমি ${name || 'একজন মক্কেল'} (ফোন: ${phone || ''}, এলাকা: ${area})। বিষয়টি: ${subject} — কলব্যাক অনুরোধ করছি।`
-    : `Hello, I am ${name || 'a client'} (Phone: ${phone || ''}, Area: ${area}). Subject: ${subject} — requesting a legal callback.`;
+    ? `আসসালামু আলাইকুম, আমি ${name || 'একজন মক্কেল'} (ফোন: ${phone || ''}, এলাকা: ${area})। বিষয়: ${subject}। আনুমানিক মামলার মূল্য: ${urgency}। পেজ: ${pageUrl} — কলব্যাক অনুরোধ করছি।`
+    : `Hello, I am ${name || 'a client'} (Phone: ${phone || ''}, Area: ${area}). Subject: ${subject}. Estimated case value: ${urgency}. Page: ${pageUrl} — requesting a legal callback.`;
 
   return (
     <section
@@ -102,8 +133,8 @@ export default function CallbackRequestForm({ isBn = false, defaultArea = '', de
           </div>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {isBn
-              ? `ধন্যবাদ, ${name}। উত্তরা সেক্টর ১২ চেম্বার থেকে আমাদের আইনি সহায়ক দ্রুত ${phone} নম্বরে যোগাযোগ করবেন (অফিস সময়: রবি–বৃহস্পতি ৮টা–১০টা, শুক্র–শনি ১০টা–১০টা)। জরুরি প্রয়োজনে নিচের হোয়াটসঅ্যাপ বাটনে সরাসরি বার্তা পাঠাতে পারেন।`
-              : `Thank you, ${name}. Our Uttara Sector 12 chamber desk will call you at ${phone} during chamber hours (Sun–Thu 08:00–22:00, Fri–Sat 10:00–22:00). For urgent matters, tap WhatsApp below to send your details immediately.`}
+              ? `ধন্যবাদ, ${name}। আপনার অনুরোধটি হোয়াটসঅ্যাপে পাঠানো হয়েছে — উত্তরা সেক্টর ১২ চেম্বার থেকে আমাদের আইনি সহায়ক দ্রুত ${phone} নম্বরে যোগাযোগ করবেন (রবি–বৃহস্পতি ৮টা–১০টা, শুক্র–শনি ১০টা–১০টা)। হোয়াটসঅ্যাপ না খুললে নিচের বাটনে চাপুন।`
+              : `Thank you, ${name}. Your request has been sent on WhatsApp — our Uttara Sector 12 chamber desk will call you at ${phone} during chamber hours (Sun–Thu 08:00–22:00, Fri–Sat 10:00–22:00). If WhatsApp did not open, tap the button below.`}
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <a
@@ -176,6 +207,24 @@ export default function CallbackRequestForm({ isBn = false, defaultArea = '', de
                 className="w-full px-3.5 py-2.5 rounded-lg border text-sm"
                 style={{ background: 'var(--surface)', borderColor: 'var(--card-border)', color: 'var(--text)' }}
               />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label htmlFor={`cb-urgency-${defaultArea || 'svc'}`} className="block text-xs font-semibold mb-1.5">
+                {isBn ? 'আনুমানিক মামলার মূল্য / জরুরি অবস্থা' : 'Estimated case value / urgency'}
+              </label>
+              <select
+                id={`cb-urgency-${defaultArea || 'svc'}`}
+                name="urgency"
+                value={urgency}
+                onChange={(e) => setUrgency(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-lg border text-sm"
+                style={{ background: 'var(--surface)', borderColor: 'var(--card-border)', color: 'var(--text)' }}
+              >
+                {(isBn ? URGENCY_BN : URGENCY_EN).map((u) => (
+                  <option key={u.value} value={u.value}>{u.label}</option>
+                ))}
+              </select>
             </div>
 
             <div>
