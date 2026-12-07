@@ -1,0 +1,451 @@
+{
+ "ts": "2026-12-07T03:02:53.487Z",
+ "total": 864,
+ "issues": {
+  "non200": [],
+  "noTitle": [],
+  "titleTooLong": [
+   {
+    "path": "/uttara-lawyer",
+    "len": 62
+   },
+   {
+    "path": "/turag-lawyer",
+    "len": 61
+   },
+   {
+    "path": "/services/divorce-lawyer",
+    "len": 62
+   },
+   {
+    "path": "/services/tax-lawyer",
+    "len": 62
+   },
+   {
+    "path": "/blog/criminal-lawyer-bangladesh-guide-2026",
+    "len": 61
+   },
+   {
+    "path": "/blog/cross-border-divorce-custody-bangladesh-muslim-family-law-usa-uk-canada",
+    "len": 65
+   },
+   {
+    "path": "/blog/cyber-blackmail-intimate-photo-leak-first-2-hours-emergency-guide",
+    "len": 61
+   },
+   {
+    "path": "/blog/divorce-cost-bangladesh",
+    "len": 61
+   },
+   {
+    "path": "/blog/foreign-degree-certificate-equivalence-attestation-ugc-board-bangladesh-2026",
+    "len": 61
+   },
+   {
+    "path": "/blog/how-heirs-claim-deceased-parent-bank-fdr-savings-succession-bangladesh",
+    "len": 62
+   },
+   {
+    "path": "/blog/medical-negligence-wrongful-death-lawsuit-bmdc-bangladesh",
+    "len": 61
+   },
+   {
+    "path": "/blog/nrb-dual-citizenship-overseas-nid-succession-certificate-bangladesh",
+    "len": 61
+   },
+   {
+    "path": "/blog/temporary-injunction-stay-order-cpc-bangladesh",
+    "len": 61
+   },
+   {
+    "path": "/blog/vat-audit-demand-notice-appellate-tribunal-defense-bangladesh",
+    "len": 61
+   },
+   {
+    "path": "/blog/wrongful-employee-termination-gratuity-provident-fund-labour-act-bangladesh-guide",
+    "len": 61
+   }
+  ],
+  "titleTooShort": [],
+  "duplicateTitles": [],
+  "noDesc": [],
+  "descTooLong": [
+   {
+    "path": "/bn/gulshan-lawyer",
+    "len": 178
+   },
+   {
+    "path": "/banani-lawyer",
+    "len": 207
+   },
+   {
+    "path": "/uttara-lawyer",
+    "len": 183
+   },
+   {
+    "path": "/gulshan-lawyer",
+    "len": 209
+   },
+   {
+    "path": "/bashundhara-ra-lawyer",
+    "len": 221
+   },
+   {
+    "path": "/nrb-legal-help",
+    "len": 194
+   },
+   {
+    "path": "/bn/bashundhara-ra-lawyer",
+    "len": 192
+   },
+   {
+    "path": "/bn/banani-lawyer",
+    "len": 177
+   },
+   {
+    "path": "/turag-lawyer",
+    "len": 198
+   },
+   {
+    "path": "/bn/turag-lawyer",
+    "len": 190
+   },
+   {
+    "path": "/dakshinkhan-lawyer",
+    "len": 180
+   },
+   {
+    "path": "/bn/dakshinkhan-lawyer",
+    "len": 175
+   },
+   {
+    "path": "/airport-lawyer",
+    "len": 220
+   },
+   {
+    "path": "/bn/airport-lawyer",
+    "len": 194
+   },
+   {
+    "path": "/mirpur-lawyer",
+    "len": 209
+   },
+   {
+    "path": "/bn/mirpur-lawyer",
+    "len": 186
+   },
+   {
+    "path": "/blog/bsec-stockbroker-fraud-bo-account-investor-complaint-bangladesh",
+    "len": 168
+   },
+   {
+    "path": "/blog/joint-venture-franchise-agreement-law-bangladesh",
+    "len": 167
+   },
+   {
+    "path": "/blog/namjari-tracking-status-check-bangladesh-2026",
+    "len": 168
+   }
+  ],
+  "descTooShort": [
+   {
+    "path": "/blog/topic/bail-law",
+    "len": 108
+   },
+   {
+    "path": "/blog/topic/supreme-court-writ",
+    "len": 105
+   },
+   {
+    "path": "/bn/blog/topic/divorce-family-law",
+    "len": 103
+   },
+   {
+    "path": "/blog/topic/criminal-law",
+    "len": 100
+   },
+   {
+    "path": "/bn/blog/topic/nrb-immigration-law",
+    "len": 106
+   },
+   {
+    "path": "/bn/blog/topic/bail-law",
+    "len": 96
+   },
+   {
+    "path": "/bn/blog/topic/supreme-court-writ",
+    "len": 102
+   },
+   {
+    "path": "/bn/blog/topic/criminal-law",
+    "len": 98
+   },
+   {
+    "path": "/blog/apostille-convention-bangladesh-document-legalization-mofa-embassy-guide",
+    "len": 36
+   },
+   {
+    "path": "/blog/bail-refusal-appeal-bangladesh",
+    "len": 28
+   },
+   {
+    "path": "/blog/birth-death-certificate-correction-bangladesh-nrb",
+    "len": 45
+   },
+   {
+    "path": "/blog/bribery-corruption-case-bangladesh",
+    "len": 60
+   },
+   {
+    "path": "/blog/child-custody-bangladesh-muslim-law",
+    "len": 86
+   },
+   {
+    "path": "/blog/child-custody-law-bangladesh",
+    "len": 49
+   },
+   {
+    "path": "/blog/digital-security-act-bangladesh-legal-rights",
+    "len": 39
+   },
+   {
+    "path": "/blog/easement-right-bangladesh-law",
+    "len": 82
+   },
+   {
+    "path": "/blog/father-property-distribution-law-bangladesh",
+    "len": 18
+   },
+   {
+    "path": "/blog/how-heirs-claim-deceased-parent-bank-fdr-savings-succession-bangladesh",
+    "len": 45
+   },
+   {
+    "path": "/blog/minor-property-sale-without-court-permission-recovery-suit-bangladesh",
+    "len": 22
+   },
+   {
+    "path": "/blog/mothers-property-distribution-muslim-law-bangladesh",
+    "len": 62
+   },
+   {
+    "path": "/blog/nabalok-sampatti-bikroy-court-order-bd",
+    "len": 18
+   },
+   {
+    "path": "/blog/polygamy-law-bangladesh-second-marriage",
+    "len": 84
+   },
+   {
+    "path": "/blog/nrb-inherited-property-recover-grabbed-land-dhaka",
+    "len": 67
+   },
+   {
+    "path": "/blog/second-marriage-wife-rights-bangladesh",
+    "len": 56
+   },
+   {
+    "path": "/blog/wife-rights-after-divorce-bangladesh",
+    "len": 27
+   },
+   {
+    "path": "/blog/wife-leaves-or-forced-out-husband-legal-remedies-bangladesh",
+    "len": 33
+   }
+  ],
+  "duplicateDescs": [],
+  "noCanonical": [],
+  "wrongCanonical": [],
+  "multipleH1": [],
+  "noH1": [],
+  "noindex": [],
+  "thinPosts": [
+   {
+    "path": "/bn/blog/company-garar-khoroch-prokriya-bangladesh",
+    "words": 645
+   }
+  ],
+  "ldErrors": [],
+  "noSchema": [],
+  "postNoArticleSchema": [],
+  "moneyNoServiceSchema": [],
+  "noWhatsapp": [],
+  "noTel": [],
+  "noCallback": [
+   "/bn/gulshan-lawyer",
+   "/banani-lawyer",
+   "/uttara-lawyer",
+   "/gulshan-lawyer",
+   "/bashundhara-ra-lawyer",
+   "/bn/bashundhara-ra-lawyer",
+   "/bn/banani-lawyer",
+   "/turag-lawyer",
+   "/bn/uttara-lawyer",
+   "/bn/turag-lawyer",
+   "/dakshinkhan-lawyer",
+   "/bn/dakshinkhan-lawyer",
+   "/airport-lawyer",
+   "/bn/airport-lawyer",
+   "/mirpur-lawyer",
+   "/services/criminal-lawyer",
+   "/services/bail-lawyer",
+   "/services/land-lawyer",
+   "/services/divorce-lawyer",
+   "/services/power-of-attorney-nrb",
+   "/services/tax-lawyer",
+   "/services/nrb-property-registration",
+   "/services/police-clearance",
+   "/services/company-corporate-lawyer",
+   "/services/supreme-court-lawyer",
+   "/services/lawyer-dhaka",
+   "/bn/services/supreme-court-lawyer",
+   "/bn/services/bail-lawyer",
+   "/bn/services/criminal-lawyer",
+   "/bn/mirpur-lawyer",
+   "/bn/services/land-lawyer",
+   "/bn/services/company-corporate-lawyer",
+   "/bn/services/nrb-property-registration",
+   "/bn/services/tax-lawyer",
+   "/bn/services/police-clearance",
+   "/bn/services/divorce-lawyer",
+   "/bn/services/power-of-attorney-nrb",
+   "/bn/services/lawyer-dhaka"
+  ],
+  "brokenInternalLinks": [
+   {
+    "path": "/bn/blog/divorce-process-bangladesh-2026-bn",
+    "status": 404
+   },
+   {
+    "path": "/assets/jomi-registry-khoroch-sarkaree-fee-bd-CCj4Dqe8.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/jomi-jorip-dag-nombor-check-online-2026-CZbiip78.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/jomi-kharij-e-namjari-niyom-khoroch-2026-Ce8VOS7M.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/land-record-by-name-online-check-2026-bn-BxUWoy9-.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/khatian-check-online-bangladesh-2026-D7gdwSCy.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/khula-talak-mubarat-denmohor-paribarik-ain-2026-bn-C9QNNeKK.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/maramari-323-326-dhara-foujdari-mamla-bail-2026-bn-BDtR50hC.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/mithya-nari-nirjaton-mamla-atmoraksha-bd-GE3ElnQj.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/mithya-mamla-theke-mukti-bangladesh-2026-B2xV-h_U.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/mouza-map-noksha-online-abedon-dlrs-khoroch-2026-7D9nvIPY.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/nabalok-sampatti-bikroy-ain-2026-ChQ2iNUH.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/nishedhagya-injunction-omanno-korle-shasti-2026-BIZEBjH8.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/orashinamah-warish-sanad-berar-niyom-bangladesh-D7YPHEaf.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/passport-block-stop-list-theke-mukti-high-court-writ-2026-bn-ad-xXk9c.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/police-complaint-hoirani-bn-CG4Oh0Bc.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/police-verification-passport-job-rules-problems-2026-B7vF7yoN.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/power-of-attorney-ammoktarnama-batil-korar-niyom-2026-bn-CKLK3QTn.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/protibeshi-oboidho-dhol-drain-shimanapracir-133-dhara-2026-bn-DPsEexzH.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/rasta-bondho-korle-aini-pratikar-easement-CQq4GU-c.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/rit-petition-ki-haikort-prokriya-khoroch-bangladesh-wyS5i4W5.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/protarona-420-bishwasbhanga-406-dandobidhi-mamla-defense-2026-bn-CjSM4RPv.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/rs-survey-bangladesh-bn-BzTn-Czc.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/rs-bs-khatian-shongshodhon-deyani-mamla-2026-DHqvV1AD.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/sishu-dottok-abhibhaboktwa-grahan-ain-bangladesh-2026-bn-CNaZHkG-.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/solehnama-dolil-ki-mamla-nishpotti-niyom-D0_yFtIr.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/stamped-angikarpatra-taka-dhar-recovery-mamla-2026-bn-Df5QnAYV.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/swami-korthrik-streeke-talak-notis-prokriya-2026-kqOBOaRw.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/swami-khorposh-voronposhon-na-dile-ain-2026-CAdhv8pv.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/stree-kortrik-swamike-talak-deyar-sothik-niyom-D00BXLwy.js",
+    "status": 404
+   },
+   {
+    "path": "/assets/technical-education-board-bteb-diploma-certificate-correction-affidavit-2026-B5djclbF.js",
+    "status": 404
+   }
+  ],
+  "bigPages": [
+   {
+    "path": "/bn/blog/topic/criminal-law",
+    "kb": 181
+   },
+   {
+    "path": "/bn/blog/topic/land-property-law",
+    "kb": 121
+   }
+  ]
+ }
+}
