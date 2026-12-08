@@ -1200,6 +1200,14 @@ const BlogPostInner = () => {
                                                     ⚖️ {pillarInfo.serviceAnchor}
                                                 </Link>
                                             </li>
+                                            {(pillarInfo.hubLinks || []).map((h) => (
+                                                <li key={h.url}>
+                                                    <Link to={h.url} style={{ color: 'var(--text-secondary)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                                                        {h.anchor}
+                                                    </Link>
+                                                </li>
+                                            ))}
+
                                         </ul>
                                     </div>
                                 )}
