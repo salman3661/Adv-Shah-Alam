@@ -1535,3 +1535,16 @@ div.google-auto-placed {
 }
 
 
+
+/* v15.4: the ad library resizes the <ins> when the creative arrives (250px -> 301px),
+   which pushed the content below it down and cost CLS on article pages. The unit must fill
+   the height-locked frame and clip the creative instead. !important beats the library's
+   inline styles. */
+.ad-slot-lock ins.adsbygoogle,
+.adsense-wrapper.ad-slot-reserved ins.adsbygoogle,
+.ad-slot-frame ins.adsbygoogle {
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
