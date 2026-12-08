@@ -37,7 +37,9 @@
     "Conditions Typically Attached to Bail",
     "What Happens If Bail Bond Conditions Are Violated?",
     "How to Find a Surety for Bail in Bangladesh",
-    "Common Problems with Bail Bonds"
+    "Common Problems with Bail Bonds",
+    "Documents Required for Bail Bond",
+    "Bail Bond vs Anticipatory Bail"
   ],
   "sections": [
     {
@@ -75,6 +77,14 @@
     {
       "h2": "Common Problems with Bail Bonds",
       "content": "<ul>\n<li><strong>❌ Surety's property is disputed or mortgaged:</strong> Courts will reject the surety documents. Make sure the property is clean.</li>\n<li><strong>❌ Surety's property is in a different district:</strong> Some courts require the surety to hold property within the same district.</li>\n<li><strong>❌ Incomplete surety documents:</strong> Missing mutation records or land records cause delay.</li>\n<li><strong>❌ Accused missing a court date:</strong> Even one missed hearing without prior permission can trigger bond forfeiture proceedings.</li>\n<li><strong>❌ Not understanding conditions:</strong> Conditions beyond appearing in court (passport surrender, travel restrictions) are often not explained clearly to the accused. Always ask your lawyer to explain all conditions in detail.</li>\n</ul>"
+    },
+    {
+      "h2": "Documents Required for Bail Bond",
+      "content": "<p>The exact documents may vary slightly by court, but the standard requirements for executing a bail bond in Bangladesh are:</p>\n<h3>For the Accused Person</h3>\n<ul>\n<li>National Identity Card (NID) — original for verification</li>\n<li>Bail order from the court (copy)</li>\n</ul>\n<h3>For the Surety (Guarantor)</h3>\n<ul>\n<li><strong>National Identity Card (NID)</strong> — original for verification</li>\n<li><strong>Land/property ownership documents:</strong>\n<ul>\n<li>Registered sale deed or khatian (land record) — showing the surety's name</li>\n<li>Up-to-date khajna/DCR (revenue payment receipt)</li>\n</ul>\n</li>\n<li><strong>OR, for government employees:</strong> Service certificate / appointment letter / government ID</li>\n<li>Passport-size photographs (typically 2)</li>\n</ul>\n<h3>Bond Documents Prepared by Lawyer</h3>\n<ul>\n<li>Bail bond written undertaking (drafted by your lawyer)</li>\n<li>Court stamp fee (BDT 50–200 typically)</li>\n</ul>\n<p>Ensure all documents are ready before court date — delays in document submission are the most common reason for delayed release after bail is granted. Your <a href=\"/services/bail-lawyer\" style=\"color:var(--accent)\">bail lawyer in Dhaka</a> will prepare all bond documents in advance.</p>"
+    },
+    {
+      "h2": "Bail Bond vs Anticipatory Bail",
+      "content": "<p>These are two different things that are often confused:</p>\n<table style=\"width:100%;border-collapse:collapse;\">\n<tr style=\"background:rgba(255,255,255,0.08)\">\n<th style=\"padding:8px;text-align:left;\">Feature</th>\n<th style=\"padding:8px;text-align:left;\">Bail Bond</th>\n<th style=\"padding:8px;text-align:left;\">Anticipatory Bail</th>\n</tr>\n<tr>\n<td style=\"padding:8px;\">When applied</td>\n<td style=\"padding:8px;\">After arrest</td>\n<td style=\"padding:8px;\">Before arrest</td>\n</tr>\n<tr style=\"background:rgba(255,255,255,0.04)\">\n<td style=\"padding:8px;\">Purpose</td>\n<td style=\"padding:8px;\">Secures release from custody</td>\n<td style=\"padding:8px;\">Prevents arrest from happening</td>\n</tr>\n<tr>\n<td style=\"padding:8px;\">Who applies</td>\n<td style=\"padding:8px;\">Accused in custody</td>\n<td style=\"padding:8px;\">Person fearing arrest</td>\n</tr>\n<tr style=\"background:rgba(255,255,255,0.04)\">\n<td style=\"padding:8px;\">Where applied</td>\n<td style=\"padding:8px;\">Any court with jurisdiction</td>\n<td style=\"padding:8px;\">Sessions Court or High Court</td>\n</tr>\n</table>\n<p>If you anticipate arrest, apply for anticipatory bail first. If already arrested, your lawyer will get bail and then execute the bond to secure your release. Read about <a href=\"/blog/anticipatory-bail-bangladesh\" style=\"color:var(--accent)\">anticipatory bail in Bangladesh</a> for more details.</p>"
     }
   ],
   "faqs": [
@@ -101,6 +111,14 @@
     {
       "question": "What is a personal bond (PR bond) in Bangladesh?",
       "answer": "A personal recognizance (PR) bond is bail granted on the accused's own promise to appear in court, without any external surety. It is typically granted for minor offences or very trustworthy accused persons."
+    },
+    {
+      "question": "Who can act as a surety for bail in Bangladesh?",
+      "answer": "A surety must be a reliable adult citizen — typically a property owner who can present land documents (khatian and deed), or a government employee who can present a service certificate. The surety must not be previously convicted of a cognizable offence or currently on bail in another case."
+    },
+    {
+      "question": "Does a surety have to pay any money for bail in Bangladesh?",
+      "answer": "The surety does not pay upfront cash (for standard surety bonds). Instead, they provide property documents as security. The property value must cover the bail bond amount set by the court. If the accused fails to appear in court, the court can forfeit and recover money from the surety's property."
     }
   ],
   "relatedServiceLinks": [
@@ -133,5 +151,6 @@
   ],
   "bnSlug": "bail-bond-ki-jamin-bond-rules-bangladesh-2026",
   "isDraft": false,
-  "lang": "en"
+  "lang": "en",
+  "lastModified": "2026-12-08"
 }

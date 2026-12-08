@@ -33,14 +33,13 @@ const allPosts = Object.values(_postModules)
 
 /* ── "Most Popular" slugs — curated from top verified posts ── */
 const POPULAR_SLUGS = [
-    '138-ni-act-bangladesh-cheque-case-guide',
+    'cheque-dishonour-penalty-bangladesh-138-ni-act',
     'anticipatory-bail-bangladesh',
     'anticipatory-bail-high-court-bangladesh',
     'arrest-without-warrant-bangladesh',
     'artha-rin-adalat-loan-recovery-bangladesh',
     'father-property-distribution-law-bangladesh-2026',
     'bail-bond-meaning-rules-bangladesh',
-    'bail-bond-surety-rules-bangladesh',
     'bail-cancellation-bangladesh',
     'affidavit-bangladesh-types-process',
 ];

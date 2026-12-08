@@ -35,7 +35,6 @@ en_path,bn_path,confidence,evidence
 /blog/topic/corporate-tax-law,/bn/blog/topic/corporate-tax-law,1.0,json_reciprocal_slug_pair
 /blog/topic/nrb-immigration-law,/bn/blog/topic/nrb-immigration-law,1.0,json_reciprocal_slug_pair
 /blog/topic/criminal-law,/bn/blog/topic/criminal-law,1.0,json_reciprocal_slug_pair
-/blog/138-ni-act-bangladesh-cheque-case-guide,/bn/blog/138-dhara-ni-act-cheque-dishonour-mamla-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/administrative-tribunal-government-employee-service-case-bangladesh,/bn/blog/administrative-tribunal-shorkari-chakri-bodli-shasti-mamla-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/admiralty-ship-arrest-maritime-claims-bangladesh-act-2000,/bn/blog/admiralty-jahaj-atke-mamla-high-court-ain-2000-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/adopting-child-bangladesh-nrb-foreign-citizens-guardianship-guide,/bn/blog/bangladeshe-shishu-dottok-o-ovibhabokotto-probashi-guide,1.0,json_reciprocal_slug_pair
@@ -53,7 +52,6 @@ en_path,bn_path,confidence,evidence
 /blog/attachment-before-judgment-order-38-cpc-bangladesh,,unpaired,en_only
 /blog/attest-documents-for-bangladesh-embassy-mofa-notary-guide,/bn/blog/bangladesh-kagojpotro-sottayon-embassy-mofa-notary-guide,1.0,json_reciprocal_slug_pair
 /blog/bail-bond-meaning-rules-bangladesh,/bn/blog/bail-bond-ki-jamin-bond-rules-bangladesh-2026,1.0,json_reciprocal_slug_pair
-/blog/bail-bond-surety-rules-bangladesh,/bn/blog/bail-bond-jamin-nama-dakhil-surety-niyom-2026,1.0,json_reciprocal_slug_pair
 /blog/bail-cancellation-bangladesh,/bn/blog/jamin-batil-hobar-karon-crpc-cancellation-of-bail,1.0,json_reciprocal_slug_pair
 /blog/bail-cost-criminal-case-bangladesh,/bn/blog/foujdari-mamlay-jamin-khoroch-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/bail-for-non-bailable-offence-bangladesh,,unpaired,en_only
@@ -80,12 +78,9 @@ en_path,bn_path,confidence,evidence
 /blog/challenge-court-order-revision-review-bangladesh,/bn/blog/adalat-adesh-challenge-revision-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/check-land-ownership-bangladesh-online-khatian-mutation-porcha,/bn/blog/online-jomir-malikana-khatian-porcha-jachai-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/cheque-bounce-case-defend-bangladesh,/bn/blog/cheque-bounce-mamla-protirodh-138-ni-act-guide,1.0,json_reciprocal_slug_pair
-/blog/cheque-bounce-recovery-notice-procedure-section-138-ni-act,/bn/blog/cheque-dishonour-legal-notice-pathanor-niyom-ni-act,1.0,json_reciprocal_slug_pair
-/blog/cheque-dishonour-138-ni-act-settlement-compromise-solenama-guide,/bn/blog/chek-dishonour-mamla-solenama-aposh-niyom-138-ni-act-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/cheque-dishonour-case-bangladesh-section-138-ni-act-2026,,unpaired,en_only
 /blog/cheque-dishonour-case-law-bangladesh,,unpaired,en_only
-/blog/cheque-dishonour-case-section-138-bangladesh-expats,,unpaired,en_only
-/blog/cheque-dishonour-penalty-bangladesh-138-ni-act,/bn/blog/cheque-dishonour-138-dhara-shasti-jorimana-bn,1.0,json_reciprocal_slug_pair
+/blog/cheque-dishonour-penalty-bangladesh-138-ni-act,/bn/blog/cheque-dishonour-legal-notice-pathanor-niyom-ni-act,1.0,json_reciprocal_slug_pair
 /blog/child-adoption-law-bangladesh,/bn/blog/shishu-obikshon-sin-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/child-custody-2026-bangladesh,,unpaired,en_only
 /blog/child-custody-bangladesh-muslim-law,/bn/blog/child-custody-shishu-hifazat-father-mother-rights-2026-bn,1.0,json_reciprocal_slug_pair
@@ -146,7 +141,6 @@ en_path,bn_path,confidence,evidence
 /blog/dual-citizenship-nvr-bangladesh-nrb-guide,,unpaired,en_only
 /blog/dual-citizenship-nvr-bangladeshi-americans-legal-guide,/bn/blog/bangladeshi-american-nvr-dual-citizenship-guide-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/duplicate-share-certificate-rjsc-bangladesh,,unpaired,en_only
-/blog/e-namjari-online-check-bangladesh-2026,/bn/blog/jomi-kharij-namjari-khoroch-niyom-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/easement-right-bangladesh-law,,unpaired,en_only
 /blog/ecommerce-escrow-refund-chargeback-law-bangladesh-guide,/bn/blog/ecommerce-escrow-refund-taka-ferot-chargeback-ain-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/education-board-certificate-roll-registration-passing-year-correction-2026,,unpaired,en_only
@@ -299,7 +293,6 @@ en_path,bn_path,confidence,evidence
 /blog/rs-survey-bangladesh-complete-guide,/bn/blog/rs-survey-bangladesh-bn,1.0,json_reciprocal_slug_pair
 /blog/second-marriage-wife-rights-bangladesh,/bn/blog/dwiteya-bibaha-ain-stree-odhikar-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/section-133-crpc-public-nuisance-boundary-wall-drainage-dispute-bangladesh,/bn/blog/protibeshi-oboidho-dhol-drain-shimanapracir-133-dhara-2026-bn,1.0,json_reciprocal_slug_pair
-/blog/section-138-ni-act-cheque-bounce-bail-punishment-bangladesh,,unpaired,en_only
 /blog/section-144-145-crpc-land-dispute-possession-bangladesh,,unpaired,en_only
 /blog/section-164-crpc-statement-bangladesh,,unpaired,en_only
 /blog/section-494-penal-code-bigamy-punishment-second-marriage-without-divorce-bangladesh,/bn/blog/494-dhara-talak-chara-dwitio-biye-shasti-2026,1.0,json_reciprocal_slug_pair
@@ -349,6 +342,7 @@ en_path,bn_path,confidence,evidence
 /blog/wrongful-employee-termination-gratuity-provident-fund-labour-act-bangladesh-guide,/bn/blog/bina-notishe-chakrichyuti-gratuity-provident-fund-adaya-shrom-ain-2026-bn,1.0,json_reciprocal_slug_pair
 /blog/wrongful-termination-labour-law-bangladesh,/bn/blog/beaini-chaktir-labor-ain-bangladesh,1.0,json_reciprocal_slug_pair
 /blog/zero-income-tax-return-bangladesh,/bn/blog/zero-return-aykor-niyom-bangladesh,1.0,json_reciprocal_slug_pair
+,/bn/blog/138-dhara-ni-act-cheque-dishonour-mamla-bangladesh,unpaired,bn_only
 ,/bn/blog/54-dhara-grepthar-remand-rights-bangladesh,unpaired,bn_only
 ,/bn/blog/academic-certificate-nid-passport-name-mismatch-solution-affidavit-2026,unpaired,bn_only
 ,/bn/blog/adalate-jomi-krok-obomukto-korar-niyom-2026-bn,unpaired,bn_only
@@ -360,6 +354,7 @@ en_path,bn_path,confidence,evidence
 ,/bn/blog/asami-jamin-batil-crpc-497-2026-bn,unpaired,bn_only
 ,/bn/blog/aykor-return-audit-sompotti-gopon-notice-protikar-2026-bn,unpaired,bn_only
 ,/bn/blog/aykor-return-somoy-briddhi-abedon-2026-bn,unpaired,bn_only
+,/bn/blog/bail-bond-jamin-nama-dakhil-surety-niyom-2026,unpaired,bn_only
 ,/bn/blog/bail-er-jonno-ki-ki-lagbe-bangladesh,unpaired,bn_only
 ,/bn/blog/bandhak-jomi-ain-bangladesh-bn,unpaired,bn_only
 ,/bn/blog/bangladesh-uttaradhikar-ain-dhorm-2026,unpaired,bn_only
@@ -421,7 +416,6 @@ en_path,bn_path,confidence,evidence
 ,/bn/blog/dwiteya-bibaha-ain-prothom-stree-odhikar-2026-bn,unpaired,bn_only
 ,/bn/blog/dwiteya-bibaho-ain-prothom-streer-onumoti-chara-shasti-2026,unpaired,bn_only
 ,/bn/blog/dwitio-biye-por-sontan-custody-hefazot-roy-2026-bn,unpaired,bn_only
-,/bn/blog/e-namjari-tracking-vua-namjari-batil-2026-bn,unpaired,bn_only
 ,/bn/blog/ekotrofa-decree-batil-order-9-rule-13,unpaired,bn_only
 ,/bn/blog/electricity-overbilling-meter-dispute-berc,unpaired,bn_only
 ,/bn/blog/facebook-apottikor-video-cyber-protikar-2026-bn,unpaired,bn_only
@@ -473,10 +467,9 @@ en_path,bn_path,confidence,evidence
 ,/bn/blog/jomi-kena-becha-niyom-bangladesh,unpaired,bn_only
 ,/bn/blog/jomi-kena-dhaka-legal-guide-bn,unpaired,bn_only
 ,/bn/blog/jomi-kenabecha-utshe-kor-ait-nbr-tax-notice-2026-bn,unpaired,bn_only
-,/bn/blog/jomi-kharij-e-namjari-niyom-khoroch-2026,unpaired,bn_only
+,/bn/blog/jomi-kharij-namjari-khoroch-niyom-2026-bn,unpaired,bn_only
 ,/bn/blog/jomi-koy-cheklis-malikana-jachal-bangladesh,unpaired,bn_only
 ,/bn/blog/jomi-niye-mamla-bangladesh,unpaired,bn_only
-,/bn/blog/jomi-registry-por-namjari-na-korle-jhuki-2026-bn,unpaired,bn_only
 ,/bn/blog/jomi-registry-sub-registry-office-gopon-khoroch-dalal-syndicate,unpaired,bn_only
 ,/bn/blog/jomi-shimana-birodh-amin-mapa-ain-2026-bn,unpaired,bn_only
 ,/bn/blog/jomi-vag-niyom-bhai-bon-bangladesh-2026,unpaired,bn_only
@@ -546,7 +539,6 @@ en_path,bn_path,confidence,evidence
 ,/bn/blog/passport-visa-jaliyati-manobpachar-mamla-bail-2026-bn,unpaired,bn_only
 ,/bn/blog/patent-design-nibondhon-ain-bangladesh,unpaired,bn_only
 ,/bn/blog/pending-case-passport-police-verification-clearance-2026,unpaired,bn_only
-,/bn/blog/pita-jibito-thakle-sontan-sampatti-dabi-ain-bangladesh,unpaired,bn_only
 ,/bn/blog/pita-mata-bhoronposhon-ain-sontan-ucched-heba-batil-2026-bn,unpaired,bn_only
 ,/bn/blog/pita-matar-bhoronposhon-ain-2013-mamla-shasti-2026,unpaired,bn_only
 ,/bn/blog/police-clearance-certificate-kivabe-paben-2026,unpaired,bn_only

@@ -53,7 +53,7 @@ const GROUPS = [
             'send-money-to-bangladesh-legally-remittance-rules-tax',
             'start-company-in-bangladesh-non-resident-registration-guide',
             'file-case-in-bangladesh-without-travelling-virtual-hearing',
-            'cheque-dishonour-case-section-138-bangladesh-expats',
+            'cheque-dishonour-penalty-bangladesh-138-ni-act',
         ],
     },
 ];
