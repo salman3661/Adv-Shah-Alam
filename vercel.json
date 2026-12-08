@@ -1065,11 +1065,6 @@
       "statusCode": 301
     },
     {
-      "source": "/bn/blog/family-law",
-      "destination": "/bn/blog",
-      "statusCode": 301
-    },
-    {
       "source": "/posts/family-law",
       "destination": "/blog/topic/divorce-family-law",
       "statusCode": 301
@@ -1607,6 +1602,31 @@
     {
       "source": "/bn/blog/varatia-ucched-dokan-basa-106-dhara-legal-notice-2026-bn",
       "destination": "/bn/blog/varatia-ucched-ainee-notice-bari-bhara-ain",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/mayer-sampatti-vibhajan-ain-faraiz-ain-2026-bn",
+      "destination": "/bn/blog/mayer-sampatti-vibhajan-ain-bangladesh-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/mayer-sampatti-banton-ain-faraiz-ain-2026-bn",
+      "destination": "/bn/blog/mayer-sampatti-vibhajan-ain-bangladesh-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/mayer-sampatti-vibhajan-ain-faraiz-ain-2026",
+      "destination": "/bn/blog/mayer-sampatti-vibhajan-ain-bangladesh-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/bail-bond-jamin-nama-dakhil-surety-niyom",
+      "destination": "/blog/bail-bond-meaning-rules-bangladesh",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/babar-sampatti-banton-faraiz-ain-hisab-bd",
+      "destination": "/bn/blog/sampatti-uttoradhikar-ain-2026-bn",
       "statusCode": 301
     }
   ],
