@@ -83,12 +83,25 @@ const redirectSources = new Set(
 );
 
 // ── helpers ─────────────────────────────────────────────────────────────────
+function hasValidDistAssets(html) {
+  const assetsDir = path.join(DIST, 'assets');
+  if (!fs.existsSync(assetsDir)) return true;
+  const distAssets = new Set(fs.readdirSync(assetsDir));
+  for (const m of html.matchAll(/\/assets\/([a-zA-Z0-9._-]+)/g)) {
+    if (!distAssets.has(m[1])) return false;
+  }
+  return true;
+}
+
 function readBase() {
   const baseCache = path.join(DIST, '.base.html');
-  let html = fs.existsSync(baseCache)
-    ? fs.readFileSync(baseCache, 'utf8')
-    : fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  if (!fs.existsSync(baseCache)) {
+  let html = null;
+  if (fs.existsSync(baseCache)) {
+    const cached = fs.readFileSync(baseCache, 'utf8');
+    if (hasValidDistAssets(cached)) html = cached;
+  }
+  if (!html) {
+    html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
     fs.writeFileSync(baseCache, html, 'utf8');
   }
   html = html.replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g, (match, href) => {
@@ -283,9 +296,24 @@ const BN_CTA = `<div style="margin-top:40px;padding:24px;background:linear-gradi
 function buildPillarAndTableHtml(post, lang) {
   const pillar = resolveMasterPillar(post, lang);
   const qaTable = resolveQuickAnswerTable(post, lang);
-  const pillarHtml = pillar ? `<div style="margin:16px 0;padding:14px 18px;border:1.5px solid #c6a75e;border-radius:10px;background:#fdfaf2">
-    <strong>${escHtml(pillar.label)}:</strong> <a href="${pillar.url}" style="color:#1a56db;font-weight:700">${escHtml(pillar.anchor)}</a>
-    ${pillar.serviceUrl ? ` &middot; <a href="${pillar.serviceUrl}" style="color:#b45309;font-weight:700">${escHtml(pillar.serviceAnchor)}</a>` : ''}
+  const pillarLinks = [];
+  if (pillar?.primaryUrl && pillar?.primaryAnchor) {
+    pillarLinks.push(`<a href="${pillar.primaryUrl}" style="color:#1a56db;font-weight:700">${escHtml(pillar.primaryAnchor)}</a>`);
+  }
+  if (pillar?.secondaryUrl && pillar?.secondaryAnchor && pillar.secondaryUrl !== pillar.primaryUrl) {
+    pillarLinks.push(`<a href="${pillar.secondaryUrl}" style="color:#1a56db;font-weight:600">${escHtml(pillar.secondaryAnchor)}</a>`);
+  }
+  if (pillar?.serviceUrl && pillar?.serviceAnchor) {
+    pillarLinks.push(`<a href="${pillar.serviceUrl}" style="color:#b45309;font-weight:700">${escHtml(pillar.serviceAnchor)}</a>`);
+  }
+  for (const h of (pillar?.hubLinks || [])) {
+    if (h?.url && h?.anchor) {
+      pillarLinks.push(`<a href="${h.url}" style="color:#1a56db;font-weight:600">${escHtml(h.anchor)}</a>`);
+    }
+  }
+  const pillarHeading = lang === 'bn' ? 'প্রধান আইনি গাইড ও সেবা' : 'Master Legal Guide & Related Services';
+  const pillarHtml = pillarLinks.length ? `<div style="margin:16px 0;padding:14px 18px;border:1.5px solid #c6a75e;border-radius:10px;background:#fdfaf2">
+    <strong>${pillarHeading}:</strong> ${pillarLinks.join(' &middot; ')}
   </div>` : '';
   const tableHtml = qaTable ? `<div style="margin:20px 0">
     <h2 style="font-size:18px;font-weight:700;margin-bottom:8px">${escHtml(qaTable.heading)}</h2>
@@ -1898,7 +1926,9 @@ ${buildServiceSchema(`${BASE}/bn/services/${slug}`, bnData, 'bn')}`;
   const viteManifest = fs.existsSync(manifestPath) ? (jsonLoad(manifestPath) || {}) : {};
   function postChunkFor(langKey, slug) {
     const key = `src/content/posts/${langKey}/${slug}.json`;
-    return viteManifest[key]?.file || null;
+    const file = viteManifest[key]?.file || null;
+    if (!file) return null;
+    return fs.existsSync(path.join(DIST, file)) ? file : null;
   }
 
   // ── Blog indexes ───────────────────────────────────────────────────────────
@@ -2388,6 +2418,30 @@ ${hreflangTags}
     bnCount++;
   }
   console.log(`  ✓ ${bnCount} BN posts`);
+
+  // Verify every /assets/ reference in prerendered HTML exists in dist/assets
+  const distAssetsDir = path.join(DIST, 'assets');
+  if (fs.existsSync(distAssetsDir)) {
+    const existingAssets = new Set(fs.readdirSync(distAssetsDir));
+    const missingAssets = [];
+    const scanHtml = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) scanHtml(p);
+        else if (e.name.endsWith('.html')) {
+          const content = fs.readFileSync(p, 'utf8');
+          for (const m of content.matchAll(/\/assets\/([a-zA-Z0-9._-]+)/g)) {
+            if (!existingAssets.has(m[1])) missingAssets.push(`${path.relative(DIST, p)} -> /assets/${m[1]}`);
+          }
+        }
+      }
+    };
+    scanHtml(DIST);
+    if (missingAssets.length) {
+      throw new Error(`Prerender emitted ${missingAssets.length} missing /assets/ references:\n  ${missingAssets.slice(0, 10).join('\n  ')}`);
+    }
+    console.log('  ✓ Verified 0 missing /assets/ references across all prerendered HTML');
+  }
 
   const total = enCount + bnCount + serviceSlugs.length + 9; // +9 core pages (including /bn/contact)
   console.log(`\n✅ Pre-rendering complete: ${total} pages total\n`);

@@ -361,12 +361,12 @@
     },
     {
       "source": "/blog/mutation-process-bangladesh",
-      "destination": "/blog/e-namjari-online-check-bangladesh-2026",
+      "destination": "/blog/namjari-tracking-status-check-bangladesh-2026",
       "statusCode": 301
     },
     {
       "source": "/blog/namjari-online-check-land-record-bangladesh",
-      "destination": "/blog/e-namjari-online-check-bangladesh-2026",
+      "destination": "/blog/namjari-tracking-status-check-bangladesh-2026",
       "statusCode": 301
     },
     {
@@ -1626,6 +1626,76 @@
     },
     {
       "source": "/bn/blog/babar-sampatti-banton-faraiz-ain-hisab-bd",
+      "destination": "/bn/blog/sampatti-uttoradhikar-ain-2026-bn",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/cheque-dishonour-138-ni-act-settlement-compromise-solenama-guide",
+      "destination": "/blog/cheque-dishonour-penalty-bangladesh-138-ni-act",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/cheque-dishonour-case-section-138-bangladesh-expats",
+      "destination": "/blog/cheque-dishonour-penalty-bangladesh-138-ni-act",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/section-138-ni-act-cheque-bounce-bail-punishment-bangladesh",
+      "destination": "/blog/cheque-dishonour-penalty-bangladesh-138-ni-act",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/138-ni-act-bangladesh-cheque-case-guide",
+      "destination": "/blog/cheque-dishonour-penalty-bangladesh-138-ni-act",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/cheque-bounce-recovery-notice-procedure-section-138-ni-act",
+      "destination": "/blog/cheque-dishonour-penalty-bangladesh-138-ni-act",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/cheque-dishonour-138-dhara-shasti-jorimana-bn",
+      "destination": "/bn/blog/cheque-dishonour-legal-notice-pathanor-niyom-ni-act",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/chek-dishonour-mamla-solenama-aposh-niyom-138-ni-act-2026-bn",
+      "destination": "/bn/blog/cheque-dishonour-legal-notice-pathanor-niyom-ni-act",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/jomi-kharij-e-namjari-niyom-khoroch-2026",
+      "destination": "/bn/blog/jomi-kharij-namjari-khoroch-niyom-2026-bn",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/e-namjari-tracking-vua-namjari-batil-2026-bn",
+      "destination": "/bn/blog/jomi-kharij-namjari-khoroch-niyom-2026-bn",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/jomi-registry-por-namjari-na-korle-jhuki-2026-bn",
+      "destination": "/bn/blog/jomi-kharij-namjari-khoroch-niyom-2026-bn",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/e-namjari-online-check-bangladesh-2026",
+      "destination": "/blog/namjari-tracking-status-check-bangladesh-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/bail-bond-surety-rules-bangladesh",
+      "destination": "/blog/bail-bond-meaning-rules-bangladesh",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/bail-bond-ki-jamin-bond-rules-bangladesh-2026",
+      "destination": "/blog/bail-bond-meaning-rules-bangladesh",
+      "statusCode": 301
+    },
+    {
+      "source": "/bn/blog/pita-jibito-thakle-sontan-sampatti-dabi-ain-bangladesh",
       "destination": "/bn/blog/sampatti-uttoradhikar-ain-2026-bn",
       "statusCode": 301
     }

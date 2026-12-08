@@ -72,7 +72,7 @@ export const CHAMBER_UPDATES = [
         'If you have received a bank dishonour slip or a legal notice under Section 138, early procedural review helps protect your statutory rights and evaluate structured settlement options.'
       ],
       relatedPost: {
-        to: '/blog/138-ni-act-bangladesh-cheque-case-guide',
+        to: '/blog/cheque-dishonour-penalty-bangladesh-138-ni-act',
         label: 'Read full guide: Section 138 NI Act Cheque Case Bangladesh'
       }
     },

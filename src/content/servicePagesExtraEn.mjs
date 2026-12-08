@@ -390,7 +390,7 @@ export const SERVICE_PAGES_EXTRA_EN = {
     relatedBlogLinks: [
       { to: '/blog/uttara-dhaka-lawyer-legal-services-2026', title: 'Uttara Dhaka Lawyer Legal Services Guide' },
       { to: '/blog/anticipatory-bail-bangladesh', title: 'Anticipatory Bail Bangladesh: Section 498 CrPC Guide' },
-      { to: '/blog/138-ni-act-bangladesh-cheque-case-guide', title: 'Section 138 NI Act Cheque Case Bangladesh Guide' }
+      { to: '/blog/cheque-dishonour-penalty-bangladesh-138-ni-act', title: 'Section 138 NI Act Cheque Case Bangladesh Guide' }
     ],
     relatedServices: [
       { to: '/services/criminal-lawyer', label: 'Criminal Lawyer Dhaka' },

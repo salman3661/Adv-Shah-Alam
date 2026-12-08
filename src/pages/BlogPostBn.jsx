@@ -45,7 +45,7 @@ const POPULAR_BN_SLUGS = Array.isArray(popularBnSlugs) && popularBnSlugs.length 
         'jomi-registry-khoroch-sarkaree-fee-bd',
         'land-registration-fee-calculator-bangladesh-2026',
         'stree-swami-talak-dite-parbe-bangladesh-ain-2026',
-        'jomi-kharij-e-namjari-niyom-khoroch-2026'
+        'jomi-kharij-namjari-khoroch-niyom-2026-bn'
     ];
 
 /* Ad units live in components/ads/adLayout.js (AD_SLOTS). Article Body 3/4 + Bottom Grid are decommissioned. */
@@ -1036,8 +1036,8 @@ const BlogPostBnInner = () => {
                                                 </section>
 
                                                 {/* Cross-cluster contextual reference links after opening section */}
-                                                {i === 0 && inlineCrossPosts.length > 0 && (
-                                                    <aside aria-label="সংশ্লিষ্ট আইনি গাইড" style={{ margin: '1.75rem 0 2.5rem', padding: '1.15rem 1.35rem', borderRadius: '0.95rem', background: 'var(--surface)', border: '1px solid var(--card-border)', borderLeft: '4px solid var(--accent)' }}>
+                                                {i === 0 && ((relEntry?.r?.length || 0) > 0 || inlineCrossPosts.length > 0) && (
+                                                    <aside className="bpbn-inline-related" aria-label="সংশ্লিষ্ট আইনি গাইড" style={{ margin: '1.75rem 0 2.5rem', padding: '1.15rem 1.35rem', borderRadius: '0.95rem', background: 'var(--surface)', border: '1px solid var(--card-border)', borderLeft: '4px solid var(--accent)', minHeight: '168px' }}>
                                                         <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--accent)', marginBottom: '0.65rem', fontFamily: "'Noto Serif Bengali', 'Noto Sans Bengali', sans-serif" }}>
                                                             সংশ্লিষ্ট আইনি প্রক্রিয়া ও নির্দেশিকা
                                                         </div>
@@ -1559,7 +1559,7 @@ const BlogPostBnInner = () => {
                 }
                 .bpbn-toc-inline { display: none; }
                 .bpbn-mobile-toc { display: none; }
-                .bpbn-mobile-bottom { display: block; }
+                .bpbn-mobile-bottom { display: block; min-height: 360px; }
 
                 @media (max-width: 1200px) {
                     .bpbn-body-container, .bpbn-hero-container { padding-left: 1.5rem; padding-right: 1.5rem; }
@@ -1573,7 +1573,7 @@ const BlogPostBnInner = () => {
                     .bpbn-main-grid { grid-template-columns: 1fr; }
                     .bpbn-sidebar { display: none; }
                     .bpbn-toc-inline { display: block; }
-                    .bpbn-mobile-bottom { display: block; }
+                    .bpbn-mobile-bottom { display: block; min-height: 1180px; }
                 }
 
                 /* ─── Luminous Full-Width Executive Hero Intro Box ─── */
