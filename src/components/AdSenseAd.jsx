@@ -221,8 +221,15 @@ const AdSenseAd = ({
                             textAlign: 'center',
                             width: '100%',
                             maxWidth: '100%',
-                            height: `${resolvedMobileMin}px`,
-                            maxHeight: `${resolvedMobileMin}px`,
+                            // The ad library resizes the <ins> when the creative arrives
+                            // (measured: 250px -> 301px on /blog/anticipatory-bail-bangladesh),
+                            // which pushed everything below it down by 51px. Let the unit fill
+                            // the locked frame instead of setting its own height, and clip the
+                            // creative - a clipped ad is far better than a layout shift.
+                            height: '100%',
+                            maxHeight: '100%',
+                            minHeight: '0',
+                            position: 'relative',
                             overflow: 'hidden',
                             visibility: isUnfilled ? 'hidden' : 'visible',
                             opacity: isUnfilled ? 0 : 1,
