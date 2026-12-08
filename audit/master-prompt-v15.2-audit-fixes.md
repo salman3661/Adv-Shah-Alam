@@ -139,3 +139,29 @@ REPORT BACK (exactly this structure, with real numbers)
   5. query -> old CTR -> new title for each of the 12 leak queries
   6. sitemap count before/after, gates PASS/FAIL
   7. what was NOT done and why
+
+=====================================================================
+ADDENDUM - 8 Dec 2026: what is ALREADY DONE (do not redo it)
+=====================================================================
+Shipped and live (main 9ab7dc2):
+- 37 files of meta fixes: 0 titles over 58 chars, 0 descriptions over 160 (was 55 EN + 14 BN
+  long titles and 56 bad descriptions).
+- The 5 dead URLs now 301 to their hubs; vercel.json has 323 rules, 0 duplicates, 313/313
+  targets resolve, 0 chains.
+- The one real broken internal link now points at a live page.
+- Query-first titles on bail bond (EN+BN), DLRMS (BN), jomi registry khoroch (BN),
+  e-namjari tracking (BN).
+- Honest lastmod 2026-12-08 on the 43 changed posts; sitemap regenerated (864 URLs).
+- font-display: swap -> optional on the two preloaded fonts.
+
+REMAINING (this is the actual work left):
+1. INTERNAL LINKS for the 30 "crawled - currently not indexed" URLs (phase 3 above).
+2. TWIN-PAGE 301 CONSOLIDATION (phase 5 above) - still the biggest single CTR lever.
+3. The thin post /bn/blog/company-garar-khoroch-prokriya-bangladesh (645 words) - needs writing.
+4. 30 prerendered pages reference an /assets/ JS chunk that 404s (harmless but should be
+   cleaned out of the prerender output).
+5. CLS: /bn/blog/agrim-jamin-abedon-niyom-bangladesh still measures 0.12-0.17 on mobile
+   (sources: SECTION / ASIDE / text inside H1 and P - a late font reflow plus a related-
+   articles block mounting late). Fix by reserving the height of the bottom related-articles
+   block (.bpbn-mobile-bottom) and the related-posts aside on mobile, and by confirming no
+   @font-face still uses font-display: swap. Every other sampled page is <= 0.03.
