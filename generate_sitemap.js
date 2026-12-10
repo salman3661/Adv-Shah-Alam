@@ -92,6 +92,7 @@ const bnTopicHubUrls = topics
 
 // Honest lastmod policy (v14 Part C.2): only stamp 2026-12-06 when content actually changed in v14;
 // unchanged static/legal pages retain their real historical modification date.
+const V156_DATE = '2026-12-09';
 const V14_DATE = '2026-12-06';
 const V13_DATE = '2026-12-05';
 const V12_DATE = '2026-12-01';
@@ -137,10 +138,18 @@ const urls = [
     url('/services/supreme-court-lawyer', V14_DATE, 'monthly', '0.9'),
     url('/services/company-corporate-lawyer', V13_DATE, 'monthly', '0.9'),
     url('/services/tax-lawyer', V14_DATE, 'monthly', '0.9'),
-    url('/services/nrb-property-registration', V14_DATE, 'monthly', '0.9'),
-    url('/services/power-of-attorney-nrb', V14_DATE, 'monthly', '0.9'),
-    url('/services/police-clearance', V14_DATE, 'monthly', '0.9'),
+    url('/services/nrb-property-registration', V156_DATE, 'monthly', '0.9'),
+    url('/services/power-of-attorney-nrb', V156_DATE, 'monthly', '0.9'),
+    url('/services/police-clearance', V156_DATE, 'monthly', '0.9'),
     url('/services/lawyer-dhaka', V14_DATE, 'monthly', '0.9'),
+    url('/services/property-lawyer-dhaka', V156_DATE, 'monthly', '0.9'),
+    url('/services/mutation-lawyer', V156_DATE, 'monthly', '0.9'),
+    url('/services/divorce-lawyer-dhaka', V156_DATE, 'monthly', '0.9'),
+    url('/services/dlrms-land-record', V156_DATE, 'monthly', '0.9'),
+    url('/services/bail-bond-surety', V156_DATE, 'monthly', '0.9'),
+    url('/services/succession-certificate', V156_DATE, 'monthly', '0.9'),
+    url('/services/settlement-certificate', V156_DATE, 'monthly', '0.9'),
+    url('/services/police-verification', V156_DATE, 'monthly', '0.9'),
 
     url('/bn/services/criminal-lawyer', V13_DATE, 'monthly', '0.9'),
     url('/bn/services/bail-lawyer', V13_DATE, 'monthly', '0.9'),
@@ -149,10 +158,18 @@ const urls = [
     url('/bn/services/supreme-court-lawyer', V13_DATE, 'monthly', '0.9'),
     url('/bn/services/company-corporate-lawyer', V13_DATE, 'monthly', '0.9'),
     url('/bn/services/tax-lawyer', V13_DATE, 'monthly', '0.9'),
-    url('/bn/services/nrb-property-registration', V14_DATE, 'monthly', '0.9'),
-    url('/bn/services/power-of-attorney-nrb', V14_DATE, 'monthly', '0.9'),
-    url('/bn/services/police-clearance', V14_DATE, 'monthly', '0.9'),
+    url('/bn/services/nrb-property-registration', V156_DATE, 'monthly', '0.9'),
+    url('/bn/services/power-of-attorney-nrb', V156_DATE, 'monthly', '0.9'),
+    url('/bn/services/police-clearance', V156_DATE, 'monthly', '0.9'),
     url('/bn/services/lawyer-dhaka', V14_DATE, 'monthly', '0.9'),
+    url('/bn/services/property-lawyer-dhaka', V156_DATE, 'monthly', '0.9'),
+    url('/bn/services/mutation-lawyer', V156_DATE, 'monthly', '0.9'),
+    url('/bn/services/divorce-lawyer-dhaka', V156_DATE, 'monthly', '0.9'),
+    url('/bn/services/dlrms-land-record', V156_DATE, 'monthly', '0.9'),
+    url('/bn/services/bail-bond-surety', V156_DATE, 'monthly', '0.9'),
+    url('/bn/services/succession-certificate', V156_DATE, 'monthly', '0.9'),
+    url('/bn/services/settlement-certificate', V156_DATE, 'monthly', '0.9'),
+    url('/bn/services/police-verification', V156_DATE, 'monthly', '0.9'),
 
     // ── Topic Cluster Hubs (English & Bengali) ───────────────────────────────
     ...enTopicHubUrls,

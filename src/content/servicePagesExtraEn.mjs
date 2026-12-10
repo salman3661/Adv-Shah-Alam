@@ -12,7 +12,7 @@ export const SERVICE_PAGES_EXTRA_EN = {
   'nrb-property-registration': {
     slug: 'nrb-property-registration',
     lang: 'en',
-    lastUpdatedEn: 'December 6, 2026',
+    lastUpdatedEn: 'December 9, 2026',
     metaTitle: 'NRB Property Registration Bangladesh | Land Lawyer (2026)',
     metaDesc: 'Complete legal assistance for NRB property registration in Bangladesh: title vetting, Sub-Registry deeds, e-mutation, and remote POA representation in Dhaka.',
     h1: 'NRB Property Registration in Bangladesh — Legal Vetting & Deed Services',
@@ -25,6 +25,44 @@ export const SERVICE_PAGES_EXTRA_EN = {
       { label: 'First Consultation', value: 'Free initial document review via WhatsApp or phone (no advance fee)' },
     ],
     intro: 'For Non-Resident Bangladeshis living in the UK, USA, Canada, Europe, Australia, or the Middle East, buying or transferring property in Dhaka and across Bangladesh carries elevated legal risk when handled through informal relatives or unchecked brokers. Advocate Md. Shah Alam’s <a href="/nrb-legal-help" style="color:var(--accent);text-decoration:underline;font-weight:600">NRB Legal Help Desk</a> provides end-to-end title verification, deed drafting, Sub-Registry execution, and e-Mutation (Namjari) without requiring you to fly back for routine administrative stages.',
+    interactiveTool: {
+      title: 'NRB Property Registration & Vetting Fee Estimator (2026)',
+      subtitle: 'Select your NRB property transaction to check statutory registration taxes, timeline, and required Dhaka offices.',
+      portalUrl: 'https://land.gov.bd/',
+      portalLabel: 'Official Portal: land.gov.bd',
+      estimatorLabel: 'Select NRB Property Transaction',
+      checklistLabel: 'NRB Property Registration Readiness Checklist',
+      options: [
+        {
+          label: 'Saf Kabala (Sale Deed) Registration',
+          fee: 'Approx. 9% – 13% total govt charges (Reg 1%, Stamp 1.5%, Local 2–3%, VAT, Gain Tax)',
+          timeline: '5–10 days vetting + 1 day Sub-Registry + 28 days e-Mutation',
+          office: 'Dhaka Sub-Registry Office & AC Land',
+          note: 'All purchase funds should route through banking channels (pay order / RTGS / NITA account).'
+        },
+        {
+          label: 'Heba (Family Gift Deed Among Blood Relatives)',
+          fee: 'Nominal govt fee (approx. BDT 1,500 – 2,500 + affidavit)',
+          timeline: '3–5 working days + 28 days e-Mutation',
+          office: 'Concerned Dhaka Sub-Registry Office',
+          note: 'Applies to blood relatives under Muslim Personal Law; requires valid chain deeds and e-TIN.'
+        },
+        {
+          label: 'Pre-Purchase Legal Vetting & 25-Year NEC',
+          fee: 'BDT 2,000 – 5,000 official NEC & certified copy fees',
+          timeline: '5 – 10 working days',
+          office: 'Sub-Registry Balam Room & DC Record Room',
+          note: 'Essential before signing any baynanama or remitting funds from abroad.'
+        }
+      ],
+      checklist: [
+        'Valid Bangladeshi Passport, NID, or Dual Nationality Certificate (DNC) / NVR',
+        '12-digit e-TIN Certificate (mandatory for city corporation registration)',
+        'Seller’s original title deed + complete chain of Baya deeds + CS/SA/RS/BS khatians',
+        'Updated online Khajna (land tax) dakhila & latest Mutation Khatian',
+        'Embassy- and MOFA-attested Special POA (if registering remotely from abroad)'
+      ]
+    },
     sections: [
       {
         heading: 'Who Qualifies for NRB Property Registration in Bangladesh in 2026',
@@ -113,7 +151,7 @@ export const SERVICE_PAGES_EXTRA_EN = {
   'power-of-attorney-nrb': {
     slug: 'power-of-attorney-nrb',
     lang: 'en',
-    lastUpdatedEn: 'December 6, 2026',
+    lastUpdatedEn: 'December 9, 2026',
     metaTitle: 'Power of Attorney Bangladesh for NRB | Embassy & MOFA',
     metaDesc: 'Draft & legalise a Bangladesh Power of Attorney from UK, USA, Canada or UAE: Embassy attestation, MOFA counter-signing, DC stamping & Sub-Registry filing.',
     h1: 'Power of Attorney (POA) in Bangladesh for NRBs — Drafting, Embassy & MOFA Legalisation',
@@ -126,6 +164,44 @@ export const SERVICE_PAGES_EXTRA_EN = {
       { label: 'First Consultation', value: 'Free initial POA scope & document review via WhatsApp or phone' },
     ],
     intro: 'A poorly drafted or improperly attested Power of Attorney (Am-Moktarnama) is routinely rejected by Dhaka Sub-Registry offices, AC Land officials, banks, and courts—forcing overseas Bangladeshis to restart the entire Embassy appointment and courier process. Advocate Md. Shah Alam’s chamber prepares statutory-compliant POA deeds for NRBs and handles every Dhaka-side stage from MOFA counter-attestation to DC stamping and Sub-Registry registration.',
+    interactiveTool: {
+      title: 'NRB Power of Attorney (POA) Country & Deadline Estimator',
+      subtitle: 'Select your passport/country track to check the exact Embassy, MOFA, DC stamping, and Sub-Registry workflow.',
+      portalUrl: 'https://mofa.gov.bd/',
+      portalLabel: 'Official Portal: mofa.gov.bd',
+      estimatorLabel: 'Select Your POA Track',
+      checklistLabel: 'NRB Power of Attorney Readiness Checklist',
+      options: [
+        {
+          label: 'Bangladeshi Passport Holder (UK/USA/Canada/UAE)',
+          fee: 'Embassy consular fee + MOFA + DC Stamp Duty (BDT 1,500–2,000)',
+          timeline: '1–2 wks Embassy + 7–14 days Dhaka MOFA/DC/Registry',
+          office: 'Bangladesh Embassy/Consulate → MOFA → DC Dhaka → Sub-Registry',
+          note: 'Sign in person before the Bangladesh High Commission/Consulate; preserve the courier airway bill.'
+        },
+        {
+          label: 'Foreign Passport / Dual National (UK/US/CA)',
+          fee: 'Local Notary + Foreign Office Apostille/Auth + BD Embassy + Dhaka DC Stamp',
+          timeline: '2–4 wks abroad + 7–14 days Dhaka MOFA/DC/Registry',
+          office: 'Local Notary → FCDO/State Dept/GAC → BD Embassy → MOFA & DC Dhaka',
+          note: 'Must follow the two-step foreign authentication chain before Bangladesh Embassy counter-attestation.'
+        },
+        {
+          label: 'POA Revocation (Cancel Existing POA)',
+          fee: 'Embassy + MOFA + DC Stamp + Sub-Registry Revocation Deed',
+          timeline: '2–3 weeks + immediate Legal Notice to Agent & Sub-Registrar',
+          office: 'Dhaka Sub-Registry & AC Land Office',
+          note: 'Stops unauthorized sale or misuse immediately when paired with a formal Legal Notice.'
+        }
+      ],
+      checklist: [
+        'Valid Passport & NID copies + recent photos of both Donor (NRB) and Donee (Attorney)',
+        'Exact property schedule: Title Deed, CS/SA/RS/BS Khatian, Dag & Mouza details',
+        'Names, addresses & NID copies of two adult witnesses',
+        'Courier airway bill proving exact date of arrival in Bangladesh (starts 3-month DC clock)',
+        'Strict scope clause (e.g., mutation-only vs sale-and-bank-pay-order clause)'
+      ]
+    },
     sections: [
       {
         heading: 'Choosing the Right POA Type Under the Power of Attorney Act 2012',
@@ -209,7 +285,7 @@ export const SERVICE_PAGES_EXTRA_EN = {
   'police-clearance': {
     slug: 'police-clearance',
     lang: 'en',
-    lastUpdatedEn: 'December 6, 2026',
+    lastUpdatedEn: 'December 9, 2026',
     metaTitle: 'Police Clearance Certificate Bangladesh from Abroad (2026)',
     metaDesc: 'Get a Bangladesh Police Clearance Certificate (PCC) from abroad for UK, USA, Canada, Australia & EU visas: online filing, DMP verification & MOFA/Apostille.',
     h1: 'Police Clearance Certificate (PCC) Bangladesh From Abroad — Legal & MOFA Assistance',
@@ -222,6 +298,44 @@ export const SERVICE_PAGES_EXTRA_EN = {
       { label: 'Typical Timeline', value: '7–15 working days depending on local thana verification & MOFA/Apostille queue' },
     ],
     intro: 'Immigration authorities in Canada (IRCC), the United Kingdom (UKVI), the United States (USCIS), Australia, New Zealand, and Europe strictly require a genuine, QR-verifiable Bangladesh Police Clearance Certificate (PCC) counter-signed by the Ministry of Foreign Affairs (MOFA) or Apostilled. Rejections almost always happen because of passport address mismatches, unpaid/wrong treasury challans, or unverified local police station follow-up. Our Dhaka chamber guides NRBs and foreign ex-residents cleanly through every step.',
+    interactiveTool: {
+      title: 'Bangladesh Police Clearance (PCC) From Abroad Estimator',
+      subtitle: 'Select your applicant category to check the exact treasury challan fee, MOFA/e-Apostille track, and processing timeline.',
+      portalUrl: 'https://pcc.police.gov.bd/',
+      portalLabel: 'Official Portal: pcc.police.gov.bd',
+      estimatorLabel: 'Select PCC Applicant Category',
+      checklistLabel: 'PCC From Abroad Document Checklist',
+      options: [
+        {
+          label: 'Bangladeshi Citizen Abroad (UK/USA/CA/EU/AU)',
+          fee: 'BDT 500 Sonali Bank Treasury Challan (Code 1-2201-0001-2681) + e-Apostille',
+          timeline: '7 – 15 working days (thana verification + MOFA e-Apostille)',
+          office: 'pcc.police.gov.bd → DMP/SP Office → MOFA e-Apostille',
+          note: 'Bangladesh is a Hague Apostille member; digital e-Apostille is directly accepted by UKVI, IRCC, USCIS, and EU embassies.'
+        },
+        {
+          label: 'Middle East / Non-Apostille Country (UAE/KSA/Qatar)',
+          fee: 'BDT 500 Treasury Challan + MOFA Seal + Embassy Attestation',
+          timeline: '10 – 18 working days',
+          office: 'pcc.police.gov.bd → MOFA Segunbagicha → Foreign Embassy Dhaka',
+          note: 'Requires physical MOFA counter-attestation followed by destination country embassy seal.'
+        },
+        {
+          label: 'Foreign National (Former Bangladesh Resident)',
+          fee: 'BDT 500 Treasury Challan + Embassy-attested Authorization',
+          timeline: '10 – 20 working days',
+          office: 'DMP Headquarters / Special Branch & Local Thana',
+          note: 'Attach copies of old Bangladesh visa pages, entry/exit stamps, BIDA/work permit, and Dhaka address proof.'
+        }
+      ],
+      checklist: [
+        'Scanned bio page & address page of valid passport (min. 3 months validity)',
+        'Bangladeshi NID or Birth Registration Certificate (for Bangladeshi citizens)',
+        'BDT 500 Sonali Bank Treasury Challan / EkPay e-Challan receipt',
+        'Embassy-attested Authorization Letter naming your local representative in Bangladesh',
+        'Local Dhaka utility bill / Ward Councillor certificate (if address changed from passport)'
+      ]
+    },
     sections: [
       {
         heading: 'How the Bangladesh Online Police Clearance System Works From Abroad',

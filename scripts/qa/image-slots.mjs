@@ -35,6 +35,14 @@ const SERVICE_PAGES = [
   '/services/power-of-attorney-nrb', '/bn/services/power-of-attorney-nrb',
   '/services/police-clearance', '/bn/services/police-clearance',
   '/services/lawyer-dhaka', '/bn/services/lawyer-dhaka',
+  '/services/property-lawyer-dhaka', '/bn/services/property-lawyer-dhaka',
+  '/services/mutation-lawyer', '/bn/services/mutation-lawyer',
+  '/services/divorce-lawyer-dhaka', '/bn/services/divorce-lawyer-dhaka',
+  '/services/dlrms-land-record', '/bn/services/dlrms-land-record',
+  '/services/bail-bond-surety', '/bn/services/bail-bond-surety',
+  '/services/succession-certificate', '/bn/services/succession-certificate',
+  '/services/settlement-certificate', '/bn/services/settlement-certificate',
+  '/services/police-verification', '/bn/services/police-verification',
 ];
 
 function distFile(uPath) {

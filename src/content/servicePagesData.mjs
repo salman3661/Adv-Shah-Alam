@@ -1,6 +1,10 @@
 // Auto-consolidated single source of truth for EN & BN service pages (React + prerender)
 import { SERVICE_PAGES_EXTRA_EN } from './servicePagesExtraEn.mjs';
 import { SERVICE_PAGES_EXTRA_BN } from './servicePagesExtraBn.mjs';
+import { SERVICE_PAGES_V156_EN } from './servicePagesV156En.mjs';
+import { SERVICE_PAGES_V156_EN_PART2 } from './servicePagesV156EnPart2.mjs';
+import { SERVICE_PAGES_V156_BN } from './servicePagesV156Bn.mjs';
+import { SERVICE_PAGES_V156_BN_PART2 } from './servicePagesV156BnPart2.mjs';
 import { SERVICE_REFRESH_2026 } from './servicePagesRefresh2026.mjs';
 
 export const SERVICE_PAGES_EN = {
@@ -2392,8 +2396,8 @@ export const SERVICE_PAGES_BN = {
 };
 
 // Merge v14 new dedicated money-page service clusters (EN & BN)
-Object.assign(SERVICE_PAGES_EN, SERVICE_PAGES_EXTRA_EN);
-Object.assign(SERVICE_PAGES_BN, SERVICE_PAGES_EXTRA_BN);
+Object.assign(SERVICE_PAGES_EN, SERVICE_PAGES_EXTRA_EN, SERVICE_PAGES_V156_EN, SERVICE_PAGES_V156_EN_PART2);
+Object.assign(SERVICE_PAGES_BN, SERVICE_PAGES_EXTRA_BN, SERVICE_PAGES_V156_BN, SERVICE_PAGES_V156_BN_PART2);
 
 // Apply genuine 2026 statutory refresh sections + new FAQs to existing target money pages
 for (const [slug, patch] of Object.entries(SERVICE_REFRESH_2026.en)) {

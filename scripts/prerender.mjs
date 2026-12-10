@@ -529,17 +529,26 @@ function buildServiceStaticBody(d, isBn) {
     ? `${renderStaticChamberImageSlot(svcSlot, isBn, 'service')}<p style="font-size:14px;margin:10px 0 18px"><a href="${isBn ? svcSlot.localAreaPathBn : svcSlot.localAreaPathEn}" style="color:#132A4A;font-weight:700">${escHtml(isBn ? svcSlot.localAreaLabelBn : svcSlot.localAreaLabelEn)} &rarr;</a></p>`
     : '';
 
-  const updatedLine = `<p style="font-size:12px;color:#475569;margin:0 0 12px">${isBn ? `সর্বশেষ হালনাগাদ: ${escHtml(d.lastUpdatedBn || '৬ ডিসেম্বর ২০২৬')}` : `Last updated: ${escHtml(d.lastUpdatedEn || 'December 6, 2026')}`}</p>`;
+  const updatedLine = `<p style="font-size:12px;color:#475569;margin:0 0 12px">${isBn ? `সর্বশেষ হালনাগাদ: ${escHtml(d.lastUpdatedBn || '৯ ডিসেম্বর ২০২৬')} · পর্যালোচনা: অ্যাডভোকেট মো. শাহ আলম (বাংলাদেশ সুপ্রিম কোর্ট)` : `Last updated: ${escHtml(d.lastUpdatedEn || 'December 9, 2026')} · Reviewed by Advocate Md. Shah Alam (Supreme Court of Bangladesh)`}</p>`;
   const introHtml = `${updatedLine}${svcImageHtml}${d.intro ? `<p style="font-size:15px;line-height:1.8;color:#334155;margin-bottom:20px">${d.intro}</p>` : ''}`;
 
-  const glanceHtml = d.atAGlance?.length
+  const toolHtml = d.interactiveTool
+    ? `<section style="margin:20px 0;padding:16px;background:#FDFBF5;border:1px solid #E2E8F0;border-left:4px solid #C9A227;border-radius:10px">
+  <h2 style="font-size:19px;font-weight:700;margin:0 0 8px;color:#0B1220">${escHtml(d.interactiveTool.title)}</h2>
+  ${d.interactiveTool.subtitle ? `<p style="font-size:14px;color:#334155;margin:0 0 10px">${escHtml(d.interactiveTool.subtitle)}</p>` : ''}
+  ${d.interactiveTool.portalUrl ? `<p style="margin:0 0 10px"><a href="${escHtml(d.interactiveTool.portalUrl)}" target="_blank" rel="noopener noreferrer" style="color:#132A4A;font-weight:700">${escHtml(d.interactiveTool.portalLabel || d.interactiveTool.portalUrl)}</a></p>` : ''}
+  ${(d.interactiveTool.options || []).length ? `<ul style="padding-left:20px;margin:0 0 10px;line-height:1.8;color:#1E293B">${d.interactiveTool.options.map(o => `<li><strong>${escHtml(o.label)}:</strong> ${escHtml(o.fee)} · ${escHtml(o.timeline)} (${escHtml(o.office)})</li>`).join('')}</ul>` : ''}
+</section>`
+    : '';
+
+  const glanceHtml = (d.atAGlance?.length
     ? `<section style="margin:20px 0;padding:16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px">
   <h2 style="font-size:18px;font-weight:700;margin:0 0 12px;color:#0B1220">${isBn ? 'এক নজরে গুরুত্বপূর্ণ তথ্য' : 'Legal Service At a Glance'}</h2>
   <ul style="padding-left:20px;margin:0;line-height:1.9;color:#1E293B">
     ${d.atAGlance.map(g => `<li><strong>${escHtml(g.label)}:</strong> ${escHtml(g.value)}</li>`).join('\n    ')}
   </ul>
 </section>`
-    : '';
+    : '') + toolHtml;
 
   const sectionsHtml = (d.sections || []).map(sec => `
 <section style="margin:22px 0">
@@ -1882,6 +1891,8 @@ ${faqsHtml}
     'criminal-lawyer', 'bail-lawyer', 'divorce-lawyer', 'land-lawyer',
     'supreme-court-lawyer', 'company-corporate-lawyer', 'tax-lawyer',
     'nrb-property-registration', 'power-of-attorney-nrb', 'police-clearance', 'lawyer-dhaka',
+    'property-lawyer-dhaka', 'mutation-lawyer', 'divorce-lawyer-dhaka', 'dlrms-land-record',
+    'bail-bond-surety', 'succession-certificate', 'settlement-certificate', 'police-verification',
   ];
   for (const slug of serviceSlugs) {
     const enData = SERVICE_PAGES_EN[slug];
