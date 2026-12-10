@@ -138,6 +138,14 @@ function App() {
                       <Route path="/services/power-of-attorney-nrb" element={<DynamicServicePage slug="power-of-attorney-nrb" lang="en" />} />
                       <Route path="/services/police-clearance" element={<DynamicServicePage slug="police-clearance" lang="en" />} />
                       <Route path="/services/lawyer-dhaka" element={<DynamicServicePage slug="lawyer-dhaka" lang="en" />} />
+                      <Route path="/services/property-lawyer-dhaka" element={<DynamicServicePage slug="property-lawyer-dhaka" lang="en" />} />
+                      <Route path="/services/mutation-lawyer" element={<DynamicServicePage slug="mutation-lawyer" lang="en" />} />
+                      <Route path="/services/divorce-lawyer-dhaka" element={<DynamicServicePage slug="divorce-lawyer-dhaka" lang="en" />} />
+                      <Route path="/services/dlrms-land-record" element={<DynamicServicePage slug="dlrms-land-record" lang="en" />} />
+                      <Route path="/services/bail-bond-surety" element={<DynamicServicePage slug="bail-bond-surety" lang="en" />} />
+                      <Route path="/services/succession-certificate" element={<DynamicServicePage slug="succession-certificate" lang="en" />} />
+                      <Route path="/services/settlement-certificate" element={<DynamicServicePage slug="settlement-certificate" lang="en" />} />
+                      <Route path="/services/police-verification" element={<DynamicServicePage slug="police-verification" lang="en" />} />
 
                       {/* Services (Bengali) */}
                       <Route path="/bn/services/criminal-lawyer" element={<CriminalLawyerBn />} />
@@ -151,6 +159,14 @@ function App() {
                       <Route path="/bn/services/power-of-attorney-nrb" element={<DynamicServicePage slug="power-of-attorney-nrb" lang="bn" />} />
                       <Route path="/bn/services/police-clearance" element={<DynamicServicePage slug="police-clearance" lang="bn" />} />
                       <Route path="/bn/services/lawyer-dhaka" element={<DynamicServicePage slug="lawyer-dhaka" lang="bn" />} />
+                      <Route path="/bn/services/property-lawyer-dhaka" element={<DynamicServicePage slug="property-lawyer-dhaka" lang="bn" />} />
+                      <Route path="/bn/services/mutation-lawyer" element={<DynamicServicePage slug="mutation-lawyer" lang="bn" />} />
+                      <Route path="/bn/services/divorce-lawyer-dhaka" element={<DynamicServicePage slug="divorce-lawyer-dhaka" lang="bn" />} />
+                      <Route path="/bn/services/dlrms-land-record" element={<DynamicServicePage slug="dlrms-land-record" lang="bn" />} />
+                      <Route path="/bn/services/bail-bond-surety" element={<DynamicServicePage slug="bail-bond-surety" lang="bn" />} />
+                      <Route path="/bn/services/succession-certificate" element={<DynamicServicePage slug="succession-certificate" lang="bn" />} />
+                      <Route path="/bn/services/settlement-certificate" element={<DynamicServicePage slug="settlement-certificate" lang="bn" />} />
+                      <Route path="/bn/services/police-verification" element={<DynamicServicePage slug="police-verification" lang="bn" />} />
 
                       {/* Blog */}
                       <Route path="/blog" element={<Blog />} />

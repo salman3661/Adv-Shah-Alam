@@ -28,6 +28,14 @@ en_path,bn_path,confidence,evidence
 /services/power-of-attorney-nrb,/bn/services/power-of-attorney-nrb,1.0,core_or_service_route_pair
 /services/police-clearance,/bn/services/police-clearance,1.0,core_or_service_route_pair
 /services/lawyer-dhaka,/bn/services/lawyer-dhaka,1.0,core_or_service_route_pair
+/services/property-lawyer-dhaka,/bn/services/property-lawyer-dhaka,1.0,core_or_service_route_pair
+/services/mutation-lawyer,/bn/services/mutation-lawyer,1.0,core_or_service_route_pair
+/services/divorce-lawyer-dhaka,/bn/services/divorce-lawyer-dhaka,1.0,core_or_service_route_pair
+/services/dlrms-land-record,/bn/services/dlrms-land-record,1.0,core_or_service_route_pair
+/services/bail-bond-surety,/bn/services/bail-bond-surety,1.0,core_or_service_route_pair
+/services/succession-certificate,/bn/services/succession-certificate,1.0,core_or_service_route_pair
+/services/settlement-certificate,/bn/services/settlement-certificate,1.0,core_or_service_route_pair
+/services/police-verification,/bn/services/police-verification,1.0,core_or_service_route_pair
 /blog/topic/bail-law,/bn/blog/topic/bail-law,1.0,json_reciprocal_slug_pair
 /blog/topic/divorce-family-law,/bn/blog/topic/divorce-family-law,1.0,json_reciprocal_slug_pair
 /blog/topic/land-property-law,/bn/blog/topic/land-property-law,1.0,json_reciprocal_slug_pair

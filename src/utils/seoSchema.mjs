@@ -130,6 +130,7 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceAnchor: 'ভূমি ও উত্তরাধিকার আইনজীবী ঢাকা',
       hubLinks: [
         { url: '/bn/blog/probashi-nrb-bidesh-theke-jomi-kena-ainee-checklist', anchor: 'প্রবাসী হয়ে বিদেশ থেকে জমি কেনার সম্পূর্ণ চেকলিস্ট' },
+        { url: '/bn/services/succession-certificate', anchor: 'সাকসেশন সার্টিফিকেট বাংলাদেশ — ব্যাংক ও এফডিআর উত্তোলন' },
         { url: '/bn/services/power-of-attorney-nrb', anchor: 'পাওয়ার অব অ্যাটর্নি সেবা — প্রবাসী ও NRB' },
         { url: '/services/power-of-attorney-nrb', anchor: 'Power of Attorney Service for NRBs' },
       ],
@@ -143,12 +144,13 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/bn/services/land-lawyer',
       serviceAnchor: 'জমি রেজিস্ট্রি ও দলিল আইনজীবী',
       hubLinks: [
+        { url: '/bn/services/property-lawyer-dhaka', anchor: 'প্রপার্টি ও জমি বিরোধ আইনজীবী ঢাকা' },
         { url: '/bn/services/nrb-property-registration', anchor: 'প্রবাসী (NRB) জমি রেজিস্ট্রেশন সেবা' },
         { url: '/services/land-lawyer', anchor: 'Land & Property Lawyer Bangladesh' },
       ],
     },
     {
-      match: /নামজারি|খারিজ|মিউটেশন|খতিয়ান|পর্চা|দাগ|ভূমি কর|খাজনা|namjari|kharij|mutation|khatian|porcha|khajna/,
+      match: /নামজারি|খারিজ|মিউটেশন|খতিয়ান|পর্চা|দাগ|ভূমি কর|খাজনা|namjari|kharij|mutation|khatian|porcha|khajna|dlrms/,
       pillarSlug: 'jomi-kharij-namjari-khoroch-niyom-2026-bn',
       anchorText: 'ই-নামজারি ও জমি খারিজ করার নিয়ম, খরচ ও অনলাইন চেক ২০২৬',
       secondSlug: 'jomi-registry-khoroch-sarkaree-fee-bd',
@@ -156,9 +158,10 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/bn/services/land-lawyer',
       serviceAnchor: 'ভূমি ও নামজারি আইনজীবী উত্তরা ঢাকা',
       hubLinks: [
+        { url: '/bn/services/mutation-lawyer', anchor: 'নামজারি আইনজীবী বাংলাদেশ (ই-নামজারি ও মিস কেস)' },
+        { url: '/bn/services/dlrms-land-record', anchor: 'DLRMS ভূমি রেকর্ড ও খতিয়ান যাচাই বাংলাদেশ' },
         { url: '/bn/services/nrb-property-registration', anchor: 'NRB দের জমি রেজিস্ট্রেশন সেবা' },
         { url: '/bn/services/power-of-attorney-nrb', anchor: 'পাওয়ার অব অ্যাটর্নি সেবা — প্রবাসী ও NRB' },
-        { url: '/services/nrb-property-registration', anchor: 'NRB Property Registration Service' },
       ],
     },
     {
@@ -170,7 +173,8 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/bn/services/land-lawyer',
       serviceAnchor: 'দেওয়ানি ও জমি বাটোয়ারা মামলা আইনজীবী',
       hubLinks: [
-        { url: '/services/land-lawyer', anchor: 'Land & Property Lawyer Dhaka' },
+        { url: '/bn/services/property-lawyer-dhaka', anchor: 'প্রপার্টি ও জমি বিরোধ আইনজীবী ঢাকা' },
+        { url: '/bn/services/settlement-certificate', anchor: 'সোলেহনামা ও পারিবারিক বন্টননামা আইনজীবী' },
         { url: '/bn/services/lawyer-dhaka', anchor: 'ঢাকায় অভিজ্ঞ আইনজীবী — সব আইনি সেবা' },
       ],
     },
@@ -183,8 +187,8 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/bn/services/divorce-lawyer',
       serviceAnchor: 'পারিবারিক ও বিবাহ আইনজীবী ঢাকা',
       hubLinks: [
+        { url: '/bn/services/divorce-lawyer-dhaka', anchor: 'ডিভোর্স ও পারিবারিক আইনজীবী ঢাকা' },
         { url: '/bn/services/lawyer-dhaka', anchor: 'ঢাকায় আইনজীবী — সব আইনি কাজে' },
-        { url: '/services/lawyer-dhaka', anchor: 'Lawyer in Dhaka for Family & Civil Matters' },
       ],
     },
     {
@@ -196,6 +200,7 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/bn/services/divorce-lawyer',
       serviceAnchor: 'কোর্ট ম্যারেজ ও পারিবারিক আইনজীবী',
       hubLinks: [
+        { url: '/bn/services/divorce-lawyer-dhaka', anchor: 'ডিভোর্স ও পারিবারিক আইনজীবী ঢাকা' },
         { url: '/bn/services/lawyer-dhaka', anchor: 'ঢাকায় আইনজীবী — সব আইনি কাজে' },
       ],
     },
@@ -208,6 +213,8 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/bn/services/divorce-lawyer',
       serviceAnchor: 'তালাক ও পারিবারিক আদালত আইনজীবী ঢাকা',
       hubLinks: [
+        { url: '/bn/services/divorce-lawyer-dhaka', anchor: 'ডিভোর্স আইনজীবী ঢাকা — তালাক, দেনমোহর ও হেফাজত' },
+        { url: '/bn/services/settlement-certificate', anchor: 'পারিবারিক সোলেহনামা ও আপোষনামা আইনজীবী' },
         { url: '/bn/blog/talaknama-lekhari-niyom-fee-prokriya-bangladesh-2026', anchor: 'তালাক নামা লেখার নিয়ম, ফি ও প্রক্রিয়া ২০২৬' },
         { url: '/bn/blog/bangladeshe-shishu-dottok-o-ovibhabokotto-probashi-guide', anchor: 'বাংলাদেশে শিশু দত্তক ও অভিভাবকত্ব — প্রবাসী গাইড' },
       ],
@@ -222,7 +229,7 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceAnchor: 'ফৌজদারি ও থানা-পুলিশ বিষয়ক আইনজীবী',
       hubLinks: [
         { url: '/bn/services/police-clearance', anchor: 'পুলিশ ক্লিয়ারেন্স সার্টিফিকেট সেবা' },
-        { url: '/services/police-clearance', anchor: 'Police Clearance Certificate Legal Help' },
+        { url: '/bn/services/police-verification', anchor: 'অনলাইন জিডি ও পুলিশ ভেরিফিকেশন সহায়তা' },
         { url: '/bn/blog/bangladesh-kagojpotro-sottayon-embassy-mofa-notary-guide', anchor: 'কাগজপত্র সত্যায়ন, এমবেসি, MOFA ও নোটারি গাইড' },
       ],
     },
@@ -235,6 +242,7 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/bn/services/criminal-lawyer',
       serviceAnchor: 'সাইবার ক্রাইম ট্রাইব্যুনাল আইনজীবী ঢাকা',
       hubLinks: [
+        { url: '/bn/services/police-verification', anchor: 'অনলাইন জিডি ও পুলিশ ভেরিফিকেশন সহায়তা' },
         { url: '/bn/blog/digital-security-act-bangladesh-bn', anchor: 'ডিজিটাল নিরাপত্তা আইন ২০২৬ — সাইবার অপরাধ আইনি গাইড' },
       ],
     },
@@ -247,8 +255,9 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/bn/services/bail-lawyer',
       serviceAnchor: 'সুপ্রিম কোর্ট ও জজ কোর্ট জামিন আইনজীবী',
       hubLinks: [
+        { url: '/bn/services/bail-bond-surety', anchor: 'বেল বন্ড ও জামিনদার নিয়ম বাংলাদেশ' },
+        { url: '/bn/services/settlement-certificate', anchor: 'সোলেহনামা ও ১৩৮ ধারা চেক আপোষ আইনজীবী' },
         { url: '/bn/blog/nbr-tax-raid-bangladesh', anchor: 'প্রবাসীর উপর এনবিআর ট্যাক্স রেইড — আইনি প্রতিরক্ষা' },
-        { url: '/bn/services/lawyer-dhaka', anchor: 'ঢাকায় আইনজীবী — সব আইনি কাজে' },
         { url: '/bn/services/company-corporate-lawyer', anchor: 'কোম্পানি ও কর্পোরেট আইনজীবী ঢাকা' },
       ],
     },
@@ -264,6 +273,7 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/services/criminal-lawyer',
       serviceAnchor: 'Cyber Crime & Criminal Defense Lawyer Dhaka',
       hubLinks: [
+        { url: '/services/police-verification', anchor: 'General Diary & Police Verification Bangladesh for Expats' },
         { url: '/blog/cheque-bounce-case-defend-bangladesh', anchor: 'Cheque Bounce Case Defence in Bangladesh 2026' },
       ],
     },
@@ -276,12 +286,13 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/services/land-lawyer',
       serviceAnchor: 'Land & Property Registration Lawyer Bangladesh',
       hubLinks: [
+        { url: '/services/property-lawyer-dhaka', anchor: 'Property Lawyer Dhaka — Land Dispute & Title Suits' },
         { url: '/services/nrb-property-registration', anchor: 'NRB Property Registration Service in Bangladesh' },
         { url: '/services/power-of-attorney-nrb', anchor: 'Power of Attorney Service for NRBs' },
       ],
     },
     {
-      match: /namjari|mutation|khatian|porcha|land-tax|dlrms|eporcha|inheritance|faraiz|partition|property/,
+      match: /namjari|mutation|khatian|porcha|land-tax|dlrms|eporcha|inheritance|faraiz|partition|property|probate|succession/,
       pillarSlug: 'namjari-tracking-status-check-bangladesh-2026',
       anchorText: 'E-Namjari Tracking & Online Mutation Check Bangladesh 2026 (land.gov.bd Guide)',
       secondSlug: 'land-registration-cost-fees-calculator-bangladesh-2026',
@@ -289,8 +300,11 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/services/land-lawyer',
       serviceAnchor: 'Land & Property Dispute Lawyer in Dhaka',
       hubLinks: [
+        { url: '/services/mutation-lawyer', anchor: 'Mutation Lawyer Bangladesh — E-Namjari & AC Land' },
+        { url: '/services/dlrms-land-record', anchor: 'DLRMS Land Record Management Bangladesh' },
+        { url: '/services/succession-certificate', anchor: 'Succession Certificate Bangladesh (Bank & Probate)' },
+        { url: '/services/property-lawyer-dhaka', anchor: 'Property Lawyer Dhaka — Land Dispute Litigation' },
         { url: '/services/nrb-property-registration', anchor: 'NRB Property Registration Service in Bangladesh' },
-        { url: '/services/power-of-attorney-nrb', anchor: 'Power of Attorney Service for NRBs' },
       ],
     },
     {
@@ -302,6 +316,8 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/services/divorce-lawyer',
       serviceAnchor: 'Divorce & Family Court Lawyer in Bangladesh',
       hubLinks: [
+        { url: '/services/divorce-lawyer-dhaka', anchor: 'Divorce Lawyer Dhaka — Family Court, Talaq & Mahr' },
+        { url: '/services/settlement-certificate', anchor: 'Settlement Deed & Compromise Decree Lawyer BD' },
         { url: '/blog/divorce-process-bangladesh-complete-guide', anchor: 'Divorce Process in Bangladesh - Complete Step-by-Step Guide' },
         { url: '/services/lawyer-dhaka', anchor: 'Lawyer in Dhaka for All Legal Matters' },
       ],
@@ -315,12 +331,13 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/services/company-corporate-lawyer',
       serviceAnchor: 'Corporate, Employment & Tax Lawyer Bangladesh',
       hubLinks: [
+        { url: '/services/settlement-certificate', anchor: 'Settlement Deed & Solenama Lawyer Bangladesh' },
         { url: '/services/tax-lawyer', anchor: 'Income Tax & VAT Lawyer in Dhaka' },
         { url: '/services/lawyer-dhaka', anchor: 'Lawyer in Dhaka for Corporate & Civil Matters' },
       ],
     },
     {
-      match: /bail|arrest|fir|criminal|remand|surety|bond|cheque|138|writ|high-court/,
+      match: /bail|arrest|fir|criminal|remand|surety|bond|cheque|138|writ|high-court|police|gd|verification/,
       pillarSlug: 'bail-bond-meaning-rules-bangladesh',
       anchorText: 'Bail Bond Meaning & Rules in Bangladesh 2026 | জামিনদার ও বেল বন্ডের নিয়ম',
       secondSlug: 'anticipatory-bail-bangladesh',
@@ -328,9 +345,11 @@ export function resolveMasterPillar(post, lang = 'bn') {
       serviceUrl: '/services/bail-lawyer',
       serviceAnchor: 'Urgent Bail & Supreme Court Lawyer Dhaka',
       hubLinks: [
+        { url: '/services/bail-bond-surety', anchor: 'Bail Bond Rules Bangladesh — Surety & Court Release' },
+        { url: '/services/police-verification', anchor: 'General Diary & Police Verification Bangladesh Expat' },
+        { url: '/services/settlement-certificate', anchor: 'Section 138 Cheque Settlement & Solenama Lawyer BD' },
+        { url: '/services/police-clearance', anchor: 'Police Clearance Certificate Bangladesh from Abroad' },
         { url: '/blog/cheque-bounce-case-defend-bangladesh', anchor: 'Cheque Bounce Case Defence in Bangladesh 2026' },
-        { url: '/services/police-clearance', anchor: 'Police Clearance Certificate Assistance Bangladesh' },
-        { url: '/services/lawyer-dhaka', anchor: 'Lawyer in Dhaka for All Legal Matters' },
       ],
     },
   ];
