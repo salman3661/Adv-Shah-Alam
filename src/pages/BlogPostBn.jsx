@@ -18,6 +18,7 @@ import { SITE, buildEntityGraph, buildHreflang, resolveMasterPillar, resolveQuic
 import ArticleSkeleton from '../components/ArticleSkeleton';
 import popularBnSlugs from '../content/popular_bn.json';
 import NotFound from './NotFound';
+import { pushGaEvent } from '../lib/cta-tracking';
 import { sanitizeHtml, formatHeroIntro } from '../utils/sanitizeHtml';
 import { parseBdDate, formatBdDate } from '../utils/bdDate.mjs';
 
@@ -472,6 +473,9 @@ const BlogPostBnInner = () => {
     const [cPhone, setCPhone] = useState('');
     const [cMessage, setCMessage] = useState('');
     const [cSubmitted, setCSubmitted] = useState(false);
+    // Case-value band: lets the chamber qualify a lead before the first call.
+    const [cValue, setCValue] = useState('BDT 10,000-50,000');
+    const CASE_VALUES = ['BDT 5,000-15,000', 'BDT 10,000-50,000', 'BDT 50,000-200,000', 'BDT 200,000-500,000', 'BDT 500,000+', 'Urgent - hearing within 30 days'];
     const [activeSection, setActiveSection] = useState(0);
     const [tocOpen, setTocOpen] = useState(false);
     const [showStickyBar, setShowStickyBar] = useState(false);
@@ -500,8 +504,17 @@ const BlogPostBnInner = () => {
 
     const handleConsultSubmit = e => {
         e.preventDefault();
-        const text = `*📋 আইনি পরামর্শের অনুরোধ*\n*নিবন্ধ:* ${post.title}\n*নাম:* ${cName}\n*মোবাইল:* ${cPhone}\n*আইনি সমস্যা:* ${cMessage}`;
+        const text = `*📋 আইনি পরামর্শের অনুরোধ*\n*নিবন্ধ:* ${post.title}\n*নাম:* ${cName}\n*মোবাইল:* ${cPhone}\n*আনুমানিক মামলার মূল্য:* ${cValue}\n*আইনি সমস্যা:* ${cMessage}`;
         window.open(waLink(text), '_blank');
+        try {
+          pushGaEvent('local_consult_request', {
+            source: 'article_cta_form',
+            page_path: typeof window !== 'undefined' ? window.location.pathname : '/',
+            service: post.slug,
+            urgency: cValue,
+            has_phone: true,
+          });
+        } catch (e) { /* analytics must never break the lead */ }
         setCSubmitted(true);
         setTimeout(() => { setCSubmitted(false); setCName(''); setCPhone(''); setCMessage(''); }, 5000);
     };
@@ -1250,6 +1263,14 @@ const BlogPostBnInner = () => {
                                                             style={{ width: '100%', padding: '0.8rem 0.875rem', borderRadius: '0.625rem', fontSize: '0.875rem', outline: 'none', background: 'var(--input-bg)', border: '1.5px solid var(--input-border)', color: 'var(--text)', boxSizing: 'border-box' }}
                                                             onFocus={e => e.target.style.borderColor = 'var(--accent)'} onBlur={e => e.target.style.borderColor = 'var(--input-border)'} />
                                                     </div>
+                                                </div>
+                                                <div>
+                                                    <label style={{ display: 'block', fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--hero-text-2)', marginBottom: '0.375rem' }}>আনুমানিক মামলার মূল্য</label>
+                                                    <select required value={cValue} onChange={e => setCValue(e.target.value)}
+                                                        style={{ width: '100%', padding: '0.8rem 0.875rem', borderRadius: '0.625rem', fontSize: '0.875rem', outline: 'none', background: 'var(--input-bg)', border: '1.5px solid var(--input-border)', color: 'var(--text)', boxSizing: 'border-box' }}
+                                                        onFocus={e => e.target.style.borderColor = 'var(--accent)'} onBlur={e => e.target.style.borderColor = 'var(--input-border)'}>
+                                                        {CASE_VALUES.map(v => <option key={v} value={v}>{v}</option>)}
+                                                    </select>
                                                 </div>
                                                 <div>
                                                     <label style={{ display: 'block', fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--hero-text-2)', marginBottom: '0.375rem' }}>আইনি সমস্যার সংক্ষিপ্ত বিবরণ</label>
