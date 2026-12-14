@@ -30,7 +30,6 @@ const SERVICE_PAGES = [
   '/services/land-lawyer', '/bn/services/land-lawyer',
   '/services/supreme-court-lawyer', '/bn/services/supreme-court-lawyer',
   '/services/company-corporate-lawyer', '/bn/services/company-corporate-lawyer',
-  '/services/tax-lawyer', '/bn/services/tax-lawyer',
   '/services/nrb-property-registration', '/bn/services/nrb-property-registration',
   '/services/power-of-attorney-nrb', '/bn/services/power-of-attorney-nrb',
   '/services/police-clearance', '/bn/services/police-clearance',

@@ -34,7 +34,7 @@
     },
     {
       "h2": "Tax Liability of Directors",
-      "content": "<p>The <strong>Income Tax Act 2023</strong> (and previous IT Ordinance 1984) hold directors jointly and severally liable for the company's tax arrears in certain circumstances, including:</p><ul><li>Where the company has insufficient assets to meet tax demands</li><li>Where the director was responsible for the conduct of the company's affairs</li><li>Where the tax remained unpaid due to the director's negligence or misfeasance</li></ul><p>Contact a <a href=\"/services/tax-lawyer\" style=\"color:var(--accent)\">tax lawyer in Dhaka</a> if you receive a tax recovery notice as a director for company tax dues.</p>"
+      "content": "<p>The <strong>Income Tax Act 2023</strong> (and previous IT Ordinance 1984) hold directors jointly and severally liable for the company's tax arrears in certain circumstances, including:</p><ul><li>Where the company has insufficient assets to meet tax demands</li><li>Where the director was responsible for the conduct of the company's affairs</li><li>Where the tax remained unpaid due to the director's negligence or misfeasance</li></ul><p>Contact a <a href=\"/services/company-corporate-lawyer\" style=\"color:var(--accent)\">tax lawyer in Dhaka</a> if you receive a tax recovery notice as a director for company tax dues.</p>"
     },
     {
       "h2": "Director Duties Under the Companies Act 1994",
@@ -67,10 +67,6 @@
     {
       "text": "Company & Corporate Lawyer",
       "to": "/services/company-corporate-lawyer"
-    },
-    {
-      "text": "Tax & VAT Lawyer",
-      "to": "/services/tax-lawyer"
     },
     {
       "text": "Supreme Court Lawyer",

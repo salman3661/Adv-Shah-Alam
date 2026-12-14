@@ -48,7 +48,7 @@
     },
     {
       "h2": "Income Tax Return Filing",
-      "content": "<p>Every company in Bangladesh must file an annual <strong>Income Tax Return</strong> with the National Board of Revenue (NBR) under the Income Tax Act 2023. Key points:</p>\n<ul>\n<li><strong>Deadline:</strong> Income tax returns for companies are due by <strong>15th November</strong> of the assessment year for companies whose income year ends on 30 June. Companies with different income year endings have different deadlines — confirm with your tax adviser.</li>\n<li><strong>Filing:</strong> Returns are filed online through the NBR eTax portal.</li>\n<li><strong>Corporate tax rate:</strong> Publicly traded companies: 22.5%; Non-publicly traded companies: 27.5%; Banks, insurance, financial institutions: 37.5% (rates subject to amendment — confirm current rates with your tax lawyer).</li>\n<li><strong>Advance tax:</strong> Companies must pay quarterly advance tax based on the previous year's liability. Failure to pay advance tax attracts interest and penalties.</li>\n<li><strong>Transfer pricing:</strong> Companies with related-party transactions must comply with transfer pricing regulations and may need to file additional disclosures.</li>\n</ul>\n<p>Tax compliance is a specialised area — engage a <a href=\"/services/tax-lawyer\" style=\"color:var(--accent)\">tax lawyer or chartered accountant</a> to ensure accurate filing and maximum legitimate tax savings.</p>"
+      "content": "<p>Every company in Bangladesh must file an annual <strong>Income Tax Return</strong> with the National Board of Revenue (NBR) under the Income Tax Act 2023. Key points:</p>\n<ul>\n<li><strong>Deadline:</strong> Income tax returns for companies are due by <strong>15th November</strong> of the assessment year for companies whose income year ends on 30 June. Companies with different income year endings have different deadlines — confirm with your tax adviser.</li>\n<li><strong>Filing:</strong> Returns are filed online through the NBR eTax portal.</li>\n<li><strong>Corporate tax rate:</strong> Publicly traded companies: 22.5%; Non-publicly traded companies: 27.5%; Banks, insurance, financial institutions: 37.5% (rates subject to amendment — confirm current rates with your tax lawyer).</li>\n<li><strong>Advance tax:</strong> Companies must pay quarterly advance tax based on the previous year's liability. Failure to pay advance tax attracts interest and penalties.</li>\n<li><strong>Transfer pricing:</strong> Companies with related-party transactions must comply with transfer pricing regulations and may need to file additional disclosures.</li>\n</ul>\n<p>Tax compliance is a specialised area — engage a <a href=\"/services/company-corporate-lawyer\" style=\"color:var(--accent)\">tax lawyer or chartered accountant</a> to ensure accurate filing and maximum legitimate tax savings.</p>"
     },
     {
       "h2": "VAT (BIN) Annual Compliance",
@@ -97,10 +97,6 @@
     {
       "text": "Company & Corporate Lawyer Dhaka",
       "to": "/services/company-corporate-lawyer"
-    },
-    {
-      "text": "Tax & VAT Lawyer Bangladesh",
-      "to": "/services/tax-lawyer"
     },
     {
       "text": "Supreme Court Lawyer Bangladesh",

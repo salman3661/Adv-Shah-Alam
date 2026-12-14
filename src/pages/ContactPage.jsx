@@ -159,10 +159,10 @@ const practiceServicesBn = [
         color: '#3B82F6'
     },
     {
-        title: 'ইনকাম ট্যাক্স ও এনবিআর নোটিশ',
-        desc: 'আয়কর রিটার্ন, এনবিআর লিগ্যাল নোটিশ জবাব, আয়কর মামলা ও কর আপিল ট্রাইব্যুনাল শুনানি।',
-        link: '/bn/services/tax-lawyer',
-        badge: 'কর ও ভ্যাট',
+        title: 'প্রবাসী (NRB) জমি ও পাওয়ার অব অ্যাটর্নি',
+        desc: 'বিদেশ থেকে জমি রেজিস্ট্রেশন, পাওয়ার অব অ্যাটর্নি (POA), নামজারি ও পুলিশ ক্লিয়ারেন্স সহায়তা।',
+        link: '/bn/services/nrb-property-registration',
+        badge: 'প্রবাসী সেবা',
         color: '#F59E0B'
     },
     {
@@ -204,10 +204,10 @@ const practiceServicesEn = [
         color: '#3B82F6'
     },
     {
-        title: 'Income Tax & NBR Audit Notices',
-        desc: 'Tax return compliance, NBR legal notice response & Tax Appeal Tribunal representation.',
-        link: '/services/tax-lawyer',
-        badge: 'Taxation',
+        title: 'NRB Property & Power of Attorney',
+        desc: 'Overseas land registration, embassy-attested Power of Attorney (POA), mutation & Police Clearance.',
+        link: '/services/nrb-property-registration',
+        badge: 'NRB Legal',
         color: '#F59E0B'
     },
     {
@@ -402,7 +402,6 @@ const ContactForm = ({ isBn, initialService }) => {
                                 <option value="সন্তানের অভিভাবকত্ব">সন্তানের হিজানাত ও অভিভাবকত্ব</option>
                                 <option value="জমি জমা ও বাটোয়ারা">জমি জমা / বাটোয়ারা / দলিল ও নামজারি</option>
                                 <option value="সুপ্রিম কোর্ট রিট পিটিশন">সুপ্রিম কোর্ট হাইকোর্ট রিট পিটিশন</option>
-                                <option value="কর ও ভ্যাট লিগ্যাল নোটিশ">ইনকাম ট্যাক্স / কর ও ভ্যাট মামলা</option>
                                 <option value="সাইবার ক্রাইম / মানহানি">সাইবার ক্রাইম / ব্ল্যাকমেইল / ফেসবুক মানহানি</option>
                                 <option value="অন্যান্য আইনি বিষয়">অন্যান্য আইনি পরামর্শ</option>
                             </>

@@ -2,7 +2,7 @@
   "slug": "company-bandho-ainogobal-prokriya-bangladesh",
   "enSlug": "company-winding-up-dissolution-bangladesh",
   "title": "কোম্পানি বন্ধ ও বিলুপ্তি বাংলাদেশ — উইন্ডিং আপের আইনি প্রক্রিয়া",
-  "category": "কর আইন",
+  "category": "কর্পোরেট ও বাণিজ্যিক আইন",
   "readTime": "৭ মিনিট",
   "metaTitle": "কোম্পানি বন্ধ করার প্রক্রিয়া বাংলাদেশ — Companies",
   "metaDescription": "বাংলাদেশে কোম্পানি বন্ধ বা উইন্ডিং আপের আইনি প্রক্রিয়া, স্বেচ্ছায় বিলুপ্তি বনাম আদালত-নির্দেশিত বিলুপ্তি, পাওনাদার ও শেয়ারহোল্ডারের অধিকার।",
@@ -82,10 +82,6 @@
     {
       "text": "কোম্পানি ও কর্পোরেট আইনজীবী",
       "to": "/services/company-corporate-lawyer"
-    },
-    {
-      "text": "কর আইনজীবী — ট্যাক্স মামলা",
-      "to": "/services/tax-lawyer"
     },
     {
       "text": "সুপ্রিম কোর্ট আইনজীবী",

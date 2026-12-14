@@ -56,7 +56,7 @@
     },
     {
       "h2": "How Unfiled Annual Returns Block Banking, Share Transfers & Foreign Investment",
-      "content": "<p>Leaving RJSC returns unfiled creates immediate commercial bottlenecks: (1) commercial banks routinely freeze corporate credit limits, LC renewals, or signatory changes without a current certified Form XII and Schedule X; (2) you cannot execute a valid <strong>Form 117 Share Transfer</strong> or onboard foreign venture capital / BIDA investors without clean up-to-date RJSC records; (3) the Registrar can issue a strike-off notice under Section 396 treating the company as defunct; and (4) NBR tax authorities cross-check your DVC-verified audited financials against RJSC filings (see our <a href=\"/services/tax-lawyer\" style=\"color:var(--accent);font-weight:600;\">Corporate Tax &amp; NBR Lawyer Dhaka</a>).</p>"
+      "content": "<p>Leaving RJSC returns unfiled creates immediate commercial bottlenecks: (1) commercial banks routinely freeze corporate credit limits, LC renewals, or signatory changes without a current certified Form XII and Schedule X; (2) you cannot execute a valid <strong>Form 117 Share Transfer</strong> or onboard foreign venture capital / BIDA investors without clean up-to-date RJSC records; (3) the Registrar can issue a strike-off notice under Section 396 treating the company as defunct; and (4) NBR tax authorities cross-check your DVC-verified audited financials against RJSC filings (see our <a href=\"/services/company-corporate-lawyer\" style=\"color:var(--accent);font-weight:600;\">Corporate Tax &amp; NBR Lawyer Dhaka</a>).</p>"
     },
     {
       "h2": "Director Removal, Resignation (Form XII) & Annual Compliance Checklist",
@@ -97,10 +97,6 @@
     {
       "text": "Supreme Court High Court Company Bench",
       "to": "/services/supreme-court-lawyer"
-    },
-    {
-      "text": "Corporate Income Tax & NBR Lawyer",
-      "to": "/services/tax-lawyer"
     }
   ]
 }

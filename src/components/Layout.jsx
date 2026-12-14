@@ -26,7 +26,7 @@ const attorneySchema = {
     },
     telephone: '+8801712655546',
     email: 'contact@advmdshahalam.me',
-    description: 'Advocate Md. Shah Alam is a Supreme Court lawyer in Bangladesh with 10+ years of experience in Criminal, Family, Land, Company, and Tax Law. Based in Uttara, Dhaka.',
+    description: 'Advocate Md. Shah Alam is a Supreme Court lawyer in Bangladesh with 10+ years of experience in Criminal, Family, Land, Cyber, and Company Law. Based in Uttara, Dhaka.',
     priceRange: '৳৳',
     address: {
         '@type': 'PostalAddress',
@@ -58,7 +58,7 @@ const attorneySchema = {
     knowsAbout: [
         'Criminal Law', 'Cyber Crime Law', 'Family Law', 'Divorce Law',
         'Land Law', 'Property Law', 'Company Law', 'Corporate Law',
-        'Tax Law', 'VAT Law', 'Bail Applications', 'Writ Petitions',
+        'Bail Applications', 'Writ Petitions', 'NRB Legal Services',
         'Supreme Court of Bangladesh',
     ],
     sameAs: [
@@ -108,11 +108,11 @@ const personSchema = {
         representativeOfPage: true,
     },
     jobTitle: 'Advocate, Supreme Court of Bangladesh',
-    description: 'Advocate Md. Shah Alam is a Supreme Court Advocate of Bangladesh with 10+ years of experience. Assistant Public Prosecutor at Metro Sessions Court, Dhaka. Specialises in Criminal Law, Family Law, Land Law, Company Law and Tax Law. Chamber in Uttara, Dhaka.',
+    description: 'Advocate Md. Shah Alam is a Supreme Court Advocate of Bangladesh with 10+ years of experience. Assistant Public Prosecutor at Metro Sessions Court, Dhaka. Specialises in Criminal Law, Family Law, Land Law, Cyber Law and Company Law. Chamber in Uttara, Dhaka.',
     knowsAbout: [
         'Criminal Law Bangladesh', 'Bail Law Bangladesh', 'Divorce Law Bangladesh',
         'Family Law Bangladesh', 'Land Law Bangladesh', 'Property Law Bangladesh',
-        'Company Law Bangladesh', 'Tax Law Bangladesh', 'Cyber Law Bangladesh',
+        'Company Law Bangladesh', 'Cyber Law Bangladesh', 'NRB Legal Help Bangladesh',
         'Writ Petitions Bangladesh', 'Supreme Court of Bangladesh',
     ],
     nationality: { '@type': 'Country', name: 'Bangladesh' },
@@ -160,7 +160,7 @@ const personSchema = {
         name: 'Lawyer',
         occupationLocation: { '@type': 'Country', name: 'Bangladesh' },
         description: 'Supreme Court Advocate specialising in criminal, family, property and corporate law',
-        skills: 'Criminal Defence, Bail Applications, Divorce & Family Law, Land & Property Disputes, Corporate Law, Tax Law, Writ Petitions',
+        skills: 'Criminal Defence, Bail Applications, Divorce & Family Law, Land & Property Disputes, Corporate Law, Cyber Law, Writ Petitions',
     },
     sameAs: [
         'https://www.facebook.com/advmdshahalam',

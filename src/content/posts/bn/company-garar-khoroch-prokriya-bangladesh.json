@@ -2,7 +2,7 @@
   "slug": "company-garar-khoroch-prokriya-bangladesh",
   "enSlug": "company-registration-cost-bangladesh",
   "title": "বাংলাদেশে কোম্পানি নিবন্ধনের খরচ ও প্রক্রিয়া ২০২৬",
-  "category": "কর আইন",
+  "category": "কর্পোরেট ও বাণিজ্যিক আইন",
   "readTime": "৯ মিনিট পড়ুন",
   "metaTitle": "বাংলাদেশে কোম্পানি নিবন্ধনের খরচ ও প্রক্রিয়া ২০২৬",
   "metaDescription": "বাংলাদেশে RJSC-এর মাধ্যমে প্রাইভেট লিমিটেড ও OPC কোম্পানি নিবন্ধনের ২০২৬ সালের সরকারি ফি, ধাপে ধাপে প্রক্রিয়া ও প্রয়োজনীয় কাগজপত্রের পূর্ণাঙ্গ গাইড।",
@@ -66,10 +66,6 @@
     {
       "text": "কোম্পানি ও কর্পোরেট আইনজীবী",
       "to": "/bn/services/company-corporate-lawyer"
-    },
-    {
-      "text": "আয়কর ও কর্পোরেট ট্যাক্স আইনজীবী",
-      "to": "/bn/services/tax-lawyer"
     }
   ],
   "lang": "bn",

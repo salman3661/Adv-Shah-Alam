@@ -114,6 +114,5 @@ export const ALL_SITE_URLS = [
   `https://${INDEXNOW_HOST}/services/land-lawyer`,
   `https://${INDEXNOW_HOST}/services/bail-lawyer`,
   `https://${INDEXNOW_HOST}/services/supreme-court-lawyer`,
-  `https://${INDEXNOW_HOST}/services/tax-lawyer`,
   `https://${INDEXNOW_HOST}/services/company-corporate-lawyer`,
 ];
