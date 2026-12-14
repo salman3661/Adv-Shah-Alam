@@ -62,10 +62,6 @@
       "text": "Corporate & IT Contracts Lawyer"
     },
     {
-      "to": "/services/tax-lawyer",
-      "text": "IT Export & Tax Advisory"
-    },
-    {
       "to": "/services/supreme-court-lawyer",
       "text": "IP Injunction & Arbitration"
     }

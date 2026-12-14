@@ -61,7 +61,7 @@
     },
     {
       "source": "/blog/income-tax-notice-response-bangladesh",
-      "destination": "/blog/income-tax-audit-notice-hearing-defense-act-2023-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
       "statusCode": 301
     },
     {
@@ -81,7 +81,7 @@
     },
     {
       "source": "/blog/withholding-tax-tds-dispute-bangladesh",
-      "destination": "/blog/income-tax-case-procedure-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
       "statusCode": 301
     },
     {
@@ -1186,17 +1186,17 @@
     },
     {
       "source": "/posts/tax-lawyer",
-      "destination": "/services/tax-lawyer",
+      "destination": "/services/company-corporate-lawyer",
       "statusCode": 301
     },
     {
       "source": "/en/posts/tax-lawyer",
-      "destination": "/services/tax-lawyer",
+      "destination": "/services/company-corporate-lawyer",
       "statusCode": 301
     },
     {
       "source": "/bn/posts/tax-lawyer",
-      "destination": "/bn/services/tax-lawyer",
+      "destination": "/bn/services/company-corporate-lawyer",
       "statusCode": 301
     },
     {
@@ -1371,7 +1371,7 @@
     },
     {
       "source": "/tax-vat-lawyer-dhaka",
-      "destination": "/services/tax-lawyer",
+      "destination": "/services/company-corporate-lawyer",
       "statusCode": 301
     },
     {
@@ -1698,6 +1698,151 @@
       "source": "/bn/blog/pita-jibito-thakle-sontan-sampatti-dabi-ain-bangladesh",
       "destination": "/bn/blog/sampatti-uttoradhikar-ain-2026-bn",
       "statusCode": 301
+    },
+    {
+      "source": "/services/tax-lawyer",
+      "destination": "/services/company-corporate-lawyer",
+      "permanent": true
+    },
+    {
+      "source": "/bn/services/tax-lawyer",
+      "destination": "/bn/services/company-corporate-lawyer",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancel-tin-certificate-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/blog/double-taxation-relief-nrb-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/blog/income-tax-audit-notice-hearing-defense-act-2023-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/blog/income-tax-case-procedure-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/blog/property-capital-gains-rental-income-tax-rules-bangladesh-2026",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/blog/remittance-tax-nbr-scrutiny-property-purchase-bangladesh-nrb",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vat-audit-demand-notice-appellate-tribunal-defense-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vat-law-compliance-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vat-registration-return-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zero-income-tax-return-bangladesh",
+      "destination": "/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/aykor-audit-notice-shunani-protikar-2026-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/aykor-return-audit-sompotti-gopon-notice-protikar-2026-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/aykor-return-somoy-briddhi-abedon-2026-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/company-tin-nibondhon-bangladesh",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/income-tax-case-procedure-bangladesh-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/income-tax-notice-response-bangladesh-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/jomi-flat-bikroy-capital-gain-bari-bhara-aykor-niyom-2026",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/jomi-kenabecha-utshe-kor-ait-nbr-tax-notice-2026-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/nbr-tax-raid-bangladesh",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/nrb-remittance-ay-kor-nbr-jomi-kroy-bangladesh-2026-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/oprokkito-aay-ba-sompotti-boidho-tax-2026-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/sonchoypotro-bank-shud-ait-tax-refund-prokriya-2026-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/tin-batil-korar-niyom-bangladesh",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/udgam-kar-tds-bivaad-bangladesh",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/vat-audit-demand-notice-appellate-tribunal-appeal-2026-bn",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/vet-ain-compliance-bangladesh",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
+    },
+    {
+      "source": "/bn/blog/zero-return-aykor-niyom-bangladesh",
+      "destination": "/bn/blog/topic/corporate-tax-law",
+      "permanent": true
     }
   ],
   "headers": [

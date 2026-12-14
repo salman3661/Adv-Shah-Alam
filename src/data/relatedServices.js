@@ -13,7 +13,6 @@ const ALL_SERVICES = [
     { label: 'Land & Property Lawyer – Dhaka',         slug: 'land-lawyer',              to: '/services/land-lawyer' },
     { label: 'Supreme Court Lawyer – Bangladesh',      slug: 'supreme-court-lawyer',     to: '/services/supreme-court-lawyer' },
     { label: 'Company & Corporate Lawyer – Dhaka',     slug: 'company-corporate-lawyer', to: '/services/company-corporate-lawyer' },
-    { label: 'Tax & VAT Lawyer – Bangladesh',          slug: 'tax-lawyer',               to: '/services/tax-lawyer' },
 ];
 
 /**

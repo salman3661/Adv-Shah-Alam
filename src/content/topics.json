@@ -45,14 +45,14 @@
   },
   {
     "slug": "corporate-tax-law",
-    "en": "Company, Corporate & Tax Law Guides",
-    "shortEn": "Corporate & Tax Law",
-    "bn": "কোম্পানি, কর্পোরেট ও আয়কর-ভ্যাট গাইড",
-    "shortBn": "কোম্পানি ও কর্পোরেট কর",
+    "en": "Company & Corporate Law Guides",
+    "shortEn": "Company & Corporate Law",
+    "bn": "কোম্পানি ও কর্পোরেট আইন গাইড",
+    "shortBn": "কোম্পানি ও কর্পোরেট আইন",
     "service": "company-corporate-lawyer",
     "serviceEn": "Company & Corporate Lawyer",
     "serviceBn": "কোম্পানি ও কর্পোরেট আইনজীবী",
-    "regex": "company|corporate|rjsc|tax|vat|nbr|trademark|copyright|trust|cheque|138|ni-act|bank|artha-rin|consumer|contract|business|কোম্পানি|আয়কর|ভ্যাট|চেক|ট্রাস্ট|ভোক্তা|চুক্তি|ব্যাংক"
+    "regex": "company|corporate|rjsc|trademark|copyright|trust|cheque|138|ni-act|bank|artha-rin|consumer|contract|business|কোম্পানি|কর্পোরেট|চেক|ট্রাস্ট|ভোক্তা|চুক্তি|ব্যাংক"
   },
   {
     "slug": "nrb-immigration-law",

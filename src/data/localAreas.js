@@ -271,7 +271,7 @@ export const LOCAL_AREAS = {
         ['Banani Commercial Hub (Kemal Ataturk Ave, Road 11)', 'Banani PS — R-7, H-37, Banani', 'DNCC Ward 19', 'RJSC company registration, shareholder & commercial contracts, Section 138 cheque cases, commercial lease eviction'],
         ['Banani Residential Blocks (A–L)', 'Banani PS — R-7, H-37, Banani', 'DNCC Ward 19', 'Apartment title vetting, Rent Control Act 1991 notices, inheritance & family court representation'],
         ['Banani DOHS & Cantonment Border', 'Banani PS / Cantonment PS (as applicable)', 'DOHS / DNCC Ward 19', 'NRB Power of Attorney, flat transfer due diligence, civil injunction & succession certificate'],
-        ['Adjacent Gulshan & Mohakhali', 'Gulshan PS (H-32, 115 Gulshan Ave) / Banani PS', 'DNCC Ward 19 & 20', 'Tax & VAT advisory, embassy/MOFA attestation, High Court writ & anticipatory bail'],
+        ['Adjacent Gulshan & Mohakhali', 'Gulshan PS (H-32, 115 Gulshan Ave) / Banani PS', 'DNCC Ward 19 & 20', 'Corporate & RJSC advisory, embassy/MOFA attestation, High Court writ & anticipatory bail'],
       ],
       caseTimelineTable: {
         heading: 'Common Banani Legal Matters, Governing Statutes & Procedural Stages',
@@ -310,7 +310,7 @@ export const LOCAL_AREAS = {
           heading: 'Banani PS Criminal/Bail Support, Tax Advisory & Family Law',
           paragraphs: [
             'For urgent FIRs, General Diaries (GDs), or commercial complaints lodged at Banani Police Station (Road 7, House 37), immediate legal advice is essential to prepare High Court anticipatory bail applications under Section 498 CrPC or regular bail petitions in the CMM Court.',
-            'We also advise Banani businesses and professionals on Income Tax Act 2023 and VAT compliance notices, and represent Banani residents confidentially in Muslim and Special Marriage Act divorce, maintenance, child custody, and succession matters.',
+            'We also advise Banani businesses and professionals on RJSC company compliance and commercial contracts, and represent Banani residents confidentially in Muslim and Special Marriage Act divorce, maintenance, child custody, and succession matters.',
           ],
         },
         {
@@ -377,7 +377,7 @@ export const LOCAL_AREAS = {
         ['বনানী বাণিজ্যিক এলাকা (কামাল আতাতুর্ক অ্যাভিনিউ, রোড ১১)', 'বনানী থানা — রোড ৭, বাড়ি ৩৭, বনানী', 'ডিএনসিসি ওয়ার্ড ১৯', 'আরজেএসসি কোম্পানি রেজিস্ট্রেশন, শেয়ারহোল্ডার ও বাণিজ্যিক চুক্তি, ১৩৮ ধারা চেক মামলা, বাণিজ্যিক উচ্ছেদ'],
         ['বনানী আবাসিক ব্লক (এ–এল)', 'বনানী থানা — রোড ৭, বাড়ি ৩৭, বনানী', 'ডিএনসিসি ওয়ার্ড ১৯', 'ফ্ল্যাট দলিল যাচাই, বাড়ি ভাড়া নিয়ন্ত্রণ আইন ১৯৯১-এ নোটিশ, উত্তরাধিকার ও পারিবারিক মামলা'],
         ['বনানী ডিওএইচএস ও সংলগ্ন এলাকা', 'বনানী থানা / ক্যান্টনমেন্ট থানা (প্রযোজ্য ক্ষেত্রে)', 'ডিওএইচএস / ডিএনসিসি ওয়ার্ড ১৯', 'প্রবাসী পাওয়ার অব অ্যাটর্নি, ফ্ল্যাট হস্তান্তর যাচাই, দেওয়ানি নিষেধাজ্ঞা ও উত্তরাধিকার সনদ'],
-        ['পার্শ্ববর্তী গুলশান ও মহাখালী', 'গুলশান থানা (বাড়ি ৩২, ১১৫ গুলশান অ্যাভিনিউ) / বনানী থানা', 'ডিএনসিসি ওয়ার্ড ১৯ ও ২০', 'আয়কর ও ভ্যাট পরামর্শ, দূতাবাস/MOFA সত্যায়ন, হাইকোর্ট রিট ও আগাম জামিন'],
+        ['পার্শ্ববর্তী গুলশান ও মহাখালী', 'গুলশান থানা (বাড়ি ৩২, ১১৫ গুলশান অ্যাভিনিউ) / বনানী থানা', 'ডিএনসিসি ওয়ার্ড ১৯ ও ২০', 'কর্পোরেট ও আরজেএসসি পরামর্শ, দূতাবাস/MOFA সত্যায়ন, হাইকোর্ট রিট ও আগাম জামিন'],
       ],
       caseTimelineTable: {
         heading: 'বনানী এলাকার সাধারণ মামলার ধরন, প্রযোজ্য আইন ও ধাপসমূহ',

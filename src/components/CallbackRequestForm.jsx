@@ -36,7 +36,7 @@ const SUBJECTS_EN = [
   { value: 'cheque_138', label: 'Section 138 Cheque Dishonour / Money Suit' },
   { value: 'nrb_poa_pcc', label: 'NRB Power of Attorney / Police Clearance / Attestation' },
   { value: 'supreme_court_writ', label: 'Supreme Court Writ / Appeal' },
-  { value: 'corporate_tax', label: 'Company, Corporate & Tax Advisory' },
+  { value: 'corporate_tax', label: 'Company & Corporate Legal Advisory' },
 ];
 
 const SUBJECTS_BN = [
@@ -46,7 +46,7 @@ const SUBJECTS_BN = [
   { value: 'cheque_138', label: '১৩৮ ধারা চেক ডিজঅনার / মানি স্যুট' },
   { value: 'nrb_poa_pcc', label: 'প্রবাসী পাওয়ার অব অ্যাটর্নি / পুলিশ ক্লিয়ারেন্স / সত্যায়ন' },
   { value: 'supreme_court_writ', label: 'সুপ্রিম কোর্ট রিট / আপিল' },
-  { value: 'corporate_tax', label: 'কোম্পানি, কর্পোরেট ও আয়কর-ভ্যাট পরামর্শ' },
+  { value: 'corporate_tax', label: 'কোম্পানি, আরজেএসসি ও কর্পোরেট পরামর্শ' },
 ];
 
 const URGENCY_EN = [

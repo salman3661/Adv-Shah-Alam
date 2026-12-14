@@ -51,7 +51,7 @@
     },
     {
       "h2": "Tax-Free Foreign Remittance & NBR Compliance Under Income Tax Act 2023",
-      "content": "<p>Under the <strong>Income Tax Act 2023</strong> (Sixth Schedule, Part 1), foreign remittance earned abroad by a Bangladeshi citizen and remitted to Bangladesh through official banking channels is <strong>exempt from Bangladesh income tax</strong>. Furthermore, Bangladesh maintains <strong>Double Taxation Avoidance Agreements (DTAA)</strong> with over 40 countries—including the UK, USA, Canada, Singapore, UAE, Saudi Arabia, Malaysia, and major EU states—preventing the same income from being taxed twice.</p><p>To protect your exemption during an NBR audit or property registration, ensure you obtain a 12-digit e-TIN when registering property, file a clean non-resident tax return where you hold Dhaka rental income or capital gains, and retain bank SWIFT / inward remittance certificates for every transfer. For tax return representation or NBR disputes, consult our <a href=\"/services/tax-lawyer\" style=\"color:var(--accent);font-weight:600;\">Income Tax &amp; NRB Tax Lawyer Dhaka</a>.</p>"
+      "content": "<p>Under the <strong>Income Tax Act 2023</strong> (Sixth Schedule, Part 1), foreign remittance earned abroad by a Bangladeshi citizen and remitted to Bangladesh through official banking channels is <strong>exempt from Bangladesh income tax</strong>. Furthermore, Bangladesh maintains <strong>Double Taxation Avoidance Agreements (DTAA)</strong> with over 40 countries—including the UK, USA, Canada, Singapore, UAE, Saudi Arabia, Malaysia, and major EU states—preventing the same income from being taxed twice.</p><p>To protect your exemption during an NBR audit or property registration, ensure you obtain a 12-digit e-TIN when registering property, file a clean non-resident tax return where you hold Dhaka rental income or capital gains, and retain bank SWIFT / inward remittance certificates for every transfer. For tax return representation or NBR disputes, consult our <a href=\"/services/company-corporate-lawyer\" style=\"color:var(--accent);font-weight:600;\">Income Tax &amp; NRB Tax Lawyer Dhaka</a>.</p>"
     },
     {
       "h2": "Why Hundi & Informal Transfers Destroy Legal Repatriation Rights",
@@ -85,8 +85,17 @@
     }
   ],
   "relatedServiceLinks": [
-    { "text": "NRB Property Registration Bangladesh", "to": "/services/nrb-property-registration" },
-    { "text": "NRB Power of Attorney & MOFA Service", "to": "/services/power-of-attorney-nrb" },
-    { "text": "Succession Certificate Lawyer Bangladesh", "to": "/services/succession-certificate" }
+    {
+      "text": "NRB Property Registration Bangladesh",
+      "to": "/services/nrb-property-registration"
+    },
+    {
+      "text": "NRB Power of Attorney & MOFA Service",
+      "to": "/services/power-of-attorney-nrb"
+    },
+    {
+      "text": "Succession Certificate Lawyer Bangladesh",
+      "to": "/services/succession-certificate"
+    }
   ]
 }

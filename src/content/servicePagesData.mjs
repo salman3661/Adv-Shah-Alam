@@ -695,7 +695,7 @@ export const SERVICE_PAGES_EN = {
       },
       {
         "heading": "Constitutional Writs for Travel Bans, Public Agencies & Statutory Revisions",
-        "html": "<p>Arbitrary travel stop-lists, RAJUK demolitions, and tribunal overreach require fast High Court constitutional relief. Our motion desk prepares <a href=\"/blog/writ-petition-high-court-bangladesh-grounds-procedure-2026\" style=\"color:var(--accent);text-decoration:underline\">Article 102 writ petitions</a>, <a href=\"/blog/bail-refusal-appeal-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">criminal misc. appeals</a>, <a href=\"/blog/quashing-false-fir-criminal-case-section-561a-crpc-high-court-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">Section 561A quashing rules</a>, <a href=\"/blog/challenge-court-order-revision-review-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">civil revision filings</a>, and <a href=\"/blog/rajuk-eviction-illegal-demolition-writ-petition-high-court-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">eviction stay petitions</a>. See also: <a href=\"/services/company-corporate-lawyer\" style=\"color:var(--accent);text-decoration:underline\">corporate litigation</a>, <a href=\"/services/tax-lawyer\" style=\"color:var(--accent);text-decoration:underline\">Income Tax & VAT High Court references</a>. See also: <a href=\"/services/bail-lawyer\" style=\"color:var(--accent);text-decoration:underline\">Dhaka bail division</a>.</p>"
+        "html": "<p>Arbitrary travel stop-lists, RAJUK demolitions, and tribunal overreach require fast High Court constitutional relief. Our motion desk prepares <a href=\"/blog/writ-petition-high-court-bangladesh-grounds-procedure-2026\" style=\"color:var(--accent);text-decoration:underline\">Article 102 writ petitions</a>, <a href=\"/blog/bail-refusal-appeal-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">criminal misc. appeals</a>, <a href=\"/blog/quashing-false-fir-criminal-case-section-561a-crpc-high-court-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">Section 561A quashing rules</a>, <a href=\"/blog/challenge-court-order-revision-review-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">civil revision filings</a>, and <a href=\"/blog/rajuk-eviction-illegal-demolition-writ-petition-high-court-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">eviction stay petitions</a>. See also: <a href=\"/services/company-corporate-lawyer\" style=\"color:var(--accent);text-decoration:underline\">corporate litigation</a>. See also: <a href=\"/services/bail-lawyer\" style=\"color:var(--accent);text-decoration:underline\">Dhaka bail division</a>.</p>"
       }
     ],
     "feeTable": {
@@ -801,11 +801,8 @@ export const SERVICE_PAGES_EN = {
       {
         "label": "Criminal Defense Lawyer – Appeals",
         "to": "/services/criminal-lawyer"
-      },
-      {
-        "label": "Tax & VAT Lawyer – Tribunal & HC",
-        "to": "/services/tax-lawyer"
       }
+      
     ],
     "ctaText": "Consult a Supreme Court Lawyer in Bangladesh"
   },
@@ -855,7 +852,7 @@ export const SERVICE_PAGES_EN = {
       },
       {
         "heading": "Founder Governance, RJSC Compliance & Multi-Forum Commercial Recovery",
-        "html": "<p>Sustained commercial operations require annual statutory compliance alongside swift debt enforcement. We guide businesses using our <a href=\"/blog/company-registration-cost-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">RJSC registration fee guide</a>, <a href=\"/blog/minority-shareholder-oppression-section-233-companies-act-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">Section 233 shareholder protection</a>, <a href=\"/blog/cheque-dishonour-case-law-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">Section 138 cheque law</a>, <a href=\"/blog/artha-rin-adalat-loan-recovery-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">Artha Rin Adalat strategy</a>, <a href=\"/blog/commercial-arbitration-bangladesh-arbitration-act-2001\" style=\"color:var(--accent);text-decoration:underline\">Arbitration Act 2001 practice</a>, and <a href=\"/blog/trademark-registration-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">DPDT trademark protection</a>. See also: <a href=\"/services/supreme-court-lawyer\" style=\"color:var(--accent);text-decoration:underline\">related High Court motions</a>. See also: <a href=\"/services/tax-lawyer\" style=\"color:var(--accent);text-decoration:underline\">corporate TIN/VAT compliance</a>.</p>"
+        "html": "<p>Sustained commercial operations require annual statutory compliance alongside swift debt enforcement. We guide businesses using our <a href=\"/blog/company-registration-cost-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">RJSC registration fee guide</a>, <a href=\"/blog/minority-shareholder-oppression-section-233-companies-act-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">Section 233 shareholder protection</a>, <a href=\"/blog/cheque-dishonour-case-law-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">Section 138 cheque law</a>, <a href=\"/blog/artha-rin-adalat-loan-recovery-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">Artha Rin Adalat strategy</a>, <a href=\"/blog/commercial-arbitration-bangladesh-arbitration-act-2001\" style=\"color:var(--accent);text-decoration:underline\">Arbitration Act 2001 practice</a>, and <a href=\"/blog/trademark-registration-bangladesh\" style=\"color:var(--accent);text-decoration:underline\">DPDT trademark protection</a>. See also: <a href=\"/services/supreme-court-lawyer\" style=\"color:var(--accent);text-decoration:underline\">related High Court motions</a>.</p>"
       }
     ],
     "feeTable": {
@@ -913,7 +910,7 @@ export const SERVICE_PAGES_EN = {
       "Private Ltd., Partnership & Foreign Branch incorporation (RJSC / BIDA)",
       "Shareholders agreements, joint ventures & commercial contracts"
     ],
-    "contextNote": "Integrate corporate governance, contracts, and High Court dispute strategy through our <a href=\"/contact\" style=\"color:var(--accent);text-decoration:underline\">Dhaka corporate legal desk</a> alongside specialized <a href=\"/services/tax-lawyer\" style=\"color:var(--accent);text-decoration:underline\">NBR tax & VAT representation</a>.",
+    "contextNote": "Integrate corporate governance, contracts, and High Court dispute strategy through our <a href=\"/contact\" style=\"color:var(--accent);text-decoration:underline\">Dhaka corporate legal desk</a>.",
     "faqItems": [
       {
         "q": "How do I register a Private Limited company in Bangladesh?",
@@ -955,10 +952,7 @@ export const SERVICE_PAGES_EN = {
       }
     ],
     "relatedServices": [
-      {
-        "label": "Tax & VAT Lawyer – NBR & Tribunal",
-        "to": "/services/tax-lawyer"
-      },
+      
       {
         "label": "Supreme Court Lawyer – Company Bench",
         "to": "/services/supreme-court-lawyer"
@@ -1891,7 +1885,7 @@ export const SERVICE_PAGES_BN = {
       },
       {
         "heading": "দেওয়ানি রিভিশন (১১৫ ধারা CPC), কোম্পানি ও কর রেফারেন্স",
-        "html": "<p>অ-আপিলযোগ্য দেওয়ানি আদালতের ত্রুটিপূর্ণ আদেশ ও বাণিজ্যিক বিরোধ সরাসরি সুনির্দিষ্ট হাইকোর্ট বেঞ্চে আসে। <strong>দেওয়ানি কার্যবিধি ১৯০৮-এর ১১৫ ধারায়</strong> জেলা জজের এখতিয়ারগত ভুল সংশোধন করা হয়। পাশাপাশি কোম্পানি আইনের ২৩৩ ধারায় <a href=\"/bn/services/company-corporate-lawyer\" style=\"color:var(--accent);text-decoration:underline\">শেয়ারহোল্ডার নিপীড়ন মামলা</a> এবং আয়কর ও ভ্যাট ট্রাইব্যুনালের বিরুদ্ধে <a href=\"/bn/services/tax-lawyer\" style=\"color:var(--accent);text-decoration:underline\">হাইকোর্ট ট্যাক্স রেফারেন্স</a> দায়ের করা হয়।</p>"
+        "html": "<p>অ-আপিলযোগ্য দেওয়ানি আদালতের ত্রুটিপূর্ণ আদেশ ও বাণিজ্যিক বিরোধ সরাসরি সুনির্দিষ্ট হাইকোর্ট বেঞ্চে আসে। <strong>দেওয়ানি কার্যবিধি ১৯০৮-এর ১১৫ ধারায়</strong> জেলা জজের এখতিয়ারগত ভুল সংশোধন করা হয়। পাশাপাশি কোম্পানি আইনের ২৩৩ ধারায় <a href=\"/bn/services/company-corporate-lawyer\" style=\"color:var(--accent);text-decoration:underline\">শেয়ারহোল্ডার নিপীড়ন মামলা</a> দায়ের করা হয়।</p>"
       },
       {
         "heading": "আপিল বিভাগে লিভ টু আপিল ও চেম্বার জজ স্থগিতাদেশ (১০৩ অনুচ্ছেদ)",
@@ -2022,10 +2016,7 @@ export const SERVICE_PAGES_BN = {
         "label": "ফৌজদারি আইনজীবী – আপিল ও খারিজ",
         "to": "/bn/services/criminal-lawyer"
       },
-      {
-        "label": "আয়কর ও ভ্যাট আইন – হাইকোর্ট রেফারেন্স",
-        "to": "/bn/services/tax-lawyer"
-      },
+      
       {
         "label": "কোম্পানি আইন – ২৩৩ ধারা হাইকোর্ট",
         "to": "/bn/services/company-corporate-lawyer"
@@ -2063,7 +2054,7 @@ export const SERVICE_PAGES_BN = {
     "sections": [
       {
         "heading": "আরজেএসসি (RJSC) কোম্পানি নিবন্ধন, বিদেশি শাখা ও শেয়ারহোল্ডার চুক্তি",
-        "html": "<p>শুধু রেডিমেড টেমপ্লেট নয়, প্রতিষ্ঠাতা ও বিনিয়োগকারীদের ভোটাধিকার ও এক্সিট শর্তসমেত মেমোরেন্ডাম অব অ্যাসোসিয়েশন (MoA) এবং আর্টিকেলস অব অ্যাসোসিয়েশন (AoA) তৈরি করা জরুরি। <strong>কোম্পানি আইন ১৯৯৪</strong> অনুযায়ী RJSC থেকে নাম ছাড়পত্র, Form I ও IX দাখিল এবং স্ট্যাম্প ডিউটি পরিশোধ করে নিবন্ধন সনদ নেওয়া হয়।</p><p>বিদেশি সাবসিডিয়ারি বা ব্রাঞ্চ অফিসের ক্ষেত্রে আমরা BIDA নিবন্ধন এবং <a href=\"/bn/services/tax-lawyer\" style=\"color:var(--accent);text-decoration:underline\">কোম্পানি টিন/ভ্যাট কমপ্লায়েন্স</a> সমন্বয় করি।</p>"
+        "html": "<p>শুধু রেডিমেড টেমপ্লেট নয়, প্রতিষ্ঠাতা ও বিনিয়োগকারীদের ভোটাধিকার ও এক্সিট শর্তসমেত মেমোরেন্ডাম অব অ্যাসোসিয়েশন (MoA) এবং আর্টিকেলস অব অ্যাসোসিয়েশন (AoA) তৈরি করা জরুরি। <strong>কোম্পানি আইন ১৯৯৪</strong> অনুযায়ী RJSC থেকে নাম ছাড়পত্র, Form I ও IX দাখিল এবং স্ট্যাম্প ডিউটি পরিশোধ করে নিবন্ধন সনদ নেওয়া হয়।</p><p>বিদেশি সাবসিডিয়ারি বা ব্রাঞ্চ অফিসের ক্ষেত্রে আমরা BIDA নিবন্ধন সমন্বয় করি।</p>"
       },
       {
         "heading": "হাইকোর্ট ২৩৩ ধারায় শেয়ারহোল্ডার নিপীড়ন ও পরিচালক বিরোধ",
@@ -2148,7 +2139,7 @@ export const SERVICE_PAGES_BN = {
       "১৩৮ ধারায় চেক ডিজঅনার ও বাণিজ্যিক পাওনা আদায়",
       "অর্থঋণ আদালত আইন ২০০৩-এর মামলা ও ব্যাংক আপোষ"
     ],
-    "contextNote": "বিনিয়োগ চুক্তি, RJSC বিরোধ বা ব্যবসায়িক পাওনা আদায়ে <a href=\"/bn/contact\" style=\"color:var(--accent);text-decoration:underline\">কর্পোরেট পরামর্শ ডেস্কে</a> যোগাযোগ করুন এবং <a href=\"/bn/services/tax-lawyer\" style=\"color:var(--accent);text-decoration:underline\">কোম্পানি কর ও ভ্যাট সেবা</a> দেখুন।",
+    "contextNote": "বিনিয়োগ চুক্তি, RJSC বিরোধ বা ব্যবসায়িক পাওনা আদায়ে <a href=\"/bn/contact\" style=\"color:var(--accent);text-decoration:underline\">কর্পোরেট পরামর্শ ডেস্কে</a> যোগাযোগ করুন।",
     "faqItems": [
       {
         "q": "বাংলাদেশে প্রাইভেট লিমিটেড কোম্পানি নিবন্ধনের ধাপ কী কী?",
@@ -2194,10 +2185,7 @@ export const SERVICE_PAGES_BN = {
       }
     ],
     "relatedServices": [
-      {
-        "label": "আয়কর ও ভ্যাট আইনজীবী – এনবিআর",
-        "to": "/bn/services/tax-lawyer"
-      },
+      
       {
         "label": "সুপ্রিম কোর্ট আইনজীবী – কোম্পানি বেঞ্চ",
         "to": "/bn/services/supreme-court-lawyer"

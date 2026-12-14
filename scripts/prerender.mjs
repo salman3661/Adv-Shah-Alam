@@ -1698,7 +1698,7 @@ ${renderStaticChamberImageSlot(LOCAL_AREA_IMAGE_SLOTS.uttara.gallery, false, 'ga
 ${uFaqsHtml}
 <h2>Practice Areas &amp; Legal Services</h2>
 <p>The first consultation is free — you pay nothing in advance. প্রথম পরামর্শ ফ্রি — কোনো অগ্রিম ফি ছাড়াই আপনার সমস্যার আইনি অবস্থান ও করণীয় জেনে নিন।</p>
-<p><a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/turag-lawyer">Turag Lawyer</a> &middot; <a href="/dakshinkhan-lawyer">Dakshinkhan Lawyer</a> &middot; <a href="/airport-lawyer">Airport Lawyer</a> &middot; <a href="/mirpur-lawyer">Mirpur Lawyer</a> &middot; <a href="/services/criminal-lawyer">Criminal Lawyer</a> &middot; <a href="/services/bail-lawyer">Bail Lawyer</a> &middot; <a href="/services/land-lawyer">Land Lawyer</a> &middot; <a href="/services/divorce-lawyer">Divorce &amp; Family Lawyer</a> &middot; <a href="/services/supreme-court-lawyer">Supreme Court Lawyer</a> &middot; <a href="/services/company-corporate-lawyer">Corporate Lawyer</a> &middot; <a href="/services/tax-lawyer">Tax Advisory</a> &middot; <a href="/advocate-md-shah-alam">Advocate Md. Shah Alam</a> &middot; <a href="/nrb-legal-help">NRB Legal Help</a> &middot; <a href="/contact">Contact Chamber</a> &middot; <a href="/blog/uttara-dhaka-lawyer-legal-services-2026">Uttara Legal Services Guide</a> &middot; <a href="/bn/uttara-lawyer">বাংলা সংস্করণ</a></p>
+<p><a href="/gulshan-lawyer">Gulshan Lawyer</a> &middot; <a href="/banani-lawyer">Banani Lawyer</a> &middot; <a href="/bashundhara-ra-lawyer">Bashundhara R/A Lawyer</a> &middot; <a href="/turag-lawyer">Turag Lawyer</a> &middot; <a href="/dakshinkhan-lawyer">Dakshinkhan Lawyer</a> &middot; <a href="/airport-lawyer">Airport Lawyer</a> &middot; <a href="/mirpur-lawyer">Mirpur Lawyer</a> &middot; <a href="/services/criminal-lawyer">Criminal Lawyer</a> &middot; <a href="/services/bail-lawyer">Bail Lawyer</a> &middot; <a href="/services/land-lawyer">Land Lawyer</a> &middot; <a href="/services/divorce-lawyer">Divorce &amp; Family Lawyer</a> &middot; <a href="/services/supreme-court-lawyer">Supreme Court Lawyer</a> &middot; <a href="/services/company-corporate-lawyer">Corporate Lawyer</a> &middot; <a href="/advocate-md-shah-alam">Advocate Md. Shah Alam</a> &middot; <a href="/nrb-legal-help">NRB Legal Help</a> &middot; <a href="/contact">Contact Chamber</a> &middot; <a href="/blog/uttara-dhaka-lawyer-legal-services-2026">Uttara Legal Services Guide</a> &middot; <a href="/bn/uttara-lawyer">বাংলা সংস্করণ</a></p>
 </article>`;
     const html = buildPage(base, {
       title: uTitle,
@@ -1774,7 +1774,6 @@ ${uFaqsHtml}
             { to: '/bn/services/divorce-lawyer', label: 'পারিবারিক, তালাক ও সন্তান হেফাজত আইনজীবী' },
             { to: '/bn/services/company-corporate-lawyer', label: 'কোম্পানি, আরজেএসসি ও কর্পোরেট আইনজীবী' },
             { to: '/bn/services/supreme-court-lawyer', label: 'সুপ্রিম কোর্ট রিট ও আপিল আইনজীবী' },
-            { to: '/bn/services/tax-lawyer', label: 'আয়কর ও রেগুলেটরি পরামর্শ সেবা' },
             { to: '/bn/services/nrb-property-registration', label: 'প্রবাসী জমি ও সম্পত্তি রেজিস্ট্রেশন' },
             { to: '/bn/services/power-of-attorney-nrb', label: 'প্রবাসী পাওয়ার অব অ্যাটর্নি' },
             { to: '/bn/services/police-clearance', label: 'বিদেশ থেকে পুলিশ ক্লিয়ারেন্স' },
@@ -1787,7 +1786,6 @@ ${uFaqsHtml}
             { to: '/services/divorce-lawyer', label: 'Family, Divorce &amp; Child Custody Lawyer' },
             { to: '/services/company-corporate-lawyer', label: 'Corporate, RJSC &amp; Commercial Lawyer' },
             { to: '/services/supreme-court-lawyer', label: 'Supreme Court Writ &amp; Appeal Lawyer' },
-            { to: '/services/tax-lawyer', label: 'Tax &amp; Regulatory Compliance Advisory' },
             { to: '/services/nrb-property-registration', label: 'NRB Property Registration Bangladesh' },
             { to: '/services/power-of-attorney-nrb', label: 'Power of Attorney Bangladesh NRB' },
             { to: '/services/police-clearance', label: 'Police Clearance Certificate from Abroad' },
@@ -1889,8 +1887,7 @@ ${faqsHtml}
   console.log('\n⚖️  Pre-rendering service pages (EN & BN)...');
   const serviceSlugs = [
     'criminal-lawyer', 'bail-lawyer', 'divorce-lawyer', 'land-lawyer',
-    'supreme-court-lawyer', 'company-corporate-lawyer', 'tax-lawyer',
-    'nrb-property-registration', 'power-of-attorney-nrb', 'police-clearance', 'lawyer-dhaka',
+    'supreme-court-lawyer', 'company-corporate-lawyer', 'nrb-property-registration', 'power-of-attorney-nrb', 'police-clearance', 'lawyer-dhaka',
     'property-lawyer-dhaka', 'mutation-lawyer', 'divorce-lawyer-dhaka', 'dlrms-land-record',
     'bail-bond-surety', 'succession-certificate', 'settlement-certificate', 'police-verification',
   ];
