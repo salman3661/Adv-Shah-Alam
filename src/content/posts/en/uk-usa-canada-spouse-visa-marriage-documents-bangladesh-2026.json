@@ -6,7 +6,7 @@
   "readTime": "10 min read",
   "title": "UK, USA & Canada Spouse Visa Legal Documents BD (2026)",
   "metaTitle": "UK, USA & Canada Spouse Visa Marriage Documents BD 2026",
-  "metaDescription": "2026 legal checklist for UK (UKVI), USA (USCIS/NVC) & Canada (IRCC) spouse visa from Bangladesh: Nikahnama translation, MOFA e-Apostille, PCC & divorce proof.",
+  "metaDescription": "2026 checklist for UK (UKVI), USA (USCIS) & Canada (IRCC) spouse visa from Bangladesh: Nikahnama translation, MOFA e-Apostille, PCC & divorce proof.",
   "keywords": [
     "uk spouse visa marriage documents bangladesh 2026",
     "usa cr1 ir1 visa nikahnama mofa attestation bangladesh",
@@ -85,8 +85,17 @@
     }
   ],
   "relatedServiceLinks": [
-    { "text": "Police Clearance Certificate from Abroad", "to": "/services/police-clearance" },
-    { "text": "Divorce & Family Court Lawyer Dhaka", "to": "/services/divorce-lawyer-dhaka" },
-    { "text": "NRB Power of Attorney & MOFA Service", "to": "/services/power-of-attorney-nrb" }
+    {
+      "text": "Police Clearance Certificate from Abroad",
+      "to": "/services/police-clearance"
+    },
+    {
+      "text": "Divorce & Family Court Lawyer Dhaka",
+      "to": "/services/divorce-lawyer-dhaka"
+    },
+    {
+      "text": "NRB Power of Attorney & MOFA Service",
+      "to": "/services/power-of-attorney-nrb"
+    }
   ]
 }

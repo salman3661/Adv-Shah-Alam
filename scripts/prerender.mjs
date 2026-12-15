@@ -388,8 +388,15 @@ function buildPostBody(post, postBySlug = new Map()) {
     <div class="bpbn-intro-badge" style="font-size:13px;font-weight:800;color:#0B1220">Legal Insights &amp; Executive Brief</div>
     <div style="font-size:13px;font-weight:700"><a href="tel:01712655546" style="color:#132A4A">Direct Call: 01712655546</a> &middot; <a href="https://wa.me/8801712655546" rel="noopener noreferrer" style="color:#15803D">WhatsApp Consultation</a></div>
   </div>
-  <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.75">${renderInlineMarkdown(escHtml(post.heroIntro))}</div>
+  <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.75">${renderInlineMarkdown(post.heroIntro)}</div>
 </div>` : '';
+
+  const quickAnsEn = post.quickAnswer ? `<div style="background:#f0fdf4;border-left:4px solid #16a34a;padding:16px 20px;border-radius:8px;margin-bottom:28px">
+    <strong style="color:#166534;font-size:16px">${renderInlineMarkdown(escHtml(typeof post.quickAnswer === 'object' ? (post.quickAnswer.heading || 'Quick Answer') : 'Quick Answer'))}</strong>
+    ${typeof post.quickAnswer === 'string'
+      ? `<p style="margin:10px 0 0;color:#14532d;font-size:14px;line-height:1.7">${renderInlineMarkdown(escHtml(post.quickAnswer))}</p>`
+      : `<ul style="margin:10px 0 0;padding-left:20px;color:#14532d;font-size:14px;line-height:1.8">${(post.quickAnswer.points || []).map(p => `<li>${renderInlineMarkdown(escHtml(p))}</li>`).join('')}</ul>`}
+  </div>` : '';
 
   const twinLinkEn = post.bnSlug ? `<p style="font-size:14px;margin:0 0 16px"><a href="/bn/blog/${post.bnSlug}" style="color:#132A4A;font-weight:700">বাংলায় পড়ুন (Read Bengali Guide) &rarr;</a></p>` : '';
 
@@ -400,7 +407,7 @@ ${twinLinkEn}
 ${directAnswer}
 ${DISCLAIMER}
 <article>
-${execBriefEn}${buildPillarAndTableHtml(post, 'en')}${toc}${sections}${faqs}${relatedArticlesHtml}${CONCLUSION_DISCLAIMER_EN}
+${execBriefEn}${buildPillarAndTableHtml(post, 'en')}${quickAnsEn}${toc}${sections}${faqs}${relatedArticlesHtml}${CONCLUSION_DISCLAIMER_EN}
 </article>
 <section style="margin-top:32px;padding:18px;background:#F7F8FA;border-radius:8px;border:1px solid #E2E8F0">
   <h2 style="font-size:18px;font-weight:700;margin-bottom:10px;color:#0B1220">Related Legal Resources &amp; Services</h2>
@@ -477,7 +484,7 @@ function buildBnPostBody(post, postBySlug = new Map()) {
     <div class="bpbn-intro-badge" style="font-size:13px;font-weight:800;color:#0B1220">বিজ্ঞ আইনজীবীর আইনি পর্যবেক্ষণ ও সারসংক্ষেপ</div>
     <div style="font-size:13px;font-weight:700"><a href="tel:01712655546" style="color:#132A4A">জরুরি পরামর্শ: 01712655546</a> &middot; <a href="https://wa.me/8801712655546" rel="noopener noreferrer" style="color:#15803D">WhatsApp পরামর্শ</a></div>
   </div>
-  <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.8">${renderInlineMarkdown(escHtml(post.heroIntro))}</div>
+  <div class="bpbn-intro-content" style="font-size:16px;color:#333;line-height:1.8">${renderInlineMarkdown(post.heroIntro)}</div>
 </div>` : '';
 
   const twinLinkBn = post.enSlug ? `<p style="font-size:14px;margin:0 0 16px"><a href="/blog/${post.enSlug}" style="color:#132A4A;font-weight:700">Read English Guide &rarr;</a></p>` : '';

@@ -147,6 +147,38 @@ for (const lang of ['en', 'bn']) {
     }
     relatedMap[cur.slug] = { h: cur.hub.slug, r: picks };
   }
+
+  // Inbound rescue pass: ensure every post (especially newly published posts) receives >= 2 contextual inbound links
+  const inboundCount = new Map();
+  for (const item of Object.values(relatedMap)) {
+    for (const target of item.r) inboundCount.set(target, (inboundCount.get(target) || 0) + 1);
+  }
+  const byHub = new Map();
+  for (const [slug, item] of Object.entries(relatedMap)) {
+    if (!byHub.has(item.h)) byHub.set(item.h, []);
+    byHub.get(item.h).push(slug);
+  }
+  for (const [slug, item] of Object.entries(relatedMap)) {
+    let inb = inboundCount.get(slug) || 0;
+    if (inb >= 2) continue;
+    const candidates = (byHub.get(item.h) || []).filter((s) => s !== slug && !relatedMap[s].r.includes(slug));
+    // Prefer candidates whose last slot points to a heavily-linked post (so we never starve another post)
+    candidates.sort((a, b) => {
+      const lastA = relatedMap[a].r[relatedMap[a].r.length - 1];
+      const lastB = relatedMap[b].r[relatedMap[b].r.length - 1];
+      return (inboundCount.get(lastB) || 0) - (inboundCount.get(lastA) || 0);
+    });
+    for (const donor of candidates) {
+      if (inb >= 2) break;
+      const arr = relatedMap[donor].r;
+      const dropped = arr.length >= 6 ? arr.pop() : null;
+      if (dropped) inboundCount.set(dropped, Math.max(0, (inboundCount.get(dropped) || 1) - 1));
+      arr.push(slug);
+      inb++;
+      inboundCount.set(slug, inb);
+    }
+  }
+
   const relTarget = path.join(root, 'src', 'content', `related-links-${lang}.json`);
   fs.writeFileSync(relTarget, JSON.stringify(relatedMap));
   console.log(`[gen-blog-meta] related-links-${lang}: ${(fs.statSync(relTarget).size / 1024).toFixed(1)} KB`);
